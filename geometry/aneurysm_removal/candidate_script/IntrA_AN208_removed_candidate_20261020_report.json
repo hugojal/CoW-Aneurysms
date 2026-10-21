@@ -1,0 +1,21 @@
+{
+  "case": "AN208",
+  "tag": "removed_candidate_20261020",
+  "source": "IntrA_AN208_filled_raw.stl",
+  "checks": {
+    "max_distance_to_A_model_away_from_neck_mm": 0.0,
+    "p99_distance_to_A_model_away_from_neck_mm": 0.0
+  },
+  "registration_shift_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "registration_residual_median_mm": 0.0,
+  "faces": 82476,
+  "watertight": true,
+  "volume_mL": 5.058,
+  "volume_removed_vs_with_aneurysm_mL": 0.033,
+  "all_caps_found": true,
+  "mean_edge_mm": 0.411
+}

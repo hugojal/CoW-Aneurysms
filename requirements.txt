@@ -1,0 +1,7 @@
+gmsh==4.15.2
+meshio==5.3.5
+numpy
+scipy
+trimesh
+pymeshlab
+pyvista
