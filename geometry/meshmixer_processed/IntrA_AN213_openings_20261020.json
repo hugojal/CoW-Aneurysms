@@ -1,0 +1,261 @@
+{
+  "case": "AN213",
+  "source": "IntrA complete/ArteryObjAN213.obj (Yang et al., CVPR 2020); holes closed in Meshmixer by the team",
+  "units": "mm",
+  "frame": "ring frame: origin = centroid of both ICA termini and basilar tip; ring plane = x-y; +x towards the ICA terminus that had larger x in the source file; +z superior; +y = z cross x (posterior). Right-handed. If the source frame is LPS, +x is patient left.",
+  "faces": 84850,
+  "vertices": 42420,
+  "watertight": true,
+  "volume_mL": 4.757,
+  "surface_area_mm2": 5919.2,
+  "mean_edge_mm": 0.408,
+  "aneurysm_centre_mm": [
+    -36.86,
+    -10.8,
+    7.64
+  ],
+  "small_holes_closed_flat": 7,
+  "openings": [
+    {
+      "name": "outlet_MCA_R_1",
+      "type": "outlet",
+      "centre_mm": [
+        -35.209,
+        -17.318,
+        18.473
+      ],
+      "outward_normal": [
+        0.1532,
+        -0.3482,
+        0.9248
+      ],
+      "equivalent_diameter_mm": 2.599,
+      "area_mm2": 5.305,
+      "straight_extension_mm": 7.8,
+      "cap_faces": 75
+    },
+    {
+      "name": "outlet_PCA_L_1",
+      "type": "outlet",
+      "centre_mm": [
+        18.375,
+        29.456,
+        2.444
+      ],
+      "outward_normal": [
+        0.2259,
+        0.9107,
+        0.3458
+      ],
+      "equivalent_diameter_mm": 2.534,
+      "area_mm2": 5.044,
+      "straight_extension_mm": 7.6,
+      "cap_faces": 70
+    },
+    {
+      "name": "outlet_MCA_R_2",
+      "type": "outlet",
+      "centre_mm": [
+        -36.53,
+        0.62,
+        12.067
+      ],
+      "outward_normal": [
+        0.2101,
+        0.7638,
+        0.6102
+      ],
+      "equivalent_diameter_mm": 2.57,
+      "area_mm2": 5.186,
+      "straight_extension_mm": 7.71,
+      "cap_faces": 78
+    },
+    {
+      "name": "outlet_PCA_R_1",
+      "type": "outlet",
+      "centre_mm": [
+        -20.03,
+        27.42,
+        7.25
+      ],
+      "outward_normal": [
+        0.0174,
+        0.8739,
+        0.4857
+      ],
+      "equivalent_diameter_mm": 2.397,
+      "area_mm2": 4.514,
+      "straight_extension_mm": 7.19,
+      "cap_faces": 70
+    },
+    {
+      "name": "outlet_MCA_L_1",
+      "type": "outlet",
+      "centre_mm": [
+        43.625,
+        -4.229,
+        14.313
+      ],
+      "outward_normal": [
+        0.4737,
+        0.6071,
+        0.6379
+      ],
+      "equivalent_diameter_mm": 2.159,
+      "area_mm2": 3.662,
+      "straight_extension_mm": 6.48,
+      "cap_faces": 57
+    },
+    {
+      "name": "outlet_ACA_1",
+      "type": "outlet",
+      "centre_mm": [
+        -0.886,
+        -20.782,
+        23.954
+      ],
+      "outward_normal": [
+        0.1517,
+        -0.7208,
+        0.6764
+      ],
+      "equivalent_diameter_mm": 2.206,
+      "area_mm2": 3.821,
+      "straight_extension_mm": 6.62,
+      "cap_faces": 51
+    },
+    {
+      "name": "outlet_MCA_L_2",
+      "type": "outlet",
+      "centre_mm": [
+        38.89,
+        0.86,
+        5.313
+      ],
+      "outward_normal": [
+        0.2636,
+        0.9547,
+        0.1381
+      ],
+      "equivalent_diameter_mm": 1.998,
+      "area_mm2": 3.135,
+      "straight_extension_mm": 5.99,
+      "cap_faces": 41
+    },
+    {
+      "name": "outlet_MCA_L_3",
+      "type": "outlet",
+      "centre_mm": [
+        40.036,
+        -21.851,
+        10.352
+      ],
+      "outward_normal": [
+        0.6779,
+        -0.5865,
+        0.4433
+      ],
+      "equivalent_diameter_mm": 1.763,
+      "area_mm2": 2.441,
+      "straight_extension_mm": 5.29,
+      "cap_faces": 37
+    },
+    {
+      "name": "outlet_PCA_L_2",
+      "type": "outlet",
+      "centre_mm": [
+        9.302,
+        26.035,
+        4.028
+      ],
+      "outward_normal": [
+        -0.3407,
+        0.4691,
+        0.8148
+      ],
+      "equivalent_diameter_mm": 1.637,
+      "area_mm2": 2.106,
+      "straight_extension_mm": 4.91,
+      "cap_faces": 32
+    },
+    {
+      "name": "inlet_ICA_R",
+      "type": "inlet",
+      "centre_mm": [
+        -33.844,
+        12.101,
+        -52.429
+      ],
+      "outward_normal": [
+        -0.0413,
+        0.0236,
+        -0.9989
+      ],
+      "equivalent_diameter_mm": 4.625,
+      "area_mm2": 16.802,
+      "straight_extension_mm": 23.13,
+      "cap_faces": 235
+    },
+    {
+      "name": "inlet_ICA_L",
+      "type": "inlet",
+      "centre_mm": [
+        13.836,
+        13.001,
+        -48.948
+      ],
+      "outward_normal": [
+        -0.5073,
+        0.2496,
+        -0.8248
+      ],
+      "equivalent_diameter_mm": 4.173,
+      "area_mm2": 13.678,
+      "straight_extension_mm": 20.87,
+      "cap_faces": 187
+    },
+    {
+      "name": "inlet_BA",
+      "type": "inlet",
+      "centre_mm": [
+        -13.885,
+        7.377,
+        -25.031
+      ],
+      "outward_normal": [
+        -0.5737,
+        0.0566,
+        -0.8171
+      ],
+      "equivalent_diameter_mm": 3.441,
+      "area_mm2": 9.302,
+      "straight_extension_mm": 17.21,
+      "cap_faces": 124
+    }
+  ],
+  "transform_from_meshmixer_frame": {
+    "origin_mm": [
+      2.5333,
+      -61.3333,
+      40.8
+    ],
+    "rotation_rows": [
+      [
+        0.998631,
+        -0.036986,
+        0.036986
+      ],
+      [
+        0.033107,
+        0.994385,
+        0.100508
+      ],
+      [
+        -0.040496,
+        -0.099146,
+        0.994249
+      ]
+    ],
+    "note": "p_aligned = (p_meshmixer - origin) @ R.T"
+  }
+}

@@ -1,0 +1,14 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+# raw third-party data (IntrA, MRA): never in the repo, each person downloads their own copy
+data/
+# scratch from meshing tools
+_skipped.*
+__tracked_surface.stl
+*.tmp
+# Fluent state is large: share through the team drive, commit only small files
+*.dat.h5
+*.dat
+*.trn
