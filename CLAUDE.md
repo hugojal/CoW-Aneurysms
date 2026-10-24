@@ -10,13 +10,16 @@ Design (agreed 20/10/2026, supervisor Manal Barrouhou): **six models, three stat
 4. [docs/03-parameters.md](docs/03-parameters.md) — model + boundary-condition parameters and their source/status.
 5. [docs/04-literature.md](docs/04-literature.md) — verified references and claims still to verify.
 6. [docs/05-open-decisions.md](docs/05-open-decisions.md) — decisions the team has not closed.
-7. [docs/06-geometries.md](docs/06-geometries.md) — the 4 geometries (2 healthy, 2 aneurysm), sources and licences.
-8. [docs/07-handoff-segmentation-meshing.md](docs/07-handoff-segmentation-meshing.md) — self-contained brief for the person doing segmentation and meshing.
+7. [docs/06-geometries.md](docs/06-geometries.md) — the four anatomies (2 healthy, 2 aneurysm), sources and licences.
+8. [docs/07-meshing-and-fluent-brief.md](docs/07-meshing-and-fluent-brief.md) — self-contained brief for volume meshing (Fluent Meshing) and Fluent set-up.
 9. [docs/08-model-matrix-and-aneurysm-removal.md](docs/08-model-matrix-and-aneurysm-removal.md) — **the plan**: the six models, what is compared, the aneurysm-removal method and acceptance checks.
 10. [docs/09-repo-workflow.md](docs/09-repo-workflow.md) — **git rules**: nobody pushes to `main`; each finished step of one model goes on a branch `<MODEL>/<step>` (e.g. `D1_A/volume-mesh`), merged after validation.
 
 ## Folders
-`data/` raw data, never overwrite (`data/diseased/` = IntrA download; use `IntrA/IntrA/complete/` only; `data/healthy/` still to come) · `geometry/` all STL models, map in [geometry/README.md](geometry/README.md): `meshmixer/` (team's repaired inputs), `meshmixer_processed/` (D1_A, D2_A), `aneurysm_removal/` (D1_R, D2_R; Meshmixer inbox `final_meshmixer/`), `healthy/` (H1, H2), `_superseded/` · `mesh/<ID>/` · `sim/<ID>/` Fluent cases · `results/<ID>/` and `results/comparison/` · `report/` · `skills/` agent skills (read the relevant SKILL.md before that step). `<ID>` = H1, H2, D1_A, D1_R, D2_A, D2_R.
+- `models/<ID>/` — **all model files, one folder per model, one subfolder per step**: `0_input/` (or `0_aneurysm-removal/` for R), `1_surface/`, `2_volume-mesh/`, `3_fluent-setup/`, `4_results/`. Map, file-naming rule and status table: [models/README.md](models/README.md). `<ID>` = H1, H2, D1_A, D1_R, D2_A, D2_R.
+- `tools/` — scripts that make the files (`surface-remesh/`, `aneurysm-removal/`, `volume-mesh/`); install notes in [tools/README.md](tools/README.md).
+- `results/comparison/` — cross-model comparison. `report/` — seminar decks. `docs/` — notes (`docs/figures/` previews). `skills/` — agent skills (read the relevant `SKILL.md` before that step). `archive/` — superseded files, do not use.
+- `data/` — raw third-party data (IntrA, MRA), git-ignored, never overwrite; use `IntrA/IntrA/complete/` only. `.venv/` — local Python environment, git-ignored.
 
 ## Rules
 - **Git:** never push to `main`; work on a branch `<MODEL>/<step>` (docs/09). `data/` and `.venv/` are not in the repo.

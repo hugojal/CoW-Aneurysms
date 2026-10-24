@@ -1,0 +1,17 @@
+# tools — scripts that make the files in `models/`
+
+Install once (Python 3.11 or newer, from the repo root):
+```bash
+python -m venv --system-site-packages .venv
+.venv/Scripts/pip install -r requirements.txt     # Windows; on Linux/macOS use .venv/bin/pip
+```
+Other programs used by hand: **Meshmixer** (surface repair, optional neck fill), **MeshLab** (inspection), **3D Slicer** (healthy segmentation to STL), **Ansys Fluent** with Fluent Meshing (volume mesh and solver), **ParaView** (post-processing). Gmsh is installed but not used for the volume mesh (see [docs/STATUS.md](../docs/STATUS.md)).
+
+| Folder | Step it serves | Use |
+|---|---|---|
+| `surface-remesh/` | `surface-remesh` | Recipe and scripts that made the D*_A surfaces (provenance; read its README for the recipe, apply the same one to H1, H2) |
+| `aneurysm-removal/` | `aneurysm-removal` | `make_removal_aids.py` (needs raw IntrA, not in the repo) and `finish_removed.py` (registers, remeshes, splits zones) |
+| `volume-mesh/` | `volume-mesh` | `make_volume_mesh.py`: fTetWild tetrahedral mesh to BDF. **Unvalidated fallback**; the agreed route is Fluent Meshing by hand |
+
+Scripts find the repo root from their own location, so run them from anywhere, for example
+`python tools/aneurysm-removal/finish_removed.py AN208 <in.stl> models/D1_R/1_surface meshmixer-fill_YYYYMMDD`.

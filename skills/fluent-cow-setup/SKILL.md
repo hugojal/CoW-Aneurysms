@@ -12,5 +12,5 @@ Read `docs/03-parameters.md` first; values there override anything below.
 3. BCs: velocity or mass-flow inlets from 03; outlets per the choice in `docs/05-open-decisions.md`. Walls: no-slip, stationary.
 4. Coupled scheme, second-order; initialise (confirm with the user before re-initialising or running).
 5. Converged when residuals < 1e-5 and mass imbalance < 0.1 %.
-6. Export per bifurcation: wall shear stress (area-average, max, area fraction < 0.4 Pa), static pressure, velocity at the apex, outlet flow split. Save to `results/`.
-7. Save the case as `sim/cow_YYYYMMDD.cas.h5`; never overwrite existing cases.
+6. Export per bifurcation: wall shear stress (area-average, max, area fraction < 0.4 Pa), static pressure, velocity at the apex, outlet flow split. Save to `models/<ID>/4_results/`.
+7. Save the case as `models/<ID>/3_fluent-setup/<ID>_fluent-setup_YYYYMMDD.cas.h5` (large files to the team drive); never overwrite existing cases. Mesh recipe: `docs/07-meshing-and-fluent-brief.md`.
