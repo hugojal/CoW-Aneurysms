@@ -13,7 +13,7 @@ Design (agreed 20/10/2026, supervisor Manal Barrouhou): **six models, three stat
 7. [docs/06-geometries.md](docs/06-geometries.md) — the four anatomies (2 healthy, 2 aneurysm), sources and licences.
 8. [docs/07-meshing-and-fluent-brief.md](docs/07-meshing-and-fluent-brief.md) — self-contained brief for volume meshing (Fluent Meshing) and Fluent set-up.
 9. [docs/08-model-matrix-and-aneurysm-removal.md](docs/08-model-matrix-and-aneurysm-removal.md) — **the plan**: the six models, what is compared, the aneurysm-removal method and acceptance checks.
-10. [docs/09-repo-workflow.md](docs/09-repo-workflow.md) — **git rules**: nobody pushes to `main`; each finished step of one model goes on a branch `<MODEL>/<step>` (e.g. `D1_A/volume-mesh`), merged after validation.
+10. [docs/09-repo-workflow.md](docs/09-repo-workflow.md) — **git rules**: everyone pushes directly to `main`; one commit per finished step of one model, message `<MODEL> <step>: ...` (e.g. `D1_A volume-mesh: ...`); `git pull --rebase` first.
 
 ## Folders
 - `models/<ID>/` — **all model files, one folder per model, one subfolder per step**: `0_input/` (or `0_aneurysm-removal/` for R), `1_surface/`, `2_volume-mesh/`, `3_fluent-setup/`, `4_results/`. Map, file-naming rule and status table: [models/README.md](models/README.md). `<ID>` = H1, H2, D1_A, D1_R, D2_A, D2_R.
@@ -22,7 +22,7 @@ Design (agreed 20/10/2026, supervisor Manal Barrouhou): **six models, three stat
 - `data/` — raw third-party data (IntrA, MRA), git-ignored, never overwrite; use `IntrA/IntrA/complete/` only. `.venv/` — local Python environment, git-ignored.
 
 ## Rules
-- **Git:** never push to `main`; work on a branch `<MODEL>/<step>` (docs/09). `data/` and `.venv/` are not in the repo.
+- **Git:** push directly to `main`, one commit per model and step, message `<MODEL> <step>: ...`; `git pull --rebase` before pushing; never force-push (docs/09). `data/` and `.venv/` are not in the repo.
 - Never overwrite raw data or existing case files; save new states with a date suffix (`name_YYYYMMDD`).
 - Nothing from `docs/04-literature.md` marked UNVERIFIED goes into the report as a citation. Never invent references; check against the DOI/PubMed page.
 - No patient identifiers: CT data stays local, describe only anonymous metadata.

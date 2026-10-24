@@ -14,7 +14,7 @@ Defaults are set so the project can start. Change only if the team decides other
 | 6 | Include PComAs | **Yes, if segmented** | A2: model completeness changes results |
 | 7 | How the R models are filled | **Script fill now** (MeshLab hole fill + fairing, `tools/aneurysm-removal/`); a Meshmixer fill can replace it later and `finish_removed.py` finishes it the same way. | 08 §4 |
 | 8 | Volume mesh | **Fluent Meshing by hand**, same settings for all six, at most 500k cells, 5 prism layers. Gmsh and TetGen failed on these surfaces (21/10/2026). | [07](07-meshing-and-fluent-brief.md) |
-| 9 | Git workflow | **Nobody pushes to `main`**; one branch `<MODEL>/<step>` per finished step, merged after the owner validates it. | [09](09-repo-workflow.md) |
+| 9 | Git workflow | **Everyone pushes directly to `main`**, one commit per finished step of one model, message `<MODEL> <step>: ...`, `git pull --rebase` first, no force-push. (Changed 24/10/2026; earlier plan was one branch per step.) | [09](09-repo-workflow.md) |
 
 ## Known limitations of the decisions above (state them in the report)
 - **Steady flow:** the steady WSS approximates the time-averaged WSS (A4) but is not equal to it (Carreau is nonlinear). We get **no OSI, relative residence time or systolic peaks**. That matters little for the initiation question (high WSS, WSS gradient, apex pressure, all available steady) and more for the descriptive A models, where flow in the sac is oscillatory. Transient initiation indices (aneurysm formation index, gradient oscillatory number) cannot be tested.

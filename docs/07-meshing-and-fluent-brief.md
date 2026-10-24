@@ -39,7 +39,7 @@ Pressure-based, steady, laminar, rigid wall, no-slip. Blood: Carreau, ρ = 1060 
 The R models have the same inlets as their A models. For H1 and H2 measure the inlet areas from the zone STLs and use U = 9.9e-6 m³/s ÷ ΣA.
 
 ## Hand back
-Push the step on its own branch (`D1_A/volume-mesh`, then `D1_A/fluent-setup`, …) as described in [09](09-repo-workflow.md). Report the cell count and quality numbers in the commit message and `NOTES.md`. Anything unusual (a missing PComA, a boundary that would not mesh) goes in `NOTES.md`.
+Commit the step to `main` with a message like `D1_A volume-mesh: Fluent Meshing, 412k cells, min orthogonal quality 0.21`, as described in [09](09-repo-workflow.md) (`git pull --rebase` first). Report the cell count and quality numbers in the message and in `NOTES.md`. Anything unusual (a missing PComA, a boundary that would not mesh) goes in `NOTES.md`.
 
 ## Fixed by the project (do not change)
 Rigid wall, steady, laminar, Carreau blood, pressure outlets at 0 Pa gauge, 9.9 mL/s split by inlet area. See [05](05-open-decisions.md) for the known limitations of these choices.

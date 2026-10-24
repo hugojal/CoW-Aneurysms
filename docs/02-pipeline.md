@@ -29,7 +29,7 @@ Seven project steps; practical steps 2–5 expanded below. Each step: input → 
 Per model and step: `models/<ID>/<step folder>/`, map and naming in [models/README.md](../models/README.md). The meshing recipe is in [07](07-meshing-and-fluent-brief.md).
 
 ## Git
-Each step above, done for one model, is pushed on its own branch `<MODEL>/<step>`; see [09-repo-workflow.md](09-repo-workflow.md).
+Each step above, done for one model, is one commit on `main` with the message `<MODEL> <step>: ...`; see [09-repo-workflow.md](09-repo-workflow.md).
 
 ## Conventions
 Name zones consistently from step 3c onward. Record every decision and parameter change in [STATUS.md](STATUS.md).

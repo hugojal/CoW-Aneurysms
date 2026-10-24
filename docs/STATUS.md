@@ -19,7 +19,7 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 - Six models in three states; blood is Carreau; steady, laminar, rigid wall, 9.9 mL/s split by inlet area, 0 Pa outlets; WSS compared relatively (no fixed thresholds). Known limitations (steady flow gives no OSI, 0 Pa outlets, different processing and sources) are listed in 05.
 - R models are the script fills for now; a Meshmixer fill may replace them.
 - Volume mesh by hand in Fluent Meshing: Gmsh and TetGen failed on the 85k-triangle surfaces and fTetWild is slow and alters the surface (tested 21/10/2026 on D1_A). The fTetWild script is kept in `tools/volume-mesh/` as an unvalidated fallback.
-- Git: nobody pushes to `main`; branch `<MODEL>/<step>` per finished step ([09](09-repo-workflow.md)).
+- Git: everyone pushes directly to `main`, one commit per finished step of one model, message `<MODEL> <step>: ...` ([09](09-repo-workflow.md)).
 
 ## History
 - 18/10/2026: scaffold, literature redone with a 2022–2026 limit (PubMed and full texts), parameters in [03](03-parameters.md).
@@ -30,7 +30,7 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 
 ## Open
 - WSS gradient computation (probably the ParaView surface gradient); ROI size rule is 1.5 parent diameters (08 §2).
-- Healthy models: surface meshes (68 y and 57 y) exist with the team but are not in the repo; add them on branches `H1/surface-clean`, `H2/surface-clean`.
+- Healthy models: surface meshes (68 y and 57 y) exist with the team but are not in the repo; commit them as `H1 surface-clean: ...` and `H2 surface-clean: ...`.
 - ICA/BA flow ratio from 2022+ literature (04 §D), optional.
 - Abstract-only papers (A4–A6, A8) need their full text read before they are cited in the report.
 - The seminar deck (`report/MOS_Seminar_2_Circle_of_Willis_v3.pptx`) slide 11 still words the steady-flow limitation as "no OSI or time-averaged WSS"; see 05 for the corrected wording.

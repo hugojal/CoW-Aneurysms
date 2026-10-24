@@ -11,5 +11,5 @@ Read `docs/08-model-matrix-and-aneurysm-removal.md` and `tools/aneurysm-removal/
 2. The user fills the neck in Meshmixer (Erase & Fill, Smooth, Bulge 0) and saves it as `models/<ID>_R/0_aneurysm-removal/<ID>_R_filled-raw_meshmixer_YYYYMMDD.stl`. Never replace their fill silently; the script fill (`..._script_...`) is the default R model until they provide one.
 3. `python tools/aneurysm-removal/finish_removed.py <AN id> <in.stl> models/<ID>_R/1_surface <tag>` (tag like `meshmixer-fill_YYYYMMDD`) registers, cleans, remeshes (0.4 mm, sharp edges kept) and splits the zones.
 4. Check the report: watertight, all caps found, registration residual < 0.05 mm, volume removed plausible.
-5. Never overwrite existing files; add a date. Push on branch `<ID>_R/aneurysm-removal` or `<ID>_R/surface-remesh` (docs/09).
+5. Never overwrite existing files; add a date. Commit as `<ID>_R aneurysm-removal: ...` or `<ID>_R surface-remesh: ...` (docs/09).
 6. State the limits: the fill is an estimate, bifurcation necks are more uncertain, the parent vessel may have remodelled.

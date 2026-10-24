@@ -21,7 +21,7 @@ Cross-model comparison goes to `../results/comparison/`.
 
 `<MODEL>_<step>_<variant>_<YYYYMMDD>.<ext>`: the step in the name is the **last step applied** to that file, so the name says where the project is. Examples: `D1_A_surface-remesh_20261020.stl`, `D1_R_surface-remesh_script-fill_20261020.stl`, `D1_A_volume-mesh_fluent-meshing_20261105.msh.h5`. Zone folders are `<MODEL>_zones_<variant>_<date>/` with Fluent's boundary names inside (`inlet_ICA_L`, `inlet_ICA_R`, `inlet_BA`, `outlet_ACA_n`, `outlet_MCA_L/R_n`, `outlet_PCA_L/R_n`, `wall`).
 
-Steps (same words as the branch names in [docs/09](../docs/09-repo-workflow.md)): `segmentation` → `surface-clean` → `aneurysm-removal` (R only) → `surface-remesh` → `volume-mesh` → `fluent-setup` → `results`.
+Steps (same words as in the commit messages, [docs/09](../docs/09-repo-workflow.md)): `segmentation` → `surface-clean` → `aneurysm-removal` (R only) → `surface-remesh` → `volume-mesh` → `fluent-setup` → `results`.
 
 ## Status (24/10/2026)
 
