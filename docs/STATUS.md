@@ -7,7 +7,7 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 
 | Step | D1_A | D1_R | D2_A | D2_R | H1 | H2 |
 |---|---|---|---|---|---|---|
-| surface-clean | done | – | done | – | todo | todo |
+| surface-clean | done | – | done | – | todo | provided; checks pending |
 | aneurysm-removal | – | script fill | – | script fill | – | – |
 | surface-remesh (CFD-ready surface) | **done** | **done** | **done** | **done** | todo | todo |
 | volume-mesh | **next** | **next** | **next** | **next** | todo | todo |
@@ -39,3 +39,4 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 - Brief said Meng 2014 was in *Stroke*; it is in *AJNR*. WSS thresholds dropped (unconfirmed).
 - `/deep-research` is not available here; a project version is in `skills/deep-research/`.
 - Methodology presentation was on 21/10/2026.
+
