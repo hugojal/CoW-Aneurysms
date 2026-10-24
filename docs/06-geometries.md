@@ -1,8 +1,8 @@
 # 06 — Geometries (2 healthy + 2 with aneurysm, each aneurysm also removed)
 
-**Plan since 20/10/2026: six models** (H1, H2, D1_A, D1_R, D2_A, D2_R); see [08](08-model-matrix-and-aneurysm-removal.md) and [geometry/README.md](../geometry/README.md). This file documents the sources; the R models are made in `geometry/aneurysm_removal/`. The first-pass files mentioned below were moved to `geometry/_superseded/`.
+**Plan since 20/10/2026: six models** (H1, H2, D1_A, D1_R, D2_A, D2_R); see [08](08-model-matrix-and-aneurysm-removal.md) and [models/README.md](../models/README.md). This file documents the sources; the R models are made in `models/D1_R/` and `models/D2_R/` (tools in `tools/aneurysm-removal/`). The first-pass files mentioned below are in `archive/superseded/`.
 
-Status 19/10/2026: sources identified, **nothing downloaded yet**. All sources are non-commercial research data: cite them and do not redistribute (the licence terms are below). Raw images and meshes go in `data/` and are never overwritten.
+Status 24/10/2026: IntrA is downloaded locally (`data/`, git-ignored); the two diseased anatomies are processed into `models/`; the healthy MRA is still to be added to the repo. All sources are non-commercial research data: cite them and do not redistribute (the licence terms are below). Raw images and meshes go in `data/` and are never overwritten.
 
 ## Healthy: CASILab/UNC healthy-volunteer MRA (pick 2)
 
@@ -41,7 +41,7 @@ The first impression that "the files are only parts of the Circle of Willis" is 
 
 **Is the aneurysm in the complete mesh? Yes.** It is part of the same surface, a bulge (dome 6–33 mm across) on the vessel wall, not a separate object. Test: for 90 of the 116 annotated aneurysm segments, the segment lies on the complete patient surface (median distance under 0.6 mm), so the dome is in that mesh. The other 26 use a different scale or frame and cannot be matched automatically. Cases with the aneurysm matched and at least 90 % of the surface in one piece include AN134, AN136, AN159, AN181, AN183, AN200, AN208, AN213, AN214 and AN19.
 
-**The two diseased models are done (20/10/2026).** Chosen: AN208 and AN213 (both single-aneurysm, at least 99 % of the surface in one piece). The team closed the holes in Meshmixer (`geometry/meshmixer/`); the cropped, cut, aligned and remeshed models are in **`geometry/meshmixer_processed/`** (read its `README.md`). The recipe is summarised there; in short: thin twigs and the vertebral arteries removed, distal branches cropped at 45 mm path length from the ring, flat perpendicular cuts, straight extensions (5 diameters for inlets, 3 for outlets), remesh at 0.4 mm with sharp edges preserved, and both models rotated into one ring-plane frame.
+**The two diseased models are done (20/10/2026).** Chosen: AN208 and AN213 (both single-aneurysm, at least 99 % of the surface in one piece). The team closed the holes in Meshmixer (`models/D1_A/0_input/`, `models/D2_A/0_input/`); the cropped, cut, aligned and remeshed models are in **`models/D1_A/1_surface/`** and **`models/D2_A/1_surface/`**. The recipe and the per-opening tables are in [tools/surface-remesh/README.md](../tools/surface-remesh/README.md); in short: thin twigs and the vertebral arteries removed, distal branches cropped at 45 mm path length from the ring, flat perpendicular cuts, straight extensions (5 diameters for inlets, 3 for outlets), remesh at 0.4 mm with sharp edges preserved, and both models rotated into one ring-plane frame.
 
 | | AN208 | AN213 |
 |---|---|---|

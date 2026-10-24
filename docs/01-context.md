@@ -8,9 +8,9 @@
 Which CoW bifurcations show haemodynamic conditions associated with a greater susceptibility to aneurysm formation? Which flow and geometric features accompany this?
 
 ## Objective
-1. Simulate one healthy CoW with steady CFD.
+1. Simulate six CoW models (2 healthy, 2 diseased with the aneurysm, the same 2 diseased with the aneurysm removed) with steady CFD.
 2. Quantify WSS, pressure, velocity and flow at each bifurcation.
-3. Compare bifurcations and interpret against the literature (2022–2026).
+3. Compare bifurcations, and the future aneurysm site against its healthy equivalent, and interpret against the literature (2022–2026).
 
 ## Corrections to the original brief
 1. **Meng 2014 is in *AJNR*, not *Stroke*.**
@@ -22,4 +22,4 @@ Which CoW bifurcations show haemodynamic conditions associated with a greater su
 Six models in three states: **H** (healthy, 2 models), **A** (diseased, with the aneurysm, 2 models) and **R** (the same 2 diseased anatomies with the **aneurysm virtually removed**, i.e. the pre-aneurysm estimate). The R models test whether the place where an aneurysm formed already shows a distinct flow signature, and whether the healthy models show the same at the equivalent bifurcations; the A models only describe what the flow does after the aneurysm exists. Full plan: [08-model-matrix-and-aneurysm-removal.md](08-model-matrix-and-aneurysm-removal.md). Studies that use the same design: A1, A11, A12, A13 in [04-literature.md](04-literature.md).
 
 ## Scope (kept simple, as in the plan)
-Rigid walls, no-slip, laminar, **non-Newtonian (Carreau) blood**, velocity inlets, pressure outlets, steady first. Four geometries: 2 healthy and 2 with aneurysm (see [06-geometries.md](06-geometries.md)). Out of scope: fluid–structure interaction, aneurysm growth and rupture.
+Rigid walls, no-slip, laminar, **non-Newtonian (Carreau) blood**, velocity inlets, pressure outlets, steady. Six models from four anatomies: 2 healthy and 2 diseased, the diseased ones with and without the aneurysm ([06-geometries.md](06-geometries.md), [models/README.md](../models/README.md)). Out of scope: fluid–structure interaction, aneurysm growth and rupture.

@@ -2,6 +2,24 @@
 
 CFD of Circle of Willis bifurcations and aneurysm susceptibility (Modelling of Organs and Systems, UPF). Six models in three states: healthy (H1, H2), diseased with aneurysm (D1_A, D2_A) and the same diseased models with the aneurysm virtually removed (D1_R, D2_R). Steady, laminar, rigid-wall, Carreau-blood simulations in Ansys Fluent.
 
-- Start with [CLAUDE.md](CLAUDE.md) (reading order for people and agents) and [docs/STATUS.md](docs/STATUS.md).
-- **How to contribute: [docs/09-repo-workflow.md](docs/09-repo-workflow.md).** Short version: never push to `main`; push each finished step of a model to a branch named `<MODEL>/<step>` (for example `D1_A/volume-mesh`).
-- Raw datasets (IntrA, healthy MRA) are not in the repo; see [docs/06-geometries.md](docs/06-geometries.md).
+## Where is the project (24/10/2026)
+The four diseased models have CFD-ready **surfaces**. **Next: volume meshes in Fluent Meshing** ([docs/07](docs/07-meshing-and-fluent-brief.md)). The healthy models still need the same surface recipe. Full table: [models/README.md](models/README.md).
+
+## Repository map
+| Folder | What |
+|---|---|
+| `models/<ID>/` | every model file, one subfolder per step: `0_input`, `1_surface`, `2_volume-mesh`, `3_fluent-setup`, `4_results` (R models also `0_aneurysm-removal`) |
+| `tools/` | scripts that make the files; install notes in [tools/README.md](tools/README.md) |
+| `docs/` | plan, parameters, literature, decisions, status; start at [CLAUDE.md](CLAUDE.md) |
+| `results/comparison/` | cross-model comparison |
+| `report/`, `skills/`, `archive/` | decks, agent skills, superseded files |
+
+File names are `<MODEL>_<step>_<variant>_<date>`: the step in the name is the last step applied.
+
+## How to contribute
+**Never push to `main`.** Push each finished step of a model to a branch named `<MODEL>/<step>` (for example `D1_A/volume-mesh`), then open a pull request; the model's owner merges it after validation. Rules: [docs/09-repo-workflow.md](docs/09-repo-workflow.md).
+
+## What to install
+Python 3.11+ with the packages in `requirements.txt` (`python -m venv --system-site-packages .venv`, then `pip install -r requirements.txt`), **Ansys Fluent** (Student licence is enough: Fluent Meshing and solver), **Meshmixer** and **MeshLab** for surface work, **3D Slicer** for segmentation, **ParaView** for post-processing.
+
+Raw datasets (IntrA, healthy MRA) are not in the repo; see [docs/06-geometries.md](docs/06-geometries.md).

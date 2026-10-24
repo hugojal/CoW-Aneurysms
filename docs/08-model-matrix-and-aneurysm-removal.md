@@ -12,16 +12,16 @@ Question: do the places where aneurysms form already show a distinct flow signat
 | **R** | Diseased anatomy with the **aneurysm virtually removed** (pre-aneurysm estimate) | Is the future aneurysm site already a high-risk site? Do the healthy models match? (the validation) |
 | **A** | Diseased anatomy **with** the aneurysm | Descriptive only: what the flow does once the aneurysm exists (e.g. lower stress on the dome) |
 
-| ID | Anatomy | State | Source | Geometry status 20/10/2026 |
+| ID | Anatomy | State | Where / source | Status 24/10/2026 |
 |---|---|---|---|---|
-| H1 | healthy volunteer 1 | H | CASILab/UNC MRA | not started (needs segmentation) |
-| H2 | healthy volunteer 2 | H | CASILab/UNC MRA | not started |
-| D1_A | IntrA AN208, ICA terminus aneurysm | A | `geometry/meshmixer_processed/` | **done** |
-| D1_R | same, aneurysm removed | R | `geometry/aneurysm_removal/` | script-made candidate done; Meshmixer version pending |
-| D2_A | IntrA AN213, MCA bifurcation aneurysm | A | `geometry/meshmixer_processed/` | **done** |
-| D2_R | same, aneurysm removed | R | `geometry/aneurysm_removal/` | script-made candidate done; Meshmixer version pending |
+| H1 | healthy volunteer 1 (68 y) | H | CASILab/UNC MRA, `models/H1/` | segmented by the team; surface not in the repo yet |
+| H2 | healthy volunteer 2 (57 y) | H | CASILab/UNC MRA, `models/H2/` | segmented by the team; surface not in the repo yet |
+| D1_A | IntrA AN208, ICA terminus aneurysm | A | `models/D1_A/` | surface **done**; volume mesh next |
+| D1_R | same, aneurysm removed | R | `models/D1_R/` | script fill done and finished; a Meshmixer fill is optional |
+| D2_A | IntrA AN213, MCA bifurcation aneurysm | A | `models/D2_A/` | surface **done**; volume mesh next |
+| D2_R | same, aneurysm removed | R | `models/D2_R/` | script fill done and finished; a Meshmixer fill is optional |
 
-D1 = AN208 and D2 = AN213 everywhere in `mesh/`, `sim/` and `results/`. All six models must use the same ring frame, the same opening names, the same boundary conditions and the same remesh settings (see 07).
+D1 = AN208 and D2 = AN213 everywhere in `models/<ID>/` and `results/`. All six models must use the same ring frame, the same opening names, the same boundary conditions and the same remesh settings (see [07](07-meshing-and-fluent-brief.md)).
 
 ## 2. What is compared
 
@@ -59,21 +59,21 @@ Outcome that is NOT a failure: if the neck patch is not a hotspot. A12 reports h
 **What this project does (decided 20/10/2026).** Because VMTK is not installed here and the team works in Meshmixer, we use a **manual fill in Meshmixer guided by the expert aneurysm label**, and check it against a script-made fill:
 
 1. **Where to cut is not guessed.** The IntrA experts labelled each aneurysm (annotated `.ad` files: dome points and the neck line). I transferred those labels to our models, matching points by distance and by surface normal (the normal test is needed because at a bifurcation the daughter vessel lies within 0.5 mm of the dome).
-2. **Inputs for Meshmixer** (`geometry/aneurysm_removal/inputs_for_meshmixer/`): `*_dome_removed_with_hole.stl` (model with the dome deleted; this is what you import), `*_dome_selection.stl` (the removed dome, as a visual reference) and `*_neck_markers.csv`.
+2. **Inputs for Meshmixer** (`models/D1_R/0_aneurysm-removal/`, `models/D2_R/0_aneurysm-removal/`): `<ID>_dome-removed-with-hole.stl` (model with the dome deleted; this is what you import), `<ID>_dome-selection.stl` (the removed dome, as a visual reference) and `<ID>_neck-markers.csv`.
 3. **Fill in Meshmixer** (menus and hotkeys are from tutorials of 2014–2019 and the Autodesk help page for Erase & Fill; check them in your version):
    - Open the `*_dome_removed_with_hole.stl`. Units are mm; do not move, scale or rotate it.
    - Select tool (hotkey S): select the triangles around the open neck. Expand the selection by 2–3 rings and smooth the selection boundary (B).
    - Edit > **Erase & Fill** (hotkey F), type **Smooth** (tangent-continuous patch). Keep Bulge at 0, so the patch does not bulge. If the patch looks wrong, undo and widen the selection ring.
    - Analysis > Inspector: auto-repair, then check there are no holes or non-manifold edges left.
    - Do not run Make Solid, global smoothing or any brush elsewhere: everything outside the neck must stay identical to the A model.
-   - Export as binary STL, in mm, to `geometry/aneurysm_removal/final_meshmixer/IntrA_AN2xx_removed_meshmixer_YYYYMMDD.stl`. (Meshmixer moved the previous models in z; that is handled in the next step.)
-4. **Finish** (`scripts/finish_removed.py`, I run it): registers the file back to the common frame (point-to-surface, tested to 0.01 mm on simulated shifts), fills any leftover 1-triangle holes, remeshes at 0.4 mm with sharp edges, splits wall and caps, and writes the zone STLs, JSON report and a watertightness check into `geometry/aneurysm_removal/processed/`.
-5. **Script-made candidate** (`candidate_script/`, 20/10/2026): hole fill + fairing of the patch by MeshLab filters. Use it only to compare against your Meshmixer result, not as a final model.
+   - Export as binary STL, in mm, to `models/<ID>/0_aneurysm-removal/<ID>_filled-raw_meshmixer_YYYYMMDD.stl`. (Meshmixer moved the previous models in z; that is handled in the next step.)
+4. **Finish** (`tools/aneurysm-removal/finish_removed.py`, the agent or anyone can run it): registers the file back to the common frame (point-to-surface, tested to 0.01 mm on simulated shifts), fills any leftover 1-triangle holes, remeshes at 0.4 mm with sharp edges, splits wall and caps, and writes the zone STLs, JSON report and a watertightness check into `models/<ID>/1_surface/` as `<ID>_surface-remesh_meshmixer-fill_YYYYMMDD.stl` plus zones folder and report.
+5. **Script fill** (`<ID>_filled-raw_script_20261020.stl`, 20/10/2026): hole fill + fairing of the patch by MeshLab filters. **It is the R model used for now** (decision 7 in [05](05-open-decisions.md)); a Meshmixer fill can replace it, and then it serves as the comparison.
 
 **Acceptance checks for each R model** (reported in the JSON and the README):
 - Watertight; all openings and caps intact; same opening names as the A model.
 - Outside the neck, the surface is unchanged (maximum distance to the A model under 0.05 mm away from the patch).
-- Volume removed is of the size of the sac (script candidate: AN208 0.033 mL, AN213 0.094 mL).
+- Volume removed is of the size of the sac (script fill: AN208 0.033 mL, AN213 0.094 mL).
 - The restored wall continues the parent vessel: no bulge, no dent, no new sharp ridge at the neck; the vessel diameter before and after the patch agrees.
 - Maximum distance between the Meshmixer patch and the script candidate is reported. A difference of the order of the vessel wall features is accepted; a larger one is discussed.
 
@@ -84,8 +84,8 @@ Outcome that is NOT a failure: if the neck patch is not a hotspot. A12 reports h
 
 ## 5. Order of work
 
-1. **Now:** fill AN208 and AN213 in Meshmixer (section 4) → run `finish_removed.py` → D1_R, D2_R.
-2. In parallel: healthy volumes H1, H2 (segmentation, same recipe and frame as the diseased models).
-3. Volume meshes of all six models (Fluent Meshing, at most 1 M cells), one mesh-independence check.
+1. **Done:** D1_R, D2_R from the script fill. Optional: Meshmixer fill (section 4) → `finish_removed.py`, to compare.
+2. In parallel: healthy models H1, H2 (segmentation, same recipe and frame as the diseased models).
+3. **Now:** volume meshes of the four diseased models (Fluent Meshing by hand, at most 500k cells, [07](07-meshing-and-fluent-brief.md)), one mesh-independence check.
 4. Fluent runs, all with the same settings (03): Carreau blood, steady, same total inflow split by area, 0 Pa outlets.
 5. ROI metrics, comparison, report.

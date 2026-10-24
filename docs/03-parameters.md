@@ -25,7 +25,7 @@ Notes: μ∞ = 0.0035 Pa·s is the same value as the brief's Newtonian viscosity
 | Laminar check | Re ≈ 220–830 | A2; verify from the mesh: Re = ρ·U·D/μ |
 | Inlets (3) | Velocity inlet, equal mean velocity, set so total flow = **9.9 mL/s (≈ 594 mL/min)** | Total cerebral inflow in the controls of A3: 9.9 ± 1.4 mL/s. Range 9.0–11.3 mL/s. Context: A7 reports 695–831 mL/min distal flow in younger adults. |
 | Outlets | Pressure outlets, 0 Pa gauge | A1, A2 (both use zero gauge pressure). A4: outflow strategy did not change WSS significantly. A5: zero-pressure outlets are acceptable. |
-| Mesh | ≤ 1 M cells (Fluent Student limit), mesh-independence check | A1 used ≈ 1 M cells |
+| Mesh | At most 500k cells (project deck; Student limit 1 M), 5 prism layers, mesh-independence check on one model | A1 used ≈ 1 M cells; recipe in [07](07-meshing-and-fluent-brief.md) |
 | Convergence | Residuals < 1e-5 and mass imbalance < 0.1 % | Project |
 
 ## Inlet velocity (how to compute it)
