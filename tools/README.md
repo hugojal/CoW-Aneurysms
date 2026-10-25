@@ -11,6 +11,7 @@ Other programs used by hand: **Meshmixer** (surface repair, optional neck fill),
 |---|---|---|
 | `surface-remesh/` | `surface-remesh` | Recipe and scripts that made the D*_A surfaces (provenance; read its README for the recipe, apply the same one to H1, H2) |
 | `aneurysm-removal/` | `aneurysm-removal` | `make_removal_aids.py` (needs raw IntrA, not in the repo) and `finish_removed.py` (registers, remeshes, splits zones) |
+| `H2-processing/` | `surface-remesh` (H2) | Candidate scripts from the H2 owner (centerlines, adaptive remesh, cut). Uncapped; absolute paths still to fix |
 | `volume-mesh/` | `volume-mesh` | `make_volume_mesh.py`: fTetWild tetrahedral mesh to BDF. **Unvalidated fallback**; the agreed route is Fluent Meshing by hand |
 
 Scripts find the repo root from their own location, so run them from anywhere, for example

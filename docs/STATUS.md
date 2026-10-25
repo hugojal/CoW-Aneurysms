@@ -1,6 +1,6 @@
 # STATUS
 
-Last update: 25/10/2026. Per-model status table: [models/README.md](../models/README.md).
+Last update: 25/10/2026 (H2 files brought into line with the naming rules; commit hooks added). Per-model status table: [models/README.md](../models/README.md).
 
 ## Where we are
 Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; plan in [08](08-model-matrix-and-aneurysm-removal.md)).
@@ -29,6 +29,8 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 - 22–24/10/2026: project pushed to github.com/hugojal/CoW-Aneurysms (PR 1 merged). Repository reorganised by model and step (`models/<ID>/<step folder>/`, `tools/`, `archive/`), files renamed `<MODEL>_<step>_<variant>_<date>`, docs and scripts updated to the new paths (`finish_removed.py` re-tested: reproduces D1_R, 82,476 faces, 5.058 mL).
 
 ## Open
+- Hooks in `.githooks/` enforce commit-message format, 50 MB limit and no raw data; each person must run `git config core.hooksPath .githooks` once.
+- H2 owner (Natalia Pérez): make `tools/H2-processing/` scripts use repo-relative paths; the H2 surface still needs caps, ring frame, named zones, openings JSON.
 - WSS gradient computation (probably the ParaView surface gradient); ROI size rule is 1.5 parent diameters (08 §2).
 - Healthy models: surface meshes (68 y and 57 y) exist with the team but are not in the repo; commit them as `H1 surface-clean: ...` and `H2 surface-clean: ...`.
 - ICA/BA flow ratio from 2022+ literature (04 §D), optional.

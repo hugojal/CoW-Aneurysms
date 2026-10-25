@@ -1,0 +1,9 @@
+#!/bin/sh
+# Enforces docs/09 rule 8 (files under 50 MB) and rule 7 (no raw MRA images / Fluent data files).
+for f in $(git diff --cached --name-only --diff-filter=AM); do
+  [ -f "$f" ] || continue
+  size=$(wc -c < "$f")
+  if [ "$size" -gt 52428800 ]; then echo "Refusing $f: over 50 MB (put it on the team drive, link it in NOTES.md)." >&2; exit 1; fi
+  case "$f" in *.dat.h5|*.dcm|data/*) echo "Refusing $f: raw data or Fluent data file must not be committed (docs/09 rules 7-8)." >&2; exit 1;; esac
+done
+exit 0

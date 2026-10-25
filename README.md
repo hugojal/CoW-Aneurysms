@@ -17,7 +17,7 @@ The four diseased models have CFD-ready **surfaces**. **Next: volume meshes in F
 File names are `<MODEL>_<step>_<variant>_<date>`: the step in the name is the last step applied.
 
 ## How to contribute
-**Push directly to `main`**, one commit per finished step of one model, with a message that starts `<MODEL> <step>:` (for example `D1_A volume-mesh: Fluent Meshing, 412k cells`). Run `git pull --rebase` before pushing and never force-push. Rules: [docs/09-repo-workflow.md](docs/09-repo-workflow.md).
+**Push directly to `main`**, one commit per finished step of one model, with a message that starts `<MODEL> <step>:` (for example `D1_A volume-mesh: Fluent Meshing, 412k cells`). Run `git pull --rebase` before pushing and never force-push. After cloning run `git config core.hooksPath .githooks` (enforces the message format and size limits). Rules: [docs/09-repo-workflow.md](docs/09-repo-workflow.md).
 
 ## What to install
 Python 3.11+ with the packages in `requirements.txt` (`python -m venv --system-site-packages .venv`, then `pip install -r requirements.txt`), **Ansys Fluent** (Student licence is enough: Fluent Meshing and solver), **Meshmixer** and **MeshLab** for surface work, **3D Slicer** for segmentation, **ParaView** for post-processing.

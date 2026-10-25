@@ -1,0 +1,7 @@
+#!/bin/sh
+# Enforces docs/09: "<MODEL> <step>: <what you did>" (merge commits and docs/tools commits are exempt with a prefix).
+msg=$(head -n1 "$1")
+case "$msg" in Merge*|Revert*) exit 0;; esac
+if echo "$msg" | grep -Eq '^((H1|H2|D1_A|D1_R|D2_A|D2_R) (segmentation|surface-clean|aneurysm-removal|surface-remesh|volume-mesh|fluent-setup|results)|(docs|tools|repo)): .+'; then exit 0; fi
+echo "Commit message must start with '<MODEL> <step>: ...' (e.g. 'D1_A volume-mesh: ...') or 'docs:' / 'tools:' / 'repo:'. See docs/09-repo-workflow.md." >&2
+exit 1
