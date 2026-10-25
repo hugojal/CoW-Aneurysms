@@ -1,6 +1,6 @@
 # STATUS
 
-Last update: 24/10/2026. Per-model status table: [models/README.md](../models/README.md).
+Last update: 25/10/2026. Per-model status table: [models/README.md](../models/README.md).
 
 ## Where we are
 Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; plan in [08](08-model-matrix-and-aneurysm-removal.md)).
@@ -9,11 +9,11 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 |---|---|---|---|---|---|---|
 | surface-clean | done | – | done | – | todo | provided; checks pending |
 | aneurysm-removal | – | script fill | – | script fill | – | – |
-| surface-remesh (CFD-ready surface) | **done** | **done** | **done** | **done** | todo | todo |
+| surface-remesh (CFD-ready surface) | **done** | **done** | **done** | **done** | todo | candidate; checks pending |
 | volume-mesh | **next** | **next** | **next** | **next** | todo | todo |
 | fluent-setup / results | todo | todo | todo | todo | todo | todo |
 
-**Next step: volume meshes of the four diseased models, by hand in Fluent Meshing**, recipe in [07](07-meshing-and-fluent-brief.md). Inlet velocities: 0.241 m/s (D1) and 0.249 m/s (D2). Healthy models still need the same surface recipe (`tools/surface-remesh/README.md`) before meshing.
+**Next step: volume meshes of the four diseased models, by hand in Fluent Meshing**, recipe in [07](07-meshing-and-fluent-brief.md). Inlet velocities: 0.241 m/s (D1) and 0.249 m/s (D2). H2 has candidate outputs, but still needs the shared surface recipe, ring frame, named openings/zones and validation; H1 still needs the same surface recipe (`tools/surface-remesh/README.md`) before meshing.
 
 ## Decisions taken (details in [05](05-open-decisions.md))
 - Six models in three states; blood is Carreau; steady, laminar, rigid wall, 9.9 mL/s split by inlet area, 0 Pa outlets; WSS compared relatively (no fixed thresholds). Known limitations (steady flow gives no OSI, 0 Pa outlets, different processing and sources) are listed in 05.
@@ -39,4 +39,5 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 - Brief said Meng 2014 was in *Stroke*; it is in *AJNR*. WSS thresholds dropped (unconfirmed).
 - `/deep-research` is not available here; a project version is in `skills/deep-research/`.
 - Methodology presentation was on 21/10/2026.
+
 
