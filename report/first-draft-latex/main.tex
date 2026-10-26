@@ -16,7 +16,7 @@
 \usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 
 \setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.3em}
-\setlength{\parskip}{2pt}
+\setlength{\parskip}{3pt}
 \bibliographystyle{unsrtnat}
 \setlength{\bibsep}{1pt}
 
@@ -31,30 +31,24 @@
 \twocolumn[
 \maketitle
 \begin{abstract}
-\noindent Intracranial aneurysms often appear near cerebral artery bifurcations. We will use computational fluid dynamics (CFD) to compare blood flow in six Circle of Willis models: two healthy models, two with an aneurysm, and the same two diseased models with the aneurysm virtually removed. We will look at wall shear stress (WSS), pressure, velocity and vessel geometry to find patterns related to aneurysm formation. This draft describes our plan; we do not have simulation results yet.
+\noindent Intracranial aneurysms often appear near cerebral artery bifurcations. We will use computational fluid dynamics (CFD) to compare blood flow in six Circle of Willis models: two healthy models, two with an aneurysm, and the same two diseased models with the aneurysm virtually removed. We will analyse wall shear stress (WSS), pressure, velocity and vessel geometry to look for patterns related to aneurysm formation. This first draft describes our plan; simulations have not yet been completed.
 \end{abstract}
 \vspace{4pt}
 ]
 
 \section{Introduction}
-\subsection{Clinical and research problem}
-The Circle of Willis (CoW) is a group of arteries at the base of the brain that supplies blood to the rest of the brain. Its branches and junctions have different shapes, and these shapes affect how the blood flows. Intracranial aneurysms are bulges in the wall of a cerebral artery. They can rupture and cause serious bleeding, and they often appear at bifurcations (places where an artery splits in two).
+The Circle of Willis (CoW) is a group of arteries at the base of the brain. Its branches and junctions have different shapes, which affect how blood flows through them. Intracranial aneurysms are dilations of arterial walls and can sometimes rupture, causing serious bleeding. They often form at bifurcations, where an artery splits in two.
 
-We are especially interested in wall shear stress (WSS), the frictional force of the blood on the vessel wall. Pressure, velocity and the shape of each bifurcation may also help to explain why aneurysms form in some places and not in others. CFD lets us study these quantities in 3D models of real vessels, which is hard to do with medical images alone.
+We are particularly interested in wall shear stress (WSS), the frictional force of blood against the vessel wall. Pressure, velocity and the shape of each bifurcation may also help explain why aneurysms form in some places and not in others. CFD allows us to study these variables using 3D vascular models.
 
 \subsection{State of the art}
-We looked for papers published between 2022 and 2026 (PubMed search of 18/10/2026). Guo et al.\ studied four types of bifurcation (internal carotid, middle cerebral, anterior cerebral and basilar) in 80 patients with aneurysms and 80 controls \citep{Guo2023}. Pressure was highest where the flow hits the bifurcation wall, while WSS was lowest there and rose towards the daughter branches. Bifurcation angles were wider in patients with aneurysms, and most aneurysms leaned towards the daughter branch that makes the smaller angle with the parent artery, where the stresses were higher. When the aneurysm was virtually removed, the stresses at the place where it started were higher than on the aneurysm dome \citep{Guo2023}. That study used a very simple setup (0.1~m/s inlet, 0~Pa outlets), so only its relative differences are useful.
+A 2023 study of 80 patients with aneurysms and 80 controls found differences in WSS, pressure and bifurcation angle. Pressure was highest where the flow hits the bifurcation wall, WSS was lowest there, and most aneurysms leaned towards the daughter branch forming the smaller angle with the parent artery \citep{Guo2023}. Other studies removed the aneurysm virtually to rebuild the artery as it was before \citep{Csippa2025,Zheng2023,Yang2023paraclinoid}. They suggest that aneurysm formation depends on both local flow and vessel geometry, but a high-WSS region alone cannot predict an aneurysm, because high-WSS regions also appear in arteries that never formed one \citep{Yang2023paraclinoid}.
 
-Other studies also removed the aneurysm virtually to rebuild the artery as it was before. Csippa et al.\ found that carotid sidewall aneurysms start at the sharpest bends of the artery, where secondary flow is strongest \citep{Csippa2025}. Zheng et al.\ found a high-WSS jet at the A1--AComA bifurcation when one A1 segment is missing \citep{Zheng2023}. Yang et al.\ compared the aneurysm side with the opposite carotid artery of the same patient, and high WSS matched the aneurysm site only on the aneurysm side \citep{Yang2023paraclinoid}. So a high-WSS region alone cannot predict an aneurysm. Konsens et al.\ used a normalised WSS (relative to control arteries) with values of $1.31\pm0.09$ at aneurysm sites and $1.14\pm0.07$ in controls \citep{Konsens2026}.
-
-The modelling choices also matter. Using only half of the CoW gave a 62\,\% WSS error in one of five cases, so we keep the complete CoW \citep{Yang2024CoW}. A steady simulation with the average flow gave WSS values close to the pulsatile ones (difference of $0.66\pm1.36$~Pa), although patient-specific boundary conditions change the results more \citep{Li2022}. Inlet and outlet conditions matter little if the vessel is long enough before the region of interest, and the difference between Newtonian and non-Newtonian blood gets smaller at higher flow \citep{Yang2023visc}. Non-Newtonian blood gives lower peak WSS than Newtonian blood \citep{Lyu2025}, and the Newtonian assumption is not recommended for aneurysms \citep{Boniforti2024}. We did not find a validated WSS threshold in the 2022--2026 literature, so we will compare regions with each other instead of using a fixed value.
-
-\subsection{Aim of the project}
-Most of these studies compare patients with controls or look at one type of bifurcation. We will study all bifurcations of the same anatomy, together with the same patient before and after the aneurysm, using the same simulation settings for every model. The goal is to see whether the place where an aneurysm formed already shows different flow conditions (details in Section~\ref{sec:obj}).
+Recent work also shows that the extent of the vascular model and its boundary conditions can change CFD results: using half of the CoW gave a 62\,\% WSS error in one of five cases \citep{Yang2024CoW}, and a steady simulation with the average flow gave WSS close to the pulsatile one \citep{Li2022}, although patient-specific conditions change results more \citep{Li2022,Yang2023visc}. The choice of blood viscosity model can matter as well \citep{Lyu2025,Boniforti2024}. For this reason, we will use the same main simulation settings in all models and compare results mainly between regions, because we found no validated WSS threshold in the 2022--2026 literature.
 
 \section{Methods}
 \subsection{Models and geometry}
-We use six models from four anatomies (Table~\ref{tab:models}). The two healthy models are segmented in 3D Slicer from MRA images of two healthy volunteers from CASILab \citep{Bullitt2005}. The two diseased models come from the IntrA dataset \citep{Yang2020intra}: AN208 has an aneurysm at the internal carotid artery (ICA) terminus and AN213 at the middle cerebral artery (MCA) bifurcation. We chose them because each has a single aneurysm and almost all of the surface is one connected piece. Every diseased case is used twice: with its aneurysm (A) and with the aneurysm removed (R). We keep the complete CoW in all models to preserve the connections between arteries \citep{Yang2024CoW}. The full workflow is shown in Fig.~\ref{fig:workflow}.
+We will use six models from four anatomies (Table~\ref{tab:models}). The healthy models are segmented in 3D Slicer from MRA images of two healthy volunteers from CASILab \citep{Bullitt2005}. The diseased models come from the IntrA dataset \citep{Yang2020intra}: AN208, with an aneurysm at the internal carotid artery (ICA) terminus, and AN213, with an aneurysm at the middle cerebral artery (MCA) bifurcation. We chose them because each has one aneurysm and a mostly connected surface. Each diseased case is used with its aneurysm (A) and with the aneurysm removed (R). We keep the complete CoW in all models. Figure~\ref{fig:workflow} shows the whole workflow.
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
@@ -86,12 +80,11 @@ D2\_A / D2\_R & AN213: aneurysm / removed & surface ready \\
   \node[box,right=of e,fill=green!10] (f) {Compare regions and models};
   \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\x)--(\y);
 \end{tikzpicture}
-\caption{Workflow of the study. The healthy models skip the aneurysm-removal step.}
+\caption{Overview of the workflow. Healthy models skip the aneurysm-removal step.}
 \label{fig:workflow}
 \end{figure*}
 
-\subsection{Surface preparation}
-The diseased surfaces are first repaired in Meshmixer (holes closed). Then all surfaces get the same treatment, so that differences in processing are not mistaken for differences between healthy and diseased vessels. We remove thin twigs and the vertebral arteries, and cut the distal branches at 45~mm from the ring. Each opening is cut flat, perpendicular to the vessel, and extended straight by five diameters (inlets) or three diameters (outlets), so the flow can develop before it reaches the region we study \citep{Yang2023visc}. The surface is remeshed with 0.4~mm triangles and every model is rotated into the same reference frame. The boundary zones get fixed names (for example \texttt{inlet\_ICA\_L}, \texttt{outlet\_MCA}, \texttt{wall}) so the six meshes can be compared. Each diseased model has three inlets and nine outlets (Fig.~\ref{fig:models}). Outlet names are assigned by position, and the left/right assignment still has to be checked.
+We prepare the surfaces in Meshmixer and with Python scripts, using the same steps for every model: we close holes, remove thin branches and the vertebral arteries, crop the long distal branches, and cut flat inlet and outlet openings with a short straight extension so that the flow can develop. The surface is remeshed with 0.4~mm triangles, all models are placed in the same reference frame, and the inlets, outlets and wall get fixed names so the meshes can be compared (Fig.~\ref{fig:models}).
 
 \begin{figure}[t]
 \centering
@@ -101,9 +94,7 @@ The diseased surfaces are first repaired in Meshmixer (holes closed). Then all s
 \end{figure}
 
 \subsection{Virtual aneurysm removal}
-In the two diseased models we remove the aneurysm and rebuild the vessel wall as smoothly as possible (Fig.~\ref{fig:removal}), as done in earlier studies \citep{Guo2023,Csippa2025,Yang2023paraclinoid}. We do not choose the region by eye: the IntrA experts marked the aneurysm dome and its neck, and we transfer these marks to our models by matching points by distance and by surface normal. The dome is deleted and the hole is closed with a smooth patch, which is generated by a script (hole filling and smoothing of the patch only). Then the model is aligned back to the common frame, remeshed with the same settings and checked to be watertight. The patch removes 0.033~mL for AN208 and 0.094~mL for AN213. We may also fill the holes by hand in Meshmixer and compare the two results.
-
-The result is only an estimate of the artery before the aneurysm, because the vessel may have changed as the aneurysm grew \citep{Csippa2025}. This is more uncertain for AN213, where the neck is at a bifurcation.
+In both diseased models the aneurysm is removed and the vessel wall is rebuilt as smoothly as possible (Fig.~\ref{fig:removal}). The region to remove is taken from the aneurysm labels that the IntrA experts provide, not chosen by eye, and the hole is closed with a smooth patch made by a script. This gives an estimate of the artery before the aneurysm formed. It is only an approximation, because the original vessel may have changed over time \citep{Csippa2025}. We may also fill the hole by hand in Meshmixer and compare both results.
 
 \begin{figure}[t]
 \centering
@@ -112,42 +103,22 @@ The result is only an estimate of the artery before the aneurysm, because the ve
 \label{fig:removal}
 \end{figure}
 
-\subsection{Computational mesh}
-Each surface is filled with tetrahedral cells using Fluent Meshing, with five thin prism layers along the wall (first layer about 0.05~mm, growth ratio 1.2) to capture the flow near the wall. We limit each mesh to 500\,000 cells. We will check mesh quality before running the simulations (orthogonal quality above 0.1, skewness below 0.9), use the same settings for all six models, and test mesh independence on one model.
-
-\subsection{Blood properties and assumptions}
-Blood flow is modelled as steady and laminar, with rigid walls and no slip at the wall. No slip means the blood speed at the wall is zero, which creates the velocity gradient near the wall from which WSS is calculated. Reported Reynolds numbers for this circulation are about 220--830 \citep{Yang2024CoW}, which supports a laminar model; we will check this with our meshes. A steady model with the average flow lets us compare bifurcations without simulating the whole heartbeat \citep{Li2022}.
-
-Blood is non-Newtonian, meaning that its viscosity changes with the shear rate. We use the Carreau law,
+\subsection{Meshing and CFD}
+Each model is meshed in Fluent Meshing with a limit of 500\,000 cells, including thin layers of cells along the wall, and mesh quality is checked before the simulations. Blood flow is modelled as steady and laminar, with rigid walls and no slip at the wall. Blood is non-Newtonian, so we use the Carreau law for its viscosity,
 \begin{equation}
 \mu(\dot\gamma)=\mu_\infty+(\mu_0-\mu_\infty)\,[1+(\lambda\dot\gamma)^2]^{(n-1)/2},
 \end{equation}
-where $\dot\gamma$ is the shear rate, with $\mu_0=0.056$~Pa\,s, $\mu_\infty=0.0035$~Pa\,s, $\lambda=3.313$~s, $n=0.3568$ and density $\rho=1060$~kg/m$^3$ \citep{Boniforti2024}. This matters most where the flow is slow, such as inside aneurysms and in the communicating arteries \citep{Yang2023visc,Lyu2025}.
+where $\dot\gamma$ is the shear rate, $\mu_0=0.056$~Pa\,s, $\mu_\infty=0.0035$~Pa\,s, $\lambda=3.313$~s, $n=0.3568$ \citep{Boniforti2024}.
 
-\subsection{Boundary conditions and simulation}
-We simulate in ANSYS Fluent. The three inlets (both ICAs and the basilar artery) are velocity inlets. The total inflow is 9.9~mL/s, the mean of the control group in Vikstr\"om et al.\ \citep{Vikstrom2024}. It is divided between the inlets according to their areas, so all inlets have the same mean velocity $U=Q/\sum A_\text{inlet}$ (Table~\ref{tab:inlet}). All outlets are pressure outlets at 0~Pa \citep{Guo2023,Yang2024CoW,Yang2023visc}. We consider a run converged when the residuals are below $10^{-5}$ and the mass imbalance is below 0.1\,\%. The same settings are used in all six models (Table~\ref{tab:settings}).
-
-\begin{table}[t]
-\centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Inlet velocity for $Q=9.9$~mL/s split by area (healthy models will follow once their surfaces are finished).}
-\label{tab:inlet}
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Model & $\sum A_\text{inlet}$ (mm$^2$) & $U$ (m/s) \\
-\midrule
-D1\_A, D1\_R & 41.00 & 0.241 \\
-D2\_A, D2\_R & 39.78 & 0.249 \\
-\bottomrule
-\end{tabular}
-\end{table}
+The model has three inlets: the two internal carotid arteries and the basilar artery. A total inflow of 9.9~mL/s \citep{Vikstrom2024} is distributed by inlet area, which gives about 0.24--0.25~m/s at every inlet, and the outlets are set to 0~Pa gauge \citep{Guo2023,Yang2024CoW,Yang2023visc}. These assumptions allow consistent comparisons, although they do not reproduce each patient's exact physiological conditions (Table~\ref{tab:settings}).
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption{Simulation settings (the same for all models).}
+\caption{Planned simulation settings (the same for all models).}
 \label{tab:settings}
 \begin{tabular}{@{}ll@{}}
 \toprule
-Setting & Choice \\
+Setting & Planned choice \\
 \midrule
 Flow & steady, laminar \\
 Vessel walls & rigid, no slip \\
@@ -159,29 +130,21 @@ Mesh size & up to 500\,000 cells per model \\
 \end{tabular}
 \end{table}
 
-\subsection{Measurements and comparison}
-We compare four groups of places: (i) the neck of the aneurysm in the diseased models (in the R models, the patch that replaced the dome); (ii) the same bifurcation in the healthy models (ICA terminus and MCA bifurcation); (iii) the same bifurcation on the opposite side of the diseased models, which never had an aneurysm in that patient, as in \citep{Yang2023paraclinoid}; and (iv) the other bifurcations as controls. For each place we take the wall within 1.5 parent-artery diameters of the bifurcation apex (or neck centre), with the same rule for all models.
+\subsection{Analysis and comparison}
+For each bifurcation we will measure peak and mean WSS, WSS gradient (how fast WSS changes along the wall), pressure, velocity, bifurcation angle and diameter ratio. We will compare the aneurysm site with the same region after removal, with the corresponding healthy bifurcations, with the same bifurcation on the opposite side, and with unaffected regions of the same geometry. Results will be shown as WSS maps, simple tables and comparisons between regions. Since we have only a few models, the conclusions will describe trends and not the clinical probability of aneurysm formation.
 
-For each place we will measure: peak and mean WSS; WSS divided by the mean WSS of the straight arteries of the same model (relative WSS, as in \citep{Konsens2026}); the WSS gradient, which shows how fast WSS changes along the wall, calculated in ParaView; pressure and velocity at the apex; and the bifurcation angle and the diameter ratio between daughter and parent arteries \citep{Guo2023}.
-
-Our four questions are: (a) is the neck of each R model among the places with the highest WSS, WSS gradient and pressure, compared with the other bifurcations and the opposite side; (b) do H1 and H2 show the same at the equivalent bifurcation; (c) how does the flow at the site change between the A and R models; and (d) does the daughter branch with the smaller angle have the higher stress \citep{Guo2023}. If the neck turns out not to be a high-stress place, that is also a result, since high-WSS spots also exist where no aneurysm formed \citep{Yang2023paraclinoid}.
-
-\subsection{Planned analysis and limitations}
-The analysis follows five steps: (1) check the quality of the six surfaces and meshes; (2) run the simulations until they converge; (3) extract the measurements above; (4) compare each A model with its R model and the aneurysm places with the healthy, opposite-side and control places; (5) summarise the differences and discuss what they could mean for aneurysm formation. We plan to show WSS maps of the D1 and D2 models (A and R), a table of the measurements and a ranking of the places by WSS, WSS gradient and pressure.
-
-The model has several limitations. Rigid walls and steady flow mean we cannot calculate pulsatile quantities such as the oscillatory shear index. Zero-pressure outlets set the flow split by geometry alone, while real brain territories have different resistances \citep{Vikstrom2024}. The healthy and diseased models come from different sources. The removed aneurysm is only an estimate of the original artery. We have only two patients with aneurysms, at the ICA terminus and the MCA bifurcation, so our results describe trends and cannot be generalised.
+\subsection{Planned workflow and limitations}
+First we check the surfaces and meshes, then run the simulations, extract the measurements, compare the regions and interpret the results. The simulations use rigid walls and steady flow, so pulsatile measures such as the oscillatory shear index cannot be calculated. The removal of an aneurysm only estimates the original vessel shape, the healthy and diseased models come from different sources, and the number of patients is small.
 
 \section{Objectives}
-\label{sec:obj}
 \textbf{Main objective.} To compare local haemodynamics at Circle of Willis bifurcations and investigate their possible relationship with aneurysm formation.
 
 \textbf{Specific objectives.}
 \begin{itemize}
-  \item Build six Circle of Willis models from MRA images and a public aneurysm dataset: healthy, with aneurysm, and with the aneurysm virtually removed.
-  \item Run CFD simulations of all models in ANSYS Fluent with identical settings.
-  \item Measure WSS, WSS gradient, pressure, velocity, bifurcation angle and diameter ratio at selected bifurcations.
-  \item Compare the aneurysm site with the same region after removal, with the healthy bifurcations, with the opposite side and with the other bifurcations.
-  \item Check whether the differences are consistent with a relationship between local blood flow and aneurysm formation.
+  \item Prepare six vascular models and virtually remove the aneurysm in two of them.
+  \item Run CFD simulations in ANSYS Fluent under identical conditions.
+  \item Measure WSS, pressure, velocity, bifurcation angle and diameter.
+  \item Compare aneurysm sites with the same region after removal, with healthy bifurcations and with unaffected regions of the same geometry.
 \end{itemize}
 
 \bibliography{references}
