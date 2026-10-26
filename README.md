@@ -12,7 +12,8 @@ The four diseased models have CFD-ready **surfaces**. **Next: volume meshes in F
 | `tools/` | scripts that make the files; install notes in [tools/README.md](tools/README.md) |
 | `docs/` | plan, parameters, literature, decisions, status; start at [CLAUDE.md](CLAUDE.md) |
 | `results/comparison/` | cross-model comparison |
-| `report/`, `skills/`, `archive/` | decks, agent skills, superseded files |
+| `report/` | seminar deck and the first-draft paper (`CoW_Group_First_Draft/` LaTeX source, `.pdf`, `.zip` for Overleaf) |
+| `skills/`, `archive/` | agent skills, superseded files |
 
 File names are `<MODEL>_<step>_<variant>_<date>`: the step in the name is the last step applied.
 

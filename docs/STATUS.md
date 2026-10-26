@@ -26,6 +26,7 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 - 19/10/2026: Carreau blood (A9); four-geometry plan; IntrA inspected (only `complete/` usable; 103 whole trees); AN208 and AN213 extracted.
 - 20/10/2026: D1_A and D2_A cropped, cut, aligned (ring frame) and remeshed at 0.4 mm. Correction: AN208's aneurysm is on the ICA terminus, not the AComA. Supervisor (Manal Barrouhou) agreed with the approach and asked for supporting literature (A1, A11, A12, A13 in 04 §A-bis); plan changed to six models; script fills of both necks made (0.033 and 0.094 mL removed).
 - 21/10/2026: volume-meshing tests; project environment `.venv` created; repository workflow written.
+- 25–26/10/2026: first-draft paper written in LaTeX (`report/CoW_Group_First_Draft/`), commit hooks added (`.githooks/`), H2 candidate surface received.
 - 22–24/10/2026: project pushed to github.com/hugojal/CoW-Aneurysms (PR 1 merged). Repository reorganised by model and step (`models/<ID>/<step folder>/`, `tools/`, `archive/`), files renamed `<MODEL>_<step>_<variant>_<date>`, docs and scripts updated to the new paths (`finish_removed.py` re-tested: reproduces D1_R, 82,476 faces, 5.058 mL).
 
 ## Open
@@ -34,6 +35,7 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 - WSS gradient computation (probably the ParaView surface gradient); ROI size rule is 1.5 parent diameters (08 §2).
 - Healthy models: surface meshes (68 y and 57 y) exist with the team but are not in the repo; commit them as `H1 surface-clean: ...` and `H2 surface-clean: ...`.
 - ICA/BA flow ratio from 2022+ literature (04 §D), optional.
+- First-draft paper (`report/CoW_Group_First_Draft*`, 26/10/2026): done; update the models table and status wording when volume meshes exist. Reference list verified against PubMed 25/10/2026 except IntrA (pages) and Bullitt 2005 (confirm it is the paper the CASILab data page asks to cite).
 - Abstract-only papers (A4–A6, A8) need their full text read before they are cited in the report.
 - The seminar deck (`report/MOS_Seminar_2_Circle_of_Willis_v3.pptx`) slide 11 still words the steady-flow limitation as "no OSI or time-averaged WSS"; see 05 for the corrected wording.
 
