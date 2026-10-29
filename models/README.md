@@ -1,6 +1,6 @@
 # models — one folder per model, one subfolder per step
 
-Six models: **H1, H2** (healthy), **D1_A, D2_A** (diseased, with aneurysm), **D1_R, D2_R** (same diseased anatomies, aneurysm virtually removed). D1 = IntrA AN208 (ICA terminus aneurysm), D2 = IntrA AN213 (MCA bifurcation aneurysm). Plan: [docs/08](../docs/08-model-matrix-and-aneurysm-removal.md). Updated 25/10/2026.
+Six models: **H1, H2** (healthy), **D1_A, D2_A** (diseased, with aneurysm), **D1_R, D2_R** (same diseased anatomies, aneurysm virtually removed). D1 = IntrA AN208 (ICA terminus aneurysm), D2 = IntrA AN213 (MCA bifurcation aneurysm). Plan: [docs/08](../docs/08-model-matrix-and-aneurysm-removal.md). Updated 29/10/2026.
 
 ## Where to find a file
 
@@ -34,9 +34,10 @@ Steps (same words as in the commit messages, [docs/09](../docs/09-repo-workflow.
 | D2_A | done | – | **done** | todo | todo | todo |
 | D2_R | – | script fill | **done** | todo | todo | todo |
 | H1 | todo | – | todo | todo | todo | todo |
-| H2 | provided, checks pending | – | candidate only (uncapped, no zones) | todo | todo | todo |
+| H2 | candidate; connectivity checks pending | – | candidate; uncapped, unvalidated | todo | todo | todo |
 
 Next for the diseased models: **volume-mesh** in Fluent Meshing ([docs/07](../docs/07-meshing-and-fluent-brief.md)).
 
 ## Rules that apply to every file here
 Units mm; common ring frame (see [tools/surface-remesh/README.md](../tools/surface-remesh/README.md)); never overwrite a file, add a new date; no patient identifiers; IntrA-derived files are research-use data, keep them in this private repo only.
+

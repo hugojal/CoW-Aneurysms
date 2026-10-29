@@ -1,14 +1,7 @@
-# H2 surface-clean — 24/10/2026
+# H2 input — 29/10/2026
 
-- Input provided by the model owner: `export_patient57years.stl`.
-- User reports completing segmentation and surface meshing today.
-- Binary STL header: `MESHMIXER-STL-BINARY-FORMAT`; 49,120 triangles; 2,456,084 bytes.
-- Software version, processing settings, units, and watertightness were not recorded in the provided file; verify before remeshing.
-- Source geometry: H2, healthy volunteer MRA, 57 y (CASILab/UNC), according to the project geometry plan. No patient identifier included.
+The former 57-year-old geometry was withdrawn by the model owner: its Circle of Willis was split into two blocks and the communicating arteries were extremely thin, so it could not provide a connected flow path.
 
-## H2 segmentation assets added 25/10/2026
+The replacement is the 58-year-old case supplied in the user's willis/cow folder (files named topcow_mr_sano2). The model owner reports slightly thickening the communicating arteries to connect the blocks. This geometry change needs connectivity checks and should be quantified before interpreting flow. Dataset provenance and eligibility as a healthy control remain to be confirmed.
 
-- `H2_segmentation_source_20261025.nrrd.zip` contains the supplied `Segmentation.nrrd` (extract to obtain the original NRRD volume).
-- `H2_segmentation_binary_20261025.stl` is the binary surface from `clean_seg/topcow_mr_patient57_binary.stl` (40,565 triangles; 2,028,284 bytes).
-- Model owner confirmed this folder is the same H2 CASILab/UNC volunteer.
-- The NRRD was 52,429,325 bytes uncompressed; it is stored compressed to meet the repository's file-size guidance.
+H2_segmentation_binary_20261029.stl is the supplied binary segmentation surface (7,824,584 bytes). No NRRD volume was included in the new folder.

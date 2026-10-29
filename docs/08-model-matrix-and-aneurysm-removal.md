@@ -12,16 +12,16 @@ Question: do the places where aneurysms form already show a distinct flow signat
 | **R** | Diseased anatomy with the **aneurysm virtually removed** (pre-aneurysm estimate) | Is the future aneurysm site already a high-risk site? Do the healthy models match? (the validation) |
 | **A** | Diseased anatomy **with** the aneurysm | Descriptive only: what the flow does once the aneurysm exists (e.g. lower stress on the dome) |
 
-| ID | Anatomy | State | Where / source | Status 24/10/2026 |
+| ID | Anatomy | State | Where / source | Status 29/10/2026 |
 |---|---|---|---|---|
 | H1 | healthy volunteer 1 (68 y) | H | CASILab/UNC MRA, `models/H1/` | segmented by the team; surface not in the repo yet |
-| H2 | healthy volunteer 2 (57 y) | H | CASILab/UNC MRA, `models/H2/` | segmented by the team; surface not in the repo yet |
+| H2 | MRA case, 58 y (provisional H2; source and healthy-control status pending) | H provisional | files named topcow_mr_sano2, models/H2/ | binary segmentation surface supplied; replacement candidates pending validation |
 | D1_A | IntrA AN208, ICA terminus aneurysm | A | `models/D1_A/` | surface **done**; volume mesh next |
 | D1_R | same, aneurysm removed | R | `models/D1_R/` | script fill done and finished; a Meshmixer fill is optional |
 | D2_A | IntrA AN213, MCA bifurcation aneurysm | A | `models/D2_A/` | surface **done**; volume mesh next |
 | D2_R | same, aneurysm removed | R | `models/D2_R/` | script fill done and finished; a Meshmixer fill is optional |
 
-D1 = AN208 and D2 = AN213 everywhere in `models/<ID>/` and `results/`. All six models must use the same ring frame, the same opening names, the same boundary conditions and the same remesh settings (see [07](07-meshing-and-fluent-brief.md)).
+D1 = AN208 and D2 = AN213 everywhere in `models/<ID>/` and `results/`. All six models must use the same ring frame, the same opening names, the same boundary conditions and the same remesh settings (see [07](07-meshing-and-fluent-brief.md)). H2 is provisional until its dataset and healthy-control eligibility are confirmed.
 
 ## 2. What is compared
 
@@ -89,3 +89,4 @@ Outcome that is NOT a failure: if the neck patch is not a hotspot. A12 reports h
 3. **Now:** volume meshes of the four diseased models (Fluent Meshing by hand, at most 500k cells, [07](07-meshing-and-fluent-brief.md)), one mesh-independence check.
 4. Fluent runs, all with the same settings (03): Carreau blood, steady, same total inflow split by area, 0 Pa outlets.
 5. ROI metrics, comparison, report.
+
