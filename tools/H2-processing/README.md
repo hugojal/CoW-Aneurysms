@@ -1,9 +1,10 @@
-# H2 processing scripts and candidate outputs
+# H2 processing scripts
 
-Copied from the supplied `C:\Users\natal\cow` folder on 25/10/2026. The model owner confirmed this is H2 (CASILab/UNC healthy volunteer, 57 y).
+These scripts serve the provisional H2 model and use paths relative to the repository root.
 
-Scripts: `comprobar.py` inspects the NRRD; `interactive_centerline_generation.py` generates centerlines from the binary STL; `radius_aware_remeshing.py` creates an adaptive surface candidate; `cow_cut_generation.py` cuts the surface perpendicular to centerlines and explicitly does not cap the openings.
+- comprobar.py inspects an NRRD segmentation; pass a path as its first argument. The 58-year-old folder did not include an NRRD volume.
+- interactive_centerline_generation.py generates centerlines from the H2 binary segmentation surface.
+- radius_aware_remeshing.py creates the adaptive surface candidate.
+- cow_cut_generation.py cuts perpendicular to centerlines and explicitly writes an uncapped surface.
 
-The scripts retain their original absolute `C:/Users/natal/cow` paths and patient57 filenames, so adjust paths before running on another machine. **Open deviation from docs/09 rule 10 (no absolute paths): the owner should change them to repo-relative paths (`models/H2/...`).** Script/runtime versions and parameter provenance were not supplied.
-
-Candidate outputs are in `models/H2/1_surface/` (`H2_surface-remesh_*_20261025.*`). They have not passed the shared surface recipe, watertightness, opening/zone naming, or common-frame checks. Do not use the uncapped cut STL for volume meshing yet.
+The source folder did not include tool/runtime versions or settings. The cut candidate is not CFD-ready; apply the shared ring frame, cap and name openings/zones, and validate connectivity and watertightness before volume meshing. The model owner reports thickening the communicating arteries; quantify and document that modification.

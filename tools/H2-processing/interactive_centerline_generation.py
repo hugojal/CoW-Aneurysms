@@ -2,14 +2,16 @@
 # Guided endpoint picking with anatomy flags, then vmtkCenterlines.
 
 import vtk
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[2]
 from vmtk import vmtkscripts
 
-INPUT_DIR = "C:/Users/natal/cow/clean_seg"
-OUTPUT_DIR = "C:/Users/natal/cow/centerlines"
-FILENAME_N = "patient57"
+INPUT_DIR = REPO_ROOT / "models" / "H2" / "0_input"
+OUTPUT_DIR = REPO_ROOT / "models" / "H2" / "1_surface"
+FILENAME_N = "sano2"
 
-INPUT_FILENAME = "topcow_mr_"+FILENAME_N+"_binary.stl"
-OUT_FILENAME = "topcow_mr_"+FILENAME_N+".vtp"
+INPUT_FILENAME = "H2_segmentation_binary_20261029.stl"
+OUT_FILENAME = "H2_surface-remesh_centerlines_20261029.vtp"
 
 
 INPUT_SURFACE     = f"{INPUT_DIR}/{INPUT_FILENAME}"
@@ -288,3 +290,4 @@ writer.SetInputData(clean.GetOutput())
 writer.Write()
 
 print(f"Done: {OUT_CENTERLINES_VTP}")
+

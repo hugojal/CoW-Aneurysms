@@ -5,17 +5,19 @@
 # UPDATED: Cutting plane normal from centerline direction at offset position
 
 import math, vtk
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[2]
 from vmtk import vmtkscripts
 
-SURF_DIR       = "C:/Users/natal/cow/surface_mesh"   # salida del paso anterior
-CENTERLINE_DIR = "C:/Users/natal/cow/centerlines"    # el mismo .vtp limpio
-OUT_DIR        = "C:/Users/natal/cow/cut_mesh"       # otra carpeta nueva, hay que crearla
+SURF_DIR = REPO_ROOT / "models" / "H2" / "1_surface"
+CENTERLINE_DIR = REPO_ROOT / "models" / "H2" / "1_surface"
+OUT_DIR = REPO_ROOT / "models" / "H2" / "1_surface"
 
-FILENAME_N = "patient57"
+FILENAME_N = "sano2"
 
-INPUT_FILENAME = "topcow_mr_"+FILENAME_N+".vtp"
-CL_FILENAME = "topcow_mr_"+FILENAME_N+".vtp"
-OUT_FILENAME = "topcow_mr_"+FILENAME_N+".stl"
+INPUT_FILENAME = "H2_surface-remesh_adaptive_candidate_20261029.vtp"
+CL_FILENAME = "H2_surface-remesh_centerlines_20261029.vtp"
+OUT_FILENAME = "H2_surface-remesh_cut-uncapped_candidate_20261029.stl"
 
 SURF_IN     = f"{SURF_DIR}/{INPUT_FILENAME}"
 CL_IN       = f"{CENTERLINE_DIR}/{CL_FILENAME}"
@@ -369,3 +371,4 @@ else:
 w2=vtk.vtkSTLWriter();         w2.SetFileName(OUT_STL); w2.SetInputData(work); w2.Write()
 print(f"Done → {OUT_STL}")
 print(f"Final mesh has {work.GetNumberOfPoints()} points and {work.GetNumberOfCells()} cells")
+

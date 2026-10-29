@@ -1,15 +1,17 @@
 import vtk
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[2]
 from vmtk import vmtkscripts
 
 # ----------------- I/O -----------------
-SURF_DIR       = "C:/Users/natal/cow/clean_seg"      # donde está el STL (tu antiguo INPUT_DIR)
-CENTERLINE_DIR = "C:/Users/natal/cow/centerlines"    # donde está el .vtp limpio (tu antiguo OUTPUT_DIR)
-OUT_DIR        = "C:/Users/natal/cow/surface_mesh"   # carpeta nueva para la malla remallada
-FILENAME_N = "patient57"
+SURF_DIR = REPO_ROOT / "models" / "H2" / "0_input"
+CENTERLINE_DIR = REPO_ROOT / "models" / "H2" / "1_surface"
+OUT_DIR = REPO_ROOT / "models" / "H2" / "1_surface"
+FILENAME_N = "sano2"
 
-INPUT_FILENAME = "topcow_mr_"+FILENAME_N+"_binary.stl"
-CL_FILENAME = "topcow_mr_"+FILENAME_N+".vtp"
-OUT_FILENAME = "topcow_mr_"+FILENAME_N+".vtp"
+INPUT_FILENAME = "H2_segmentation_binary_20261029.stl"
+CL_FILENAME = "H2_surface-remesh_centerlines_20261029.vtp"
+OUT_FILENAME = "H2_surface-remesh_adaptive_candidate_20261029.vtp"
 
 SURF_IN     = f"{SURF_DIR}/{INPUT_FILENAME}"
 CL_IN       = f"{CENTERLINE_DIR}/{CL_FILENAME}"
@@ -129,3 +131,4 @@ w.SetInputData(smoothed)
 w.Write()
 
 print(f"Done: {SURF_OUT}")
+
