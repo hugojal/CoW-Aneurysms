@@ -62,6 +62,7 @@ def main():
     ap.add_argument("--cores", type=int, default=4)
     ap.add_argument("--angle", default="70")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--poly", action="store_true", help="convert the tetrahedra to polyhedra (lifts the minimum orthogonal quality)")
     a = ap.parse_args()
     bdf, outdir = Path(a.bdf).resolve(), Path(a.outdir).resolve()
     openings = json.load(open(a.openings))["openings"]
@@ -97,6 +98,11 @@ def main():
         t = "velocity-inlet" if o["type"] == "inlet" else "pressure-outlet"
         s.tui.define.boundary_conditions.modify_zones.zone_type(o["name"], t)
 
+    if a.poly:
+        s.tui.mesh.polyhedra.convert_domain()
+        s.tui.mesh.check()
+        s.tui.mesh.quality()
+
     # the BDF cell zone is imported as a solid: change it to fluid (class step 11)
     s.tui.define.boundary_conditions.modify_zones.zone_type("solid-1", "fluid")
 
@@ -125,7 +131,14 @@ def main():
         s.settings.setup.cell_zone_conditions.fluid[z].material = "blood"
 
     # boundary conditions
-    a_in = sum(v[2] for k, v in mapping.items() if v[0].startswith("inlet")) * 1e-6  # m2
+    # measure the inlet area on the mesh actually solved (the polyhedra conversion changes the caps slightly)
+    si_ = s.settings.results.report.surface_integrals
+    a_in = 0.0
+    for o in openings:
+        if o["type"] == "inlet":
+            zn = o["name"].lower()
+            s.tui.surface.zone_surface("area_" + zn, zn)
+            a_in += si_.get_area(surface_names=["area_" + zn])["area_" + zn]  # m2
     U = Q_TOTAL / a_in
     print(f"INLET AREA {a_in*1e6:.3f} mm2  U = {U:.4f} m/s")
     for o in openings:

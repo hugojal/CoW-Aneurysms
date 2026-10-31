@@ -25,15 +25,21 @@ def main():
     for f in ("wall-shear", "pressure"):
         r.area_weighted_avg("ws", "()", f, "no"); r.facet_max("ws", "()", f, "no")
     s.tui.mesh.quality()
+    try:
+        s.tui.mesh.report_quality()
+    except Exception:
+        pass
+    ncell = s.settings.mesh.get_info() if False else None
     s.tui.file.stop_transcript(); s.exit()
     txt = tr.read_text(errors="ignore")
     flows = {m.group(1): float(m.group(2)) for m in re.finditer(r"^\s+((?:inlet|outlet)_\w+)\s+(-?[\d.e+-]+)\s*$", txt, re.M)}
     vals = [float(m.group(1)) for m in re.finditer(r"^\s+ws\s+(-?[\d.e+-]+)\s*$", txt, re.M)]
     net = re.search(r"Net\s+(-?[\d.e+-]+)", txt)
     oq = re.search(r"Minimum Orthogonal Quality =\s+([\d.e+-]+)", txt); ar = re.search(r"Maximum Aspect Ratio =\s+([\d.e+-]+)", txt)
+    sk = re.search(r"Maximum cell skewness\s*[=:]\s*([\d.e+-]+)", txt, re.I)
     out = {"model": a.model, "case": case.name, "mass_flow_kg_s": flows, "net_mass_imbalance_kg_s": float(net.group(1)) if net else None,
            "wall_shear_stress_pa": {"area_avg": vals[0], "facet_max": vals[1]}, "wall_static_pressure_pa": {"area_avg": vals[2], "facet_max": vals[3]},
-           "mesh_quality": {"min_orthogonal_quality": float(oq.group(1)), "max_aspect_ratio": float(ar.group(1))}}
+           "mesh_quality": {"min_orthogonal_quality": float(oq.group(1)), "max_aspect_ratio": float(ar.group(1)), "max_cell_skewness": float(sk.group(1)) if sk else None}}
     Path(a.out).write_text(json.dumps(out, indent=2)); print(json.dumps(out))
 
 

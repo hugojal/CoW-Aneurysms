@@ -13,7 +13,7 @@ Other programs used by hand: **Meshmixer** (surface repair, optional neck fill),
 | `aneurysm-removal/` | `aneurysm-removal` | `make_removal_aids.py` (needs raw IntrA, not in the repo) and `finish_removed.py` (registers, remeshes, splits zones) |
 | `H2-processing/` | `surface-remesh` (H2) | Candidate scripts from the H2 owner (centerlines, adaptive remesh, cut). Uncapped; absolute paths still to fix |
 | `fluent-setup/` | `fluent-setup` | `setup_steady_cow.py`: headless PyFluent set-up and run of one model (import BDF, name zones from the openings JSON, Carreau, 9.9 mL/s split by area, 0 Pa outlets, steady). `report_case.py` writes the JSON summary of a saved case. Needs `ansys-fluent-core` (the venv in `mcp/` of the course folder has it) and Fluent 26.1 |
-| `volume-mesh/` | `volume-mesh` | `make_volume_mesh.py`: fTetWild tetrahedral mesh to BDF. **Unvalidated fallback**; the agreed route is Fluent Meshing by hand |
+| `volume-mesh/` | `volume-mesh` | `gmsh_mesh.py`: surface clean-up (micro-edges, `--repair` for self-intersections) and Gmsh tetrahedra to BDF; use with `setup_steady_cow.py --poly`. `make_volume_mesh.py`: fTetWild tetrahedral mesh to BDF. **Unvalidated fallback**; the agreed route is Fluent Meshing by hand |
 
 Scripts find the repo root from their own location, so run them from anywhere, for example
 `python tools/aneurysm-removal/finish_removed.py AN208 <in.stl> models/D1_R/1_surface meshmixer-fill_YYYYMMDD`.
