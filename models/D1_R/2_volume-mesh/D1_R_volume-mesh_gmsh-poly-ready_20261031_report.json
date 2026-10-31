@@ -1,0 +1,13 @@
+{
+  "model": "D1_R",
+  "input": "D1_R_surface-remesh_script-fill_20261020.stl",
+  "input_volume_mL": 5.058068220907407,
+  "self_intersecting_faces_before_repair": 13,
+  "self_intersections_after": 0,
+  "faces": 82554,
+  "watertight": true,
+  "volume_mL": 5.056554063816551,
+  "triangles_quality_below_0_1": 0,
+  "min_triangle_quality": 0.15281136679782906,
+  "tetrahedra": 268058
+}
