@@ -1,20 +1,31 @@
 {
   "model": "D2_A",
-  "date": "31/10/2026",
-  "source": "values read from the saved case/data with the Fluent report commands (mass flow, surface integrals, mesh quality)",
-  "status": "exploratory: mesh fails the project quality criteria",
-  "iterations": 2500,
-  "final_residuals": {"continuity": 1.49e-05, "x-velocity": 7.3e-08, "y-velocity": 8.3e-08, "z-velocity": 8.7e-08},
-  "inlet_velocity_m_s": 0.2497,
+  "case": "D2_A_fluent-setup_steady-carreau_20261031.cas.h5",
   "mass_flow_kg_s": {
-    "inlet_BA": 0.0024489, "inlet_ICA_L": 0.0036129, "inlet_ICA_R": 0.0044323,
-    "outlet_ACA_1": -0.0015835, "outlet_MCA_L_1": -0.0011773, "outlet_MCA_L_2": -0.00093257,
-    "outlet_MCA_L_3": -0.00068144, "outlet_MCA_R_1": -0.0013067, "outlet_MCA_R_2": -0.0018102,
-    "outlet_PCA_L_1": -0.0014923, "outlet_PCA_L_2": -0.00026846, "outlet_PCA_R_1": -0.0012415
+    "inlet_ba": 0.0024488702,
+    "inlet_ica_l": 0.0036128608,
+    "inlet_ica_r": 0.0044322689,
+    "outlet_aca_1": -0.0015835431,
+    "outlet_mca_l_1": -0.0011772848,
+    "outlet_mca_l_2": -0.00093257426,
+    "outlet_mca_l_3": -0.00068144324,
+    "outlet_mca_r_1": -0.0013067323,
+    "outlet_mca_r_2": -0.0018101596,
+    "outlet_pca_l_1": -0.0014922857,
+    "outlet_pca_l_2": -0.00026845939,
+    "outlet_pca_r_1": -0.0012415174
   },
-  "net_mass_imbalance_kg_s": 2.5e-10,
-  "wall_shear_stress_pa": {"area_avg": 4.00, "facet_max": 34.28},
-  "wall_static_pressure_pa": {"area_avg": 530.4, "facet_max": 1050.1, "facet_min": -17.7},
-  "inlet_static_pressure_pa": {"ICA_L": 1015.8, "ICA_R": 1038.9, "BA": 519.8},
-  "mesh_quality": {"min_orthogonal_quality": 5.86e-05, "max_aspect_ratio": 132.1, "cells": 252746}
+  "net_mass_imbalance_kg_s": 2.5072381e-10,
+  "wall_shear_stress_pa": {
+    "area_avg": 4.0007403,
+    "facet_max": 34.282677
+  },
+  "wall_static_pressure_pa": {
+    "area_avg": 530.36995,
+    "facet_max": 1050.1007
+  },
+  "mesh_quality": {
+    "min_orthogonal_quality": 5.86241e-05,
+    "max_aspect_ratio": 132.088
+  }
 }

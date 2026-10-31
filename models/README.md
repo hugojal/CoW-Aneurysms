@@ -29,10 +29,10 @@ Steps (same words as in the commit messages, [docs/09](../docs/09-repo-workflow.
 
 | Model | surface-clean | aneurysm-removal | surface-remesh | volume-mesh | fluent-setup | results |
 |---|---|---|---|---|---|---|
-| D1_A | done | – | **done** | todo | todo | todo |
-| D1_R | – | script fill | **done** | todo | todo | todo |
+| D1_A | done | – | **done** | candidate (Gmsh, fails quality) | exploratory run 31/10 | todo |
+| D1_R | – | script fill | **done** | candidate (Gmsh, fails quality) | exploratory run 31/10 | todo |
 | D2_A | done | – | **done** | candidate (Gmsh, fails quality) | exploratory run 31/10 | todo |
-| D2_R | – | script fill | **done** | todo | todo | todo |
+| D2_R | – | script fill | **done** | candidate (Gmsh, fails quality) | exploratory run 31/10 | todo |
 | H1 | todo | – | todo | todo | todo | todo |
 | H2 | candidate; connectivity checks pending | – | candidate; uncapped, unvalidated | todo | todo | todo |
 
