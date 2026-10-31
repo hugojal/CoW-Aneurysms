@@ -1,6 +1,6 @@
 # STATUS
 
-Last update: 29/10/2026 (H2 replacement case and withdrawn geometry documented). Per-model status table: [models/README.md](../models/README.md).
+Last update: 31/10/2026 (D2_A volume-mesh candidate added; H2 replacement case documented). Per-model status table: [models/README.md](../models/README.md).
 
 ## Where we are
 Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; plan in [08](08-model-matrix-and-aneurysm-removal.md)).
@@ -10,10 +10,10 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 | surface-clean | done | – | done | – | todo | 58 y candidate; connectivity checks pending |
 | aneurysm-removal | – | script fill | – | script fill | – | – |
 | surface-remesh (CFD-ready surface) | **done** | **done** | **done** | **done** | todo | 58 y candidates; uncapped and unvalidated |
-| volume-mesh | **next** | **next** | **next** | **next** | todo | todo |
+| volume-mesh | **next** | **next** | candidate (Gmsh BDF; validation pending) | **next** | todo | todo |
 | fluent-setup / results | todo | todo | todo | todo | todo | todo |
 
-**Next step: volume meshes of the four diseased models, by hand in Fluent Meshing**, recipe in [07](07-meshing-and-fluent-brief.md). Inlet velocities: 0.241 m/s (D1) and 0.249 m/s (D2). H2 has the 58-year-old binary surface and candidate centerline/remesh/cut files. Its communicating arteries were slightly thickened by the owner to connect two blocks; connectivity and geometric effect need validation. The cut STL is uncapped and not CFD-ready. Confirm its source and healthy-control eligibility, then apply the shared ring frame, openings/zones and surface checks. H1 still needs its surface recipe.
+**Next step: volume meshes of the four diseased models, by hand in Fluent Meshing**, recipe in [07](07-meshing-and-fluent-brief.md). D2_A now has a Gmsh BDF candidate (31/10/2026); its quality and Fluent zone compatibility are unvalidated, so the volume-mesh step remains open. Inlet velocities: 0.241 m/s (D1) and 0.249 m/s (D2). H2 has the 58-year-old binary surface and candidate centerline/remesh/cut files. Its communicating arteries were slightly thickened by the owner to connect two blocks; connectivity and geometric effect need validation. The cut STL is uncapped and not CFD-ready. Confirm its source and healthy-control eligibility, then apply the shared ring frame, openings/zones and surface checks. H1 still needs its surface recipe.
 
 ## Decisions taken (details in [05](05-open-decisions.md))
 - Six models in three states; blood is Carreau; steady, laminar, rigid wall, 9.9 mL/s split by inlet area, 0 Pa outlets; WSS compared relatively (no fixed thresholds). Known limitations (steady flow gives no OSI, 0 Pa outlets, different processing and sources) are listed in 05.
@@ -22,6 +22,7 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 - Git: everyone pushes directly to `main`, one commit per finished step of one model, message `<MODEL> <step>: ...` ([09](09-repo-workflow.md)).
 
 ## History
+- 31/10/2026: D2_A Gmsh BDF volume-mesh candidate added with source `.geo`; node/element counts recorded, but project acceptance checks remain pending.
 - 18/10/2026: scaffold, literature redone with a 2022–2026 limit (PubMed and full texts), parameters in [03](03-parameters.md).
 - 19/10/2026: Carreau blood (A9); four-geometry plan; IntrA inspected (only `complete/` usable; 103 whole trees); AN208 and AN213 extracted.
 - 20/10/2026: D1_A and D2_A cropped, cut, aligned (ring frame) and remeshed at 0.4 mm. Correction: AN208's aneurysm is on the ICA terminus, not the AComA. Supervisor (Manal Barrouhou) agreed with the approach and asked for supporting literature (A1, A11, A12, A13 in 04 §A-bis); plan changed to six models; script fills of both necks made (0.033 and 0.094 mL removed).
@@ -44,6 +45,9 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 - Brief said Meng 2014 was in *Stroke*; it is in *AJNR*. WSS thresholds dropped (unconfirmed).
 - `/deep-research` is not available here; a project version is in `skills/deep-research/`.
 - Methodology presentation was on 21/10/2026.
+
+
+
 
 
 
