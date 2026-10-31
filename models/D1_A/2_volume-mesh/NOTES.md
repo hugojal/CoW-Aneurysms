@@ -1,8 +1,9 @@
 # D1_A volume-mesh candidate — 31/10/2026
 
-Gmsh (4.15.2) tetrahedral mesh of `../1_surface/` surface (repaired copy, see below): `D1_A_volume-mesh_gmsh_candidate_20261031.bdf` (267,848 (surface repaired first) tetrahedra), generated with the same script as D2_A (`D1_A_volume-mesh_gmsh_candidate_20261031.geo`: Delaunay, facet-overlap tolerance 1e-8, one volume `vessel_lumen`, no boundary names, no prism layers). Zones are recovered in Fluent from the openings JSON by `tools/fluent-setup/setup_steady_cow.py`.
+Made by `tools/volume-mesh/gmsh_mesh.py` from `../1_surface/` (see `D1_A_volume-mesh_gmsh-poly-ready_20261031_report.json`):
+- Surface clean-up: vertices closer than 0.03 mm merged (micro-edges of 0.0005 mm gave tetrahedra of quality 1e-4), isotropic remesh at 0.4 mm with sharp edges kept (35 degrees, surface deviation at most 0.02 mm). Result `D1_A_volume-mesh_gmsh-poly-ready_20261031.stl`: 84,512 faces, watertight, volume 5.088 mL (input 5.091 mL), worst triangle quality 0.15.
+- Self-intersections: the input surface had 13 self-intersecting faces after merging micro-edges; they were removed with pymeshfix (`--repair`). Result watertight, volume 5.088 mL (input 5.091 mL).
+- Gmsh 4.15.2, Delaunay, facet-overlap tolerance 1e-8: 268,908 tetrahedra, Nastran BDF `D1_A_volume-mesh_gmsh-poly-ready_20261031.bdf`. No boundary names and no prism layers.
+- In Fluent the tetrahedra are converted to **polyhedra** (`setup_steady_cow.py --poly`): minimum orthogonal quality 0.157, maximum aspect ratio 39. (Tetrahedra alone: about 1e-3 to 1e-5.)
 
-**Unvalidated candidate.** Minimum orthogonal quality 5.1e-04, maximum aspect ratio 3303 (criteria: above 0.1 and skewness below 0.9, plus prism layers). Replace with a Fluent Meshing mesh before any result is used.
-
-## Surface repair
-Gmsh stopped with "a segment and a facet intersect". The surface `D1_A_surface-remesh_20261020.stl` has 4 self-intersecting faces. They were selected in MeshLab (pymeshlab), the selection grown by two rings, deleted, and the hole closed (hole refinement edge 0.4 mm); the second pass found 0 intersections. Result `D1_A_volume-mesh_gmsh-input-repaired_20261031.stl`: watertight, 84,956 faces (was 84,984), volume 5.091 mL (was 5.09). The openings are untouched.
+**Candidate, not accepted:** quality passes (orthogonal quality above 0.1) but there are **no prism layers** (project recipe: 5), maximum skewness has not been read, and there is no mesh-independence check. A Fluent Meshing mesh with prism layers should replace it.
