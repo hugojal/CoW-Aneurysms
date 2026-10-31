@@ -15,13 +15,14 @@ Question: do the places where aneurysms form already show a distinct flow signat
 | ID | Anatomy | State | Where / source | Status 29/10/2026 |
 |---|---|---|---|---|
 | H1 | healthy volunteer 1 (68 y) | H | CASILab/UNC MRA, `models/H1/` | segmented by the team; surface not in the repo yet |
-| H2 | MRA case, 58 y (provisional H2; source and healthy-control status pending) | H provisional | files named topcow_mr_sano2, models/H2/ | binary segmentation surface supplied; replacement candidates pending validation |
+| H2 | MRA case, 58 y (healthy control, confirmed by the model owner 31/10/2026; dataset citation pending) | H provisional | files named topcow_mr_sano2, models/H2/ | binary segmentation surface supplied; replacement candidates pending validation |
 | D1_A | IntrA AN208, ICA terminus aneurysm | A | `models/D1_A/` | surface **done**; volume mesh next |
 | D1_R | same, aneurysm removed | R | `models/D1_R/` | script fill done and finished; a Meshmixer fill is optional |
 | D2_A | IntrA AN213, MCA bifurcation aneurysm | A | `models/D2_A/` | surface **done**; volume mesh next |
 | D2_R | same, aneurysm removed | R | `models/D2_R/` | script fill done and finished; a Meshmixer fill is optional |
 
-D1 = AN208 and D2 = AN213 everywhere in `models/<ID>/` and `results/`. All six models must use the same ring frame, the same opening names, the same boundary conditions and the same remesh settings (see [07](07-meshing-and-fluent-brief.md)). H2 is provisional until its dataset and healthy-control eligibility are confirmed.
+D1 = AN208 and D2 = AN213 everywhere in `models/<ID>/` and `results/`. All six models must use the same ring frame, the same opening names, the same boundary conditions and the same remesh settings (see [07](07-meshing-and-fluent-brief.md)).
+ H2 is provisional until its dataset and healthy-control eligibility are confirmed.
 
 ## 2. What is compared
 

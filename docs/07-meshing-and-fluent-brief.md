@@ -13,7 +13,9 @@ Self-contained brief for whoever meshes and runs a model. Replaces the old segme
 Each `1_surface/` folder holds the full surface STL, a `<ID>_zones_*/` folder (one STL per boundary: `inlet_ICA_L`, `inlet_ICA_R`, `inlet_BA`, `outlet_*`, `wall`; units mm) and the openings JSON (centres, normals, areas) for the A models.
 
 ## Why Fluent Meshing, by hand
-Tested on 21/10/2026 with D1_A: Gmsh fails to build a volume from the 85k-triangle surface (the wall cannot be parametrised), TetGen rejects it (self-intersections), fTetWild works but takes about 10 min and slightly alters the surface. The standard route is therefore **Fluent Meshing**, which also makes the prism layers needed for WSS. No BDF is needed: write the mesh as `.msh.h5`. (`tools/volume-mesh/make_volume_mesh.py` writes a tetrahedral BDF with fTetWild; it is an unvalidated fallback.)
+Tested on 21/10/2026 with D1_A: Gmsh fails to build a volume from the 85k-triangle surface (the wall cannot be parametrised), TetGen rejects it (self-intersections), fTetWild works but takes about 10 min and slightly alters the surface. The standard route is therefore **Fluent Meshing**, which also makes the prism layers needed for WSS. No BDF is needed: write the mesh as `.msh.h5`.
+
+**A BDF also works (checked 31/10/2026).** Fluent imports a Nastran BDF of tetrahedra (*File > Import > Nastran > Bulkdata*, as in the class protocol, `docs/agents/02-fluent-pipeline-L3L4.md` of the course folder). The BDF carries no boundary names: Fluent creates one wall zone, and the openings are recovered by separating the exterior faces by angle (70 degrees) and matching each flat cap to the centre in the openings JSON. `tools/fluent-setup/setup_steady_cow.py` does this automatically and then sets up and runs the steady case. D2_A was meshed this way with Gmsh (252,746 tetrahedra); its quality is poor (see [models/D2_A/3_fluent-setup/NOTES.md](../models/D2_A/3_fluent-setup/NOTES.md)), so treat Gmsh meshes as exploratory until they pass the checks below. (`tools/volume-mesh/make_volume_mesh.py` writes a tetrahedral BDF with fTetWild; it is an unvalidated fallback.)
 
 ## Steps in Fluent Meshing (same settings for all six models)
 1. Open Fluent Meshing, 3D, double precision, **Watertight Geometry** workflow.
@@ -29,7 +31,7 @@ Tested on 21/10/2026 with D1_A: Gmsh fails to build a volume from the 85k-triang
 11. Mesh independence: three mesh sizes on **one** model (for example D1_R), compare WSS and pressure at the apex.
 
 ## Fluent set-up (summary; values and sources in [03](03-parameters.md))
-Pressure-based, steady, laminar, rigid wall, no-slip. Blood: Carreau, ρ = 1060 kg/m³, μ0 = 0.056, μ∞ = 0.0035 Pa·s, λ = 3.313 s, n = 0.3568. Mesh scaled from mm to m. Inlets: velocity normal to each cap, **same velocity at every inlet**, total flow 9.9 mL/s. Outlets: pressure outlets, 0 Pa gauge. Residuals below 1e-5, mass imbalance below 0.1 %. Confirm irreversible Fluent actions with the owner of the model.
+Pressure-based, steady, laminar, rigid wall, no-slip. Blood: Carreau, ρ = 1060 kg/m³, μ0 = 0.056, μ∞ = 0.0035 Pa·s, λ = 3.313 s, n = 0.3568. Mesh scaled from mm to m. Inlets: velocity normal to each cap, **same uniform velocity at every inlet**, total flow 9.9 mL/s (a developed parabolic profile is an optional sensitivity run, see [BC/velocity-profile.md](../BC/velocity-profile.md)). Outlets: pressure outlets, 0 Pa gauge. Residuals below 1e-5, mass imbalance below 0.1 %. Confirm irreversible Fluent actions with the owner of the model.
 
 | Model pair | Inlet areas (mm²): ICA_L + ICA_R + BA | Total | Inlet velocity |
 |---|---|---|---|

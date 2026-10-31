@@ -1,6 +1,6 @@
 # Inlet velocity profile for the Circle of Willis CFD models
 
-Updated: 29 October 2026
+Updated: 29 October 2026 (reference authors corrected 31/10/2026 against PubMed; see [docs/03-parameters.md](../docs/03-parameters.md) for the profile used in the runs)
 
 ## Recommendation
 
@@ -34,10 +34,10 @@ There are no patient-specific inlet velocity measurements available for this cas
 
 ## References
 
-1. Vikström P, et al. *Establishing the distribution of cerebrovascular resistance using computational fluid dynamics and 4D flow MRI*. Scientific Reports. 2024. https://doi.org/10.1038/s41598-024-65431-4. Methods: fully developed laminar parabolic inlet profiles and flow-rate conservation.
-2. Yang W, et al. *Influence of blood viscosity models and boundary conditions on the computation of hemodynamic parameters in cerebral aneurysms using computational fluid dynamics*. Acta Neurochirurgica. 2023. https://doi.org/10.1007/s00701-022-05467-5. Plug and Womersley inlets, PIV validation, and sensitivity to entrance length.
-3. Guo L, et al. *Greater hemodynamic stresses initiate aneurysms on major cerebral arterial bifurcations*. Frontiers in Neurology. 2023. https://doi.org/10.3389/fneur.2023.1265484. Steady uniform inlet velocity and authors' limitation about physiological representativeness.
-4. Yang J, et al. *Influence of Circle of Willis modeling on cerebral hemodynamics: a computational fluid dynamics study*. Scientific Reports. 2024. https://doi.org/10.1038/s41598-024-59042-2. Population-averaged pulsatile flow-rate inputs and flow-phantom validation; relevant to temporal flow rates, not a patient-specific spatial profile here.
+1. Vikström A, Holmlund P, Holmgren M, Wåhlin A, Zarrinkoob L, Malm J, Eklund A. *Establishing the distribution of cerebrovascular resistance using computational fluid dynamics and 4D flow MRI*. Scientific Reports. 2024. https://doi.org/10.1038/s41598-024-65431-4. Methods: fully developed laminar parabolic inlet profiles and flow-rate conservation.
+2. Yang H, Hong I, Kim YB, Cho K-C, Oh JH. *Influence of blood viscosity models and boundary conditions on the computation of hemodynamic parameters in cerebral aneurysms using computational fluid dynamics*. Acta Neurochirurgica. 2023. https://doi.org/10.1007/s00701-022-05467-5. Plug and Womersley inlets, PIV validation, and sensitivity to entrance length.
+3. Guo H, Liu J-F, Li C-H, Wang J-W, Li H, Gao B-L. *Greater hemodynamic stresses initiate aneurysms on major cerebral arterial bifurcations*. Frontiers in Neurology. 2023. https://doi.org/10.3389/fneur.2023.1265484. Steady uniform inlet velocity and authors' limitation about physiological representativeness.
+4. Yang H, Cho K-C, Hong I, Kim Y, Kim YB, Kim J-J, Oh JH. *Influence of circle of Willis modeling on hemodynamic parameters in anterior communicating artery aneurysms and recommendations for model selection*. Scientific Reports. 2024. https://doi.org/10.1038/s41598-024-59042-2. Population-averaged pulsatile flow-rate inputs and flow-phantom validation; relevant to temporal flow rates, not a patient-specific spatial profile here.
 
 ## Implementation checklist
 

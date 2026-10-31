@@ -28,6 +28,9 @@ Notes: μ∞ = 0.0035 Pa·s is the same value as the brief's Newtonian viscosity
 | Mesh | At most 500k cells (project deck; Student limit 1 M), 5 prism layers, mesh-independence check on one model | A1 used ≈ 1 M cells; recipe in [07](07-meshing-and-fluent-brief.md) |
 | Convergence | Residuals < 1e-5 and mass imbalance < 0.1 % | Project |
 
+## Inlet profile
+Runs use a **uniform** velocity normal to each inlet (as in the plan). [BC/velocity-profile.md](../BC/velocity-profile.md) discusses a developed parabolic profile; it is kept as a sensitivity option (same flow rate, different shape) for one model, not applied to the main runs.
+
 ## Inlet velocity (how to compute it)
 Splitting the total inflow by inlet area makes every inlet have the same mean velocity:
 
