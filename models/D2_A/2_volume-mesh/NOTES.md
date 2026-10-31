@@ -1,20 +1,8 @@
-# D2_A volume-mesh candidate notes
+# D2_A volume-mesh candidate — 31/10/2026
 
-Date: 31/10/2026
+Made by `tools/volume-mesh/gmsh_mesh.py` from `../1_surface/` (see `D2_A_volume-mesh_gmsh-poly-ready_20261031_report.json`):
+- Surface clean-up: vertices closer than 0.03 mm merged (micro-edges of 0.0005 mm gave tetrahedra of quality 1e-4), isotropic remesh at 0.4 mm with sharp edges kept (35 degrees, surface deviation at most 0.02 mm). Result `D2_A_volume-mesh_gmsh-poly-ready_20261031.stl`: 84,344 faces, watertight, volume 4.754 mL (input 4.757 mL), worst triangle quality 0.22.
+- Gmsh 4.15.2, Delaunay, facet-overlap tolerance 1e-8: 253,506 tetrahedra, Nastran BDF `D2_A_volume-mesh_gmsh-poly-ready_20261031.bdf`. No boundary names and no prism layers.
+- In Fluent the tetrahedra are converted to **polyhedra** (`setup_steady_cow.py --poly`): minimum orthogonal quality 0.151, maximum aspect ratio 28. (Tetrahedra alone: about 1e-3 to 1e-5.)
 
-## Files and provenance
-
-- `D2_A_volume-mesh_gmsh_candidate_20261031.geo`: Gmsh geometry/script file supplied by the model owner. Its STL input path was made repository-relative and points to `../1_surface/D2_A_surface-remesh_20261020.stl`.
-- `D2_A_volume-mesh_gmsh_candidate_20261031.bdf`: supplied Nastran Bulk Data volume mesh.
-- The supplied `.geo` identifies Gmsh as the generator. Its exact version and execution settings beyond those encoded in the file were not provided.
-
-## Recorded mesh counts
-
-- 65,702 `GRID` nodes.
-- 252,746 `CTETRA` elements.
-
-## Validation status
-
-This is an **unvalidated candidate**, not an accepted project volume-mesh step. The project recipe specifies Fluent Meshing, a `.msh.h5` deliverable, no more than 500,000 cells, minimum orthogonal quality above 0.1, maximum skewness below 0.9, and boundary-layer cells for wall-shear-stress work. These quality metrics and boundary-layer requirements have not been verified for this BDF. The `.geo` exports the physical volume; named inlet/outlet face zones and their compatibility with the project Fluent setup have not been checked.
-
-Before using it for CFD, import it into the agreed Fluent workflow, confirm units and zone names, inspect connectivity and cell quality, and decide with the project team whether this Gmsh BDF can be accepted or should remain an exploratory candidate. Do not report the D2_A volume-mesh step as complete until the project's acceptance checks are met.
+**Candidate, not accepted:** quality passes (orthogonal quality above 0.1) but there are **no prism layers** (project recipe: 5), maximum skewness has not been read, and there is no mesh-independence check. A Fluent Meshing mesh with prism layers should replace it.
