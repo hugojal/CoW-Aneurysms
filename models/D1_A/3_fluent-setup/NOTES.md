@@ -1,14 +1,13 @@
-# D1_A fluent-setup — 31/10/2026 (exploratory run)
+# D1_A fluent-setup — 31/10/2026 (candidate run, polyhedral mesh)
 
-**Status: exploratory, not an accepted step.** AN208 with its aneurysm. Same scripted set-up as D2_A (see `../../D2_A/3_fluent-setup/NOTES.md` for the full description): `tools/fluent-setup/setup_steady_cow.py`, Carreau blood, steady laminar, uniform inlet velocity **0.2425 m/s** (9.9 mL/s split by measured inlet area), 0 Pa outlets, coupled second-order solver, 2000 iterations. Openings from `../../D1_A/1_surface/D1_A_openings_20261020.json`; all 12 matched.
+AN208 with its aneurysm. Same scripted set-up as for all models: `tools/fluent-setup/setup_steady_cow.py --poly` (PyFluent, Fluent 2026 R1 Student, 4 cores): BDF imported and scaled to m, exterior faces separated by angle (70 degrees) and the 12 openings matched to `../../D1_A/1_surface/D1_A_openings_20261020.json`, tetrahedra converted to polyhedra, cell zone solid to fluid; steady laminar, coupled second-order, rigid no-slip wall; blood Carreau (mu0 0.056, mu_inf 0.0035 Pa s, lambda 3.313 s, n 0.3568), rho 1060; uniform inlet velocity normal to each inlet, **0.2445 m/s** (9.9 mL/s over the inlet area measured on the solved mesh); outlets 0 Pa gauge.
 
-## Results (`D1_A_fluent-setup_summary_20261031.json`, made by `tools/fluent-setup/report_case.py`)
-- Mesh: Gmsh BDF, 267,848 (surface repaired first) tetrahedra, no prism layers. Minimum orthogonal quality **5.10e-04** (criterion: above 0.1), maximum aspect ratio 3303.
-- Final continuity residual 1.88e-5 (target 1e-5 not reached); velocity residuals about 1e-7.
-- Mass balance: inflow 0.010494 kg/s (= 9.9 mL/s x 1060), net imbalance -5.0e-08 kg/s.
-- Outlet split (set by geometry, 0 Pa outlets): ACA 0.0 %, MCA_L 0.0 %, MCA_R 0.0 %, PCA_L 0.0 %, PCA_R 0.0 %.
-- Wall shear stress: area average 4.78 Pa, maximum facet value 29.9 Pa. Wall pressure (gauge): average 813 Pa, maximum 1477 Pa.
-- The volume mesh was made from `2_volume-mesh/D1_A_volume-mesh_gmsh-input-repaired_20261031.stl`: the surface had 4 self-intersecting faces that stopped Gmsh, so those faces plus two rings of neighbours were deleted and the hole closed (MeshLab), giving a watertight surface with the same volume to 0.1 % (see `2_volume-mesh/NOTES.md`).
+## Results (`D1_A_fluent-setup_summary_poly_20261031.json`, from `tools/fluent-setup/report_case.py`)
+- Converged: continuity below 1e-5 at iteration 86 (velocities about 4e-8); the run stops there.
+- Mass balance: inflow 0.010494 kg/s (= 9.9 mL/s x 1060), net imbalance 7.3e-09 kg/s.
+- Outlet split (set by geometry, 0 Pa outlets): ACA 26.3 %, MCA_L 33.8 %, MCA_R 28.2 %, PCA_L 5.9 %, PCA_R 5.8 %.
+- Wall shear stress: area average 6.47 Pa, maximum facet value 46.1 Pa. Wall pressure (gauge): average 1046 Pa, maximum 1859 Pa.
+- Mesh quality: minimum orthogonal quality 0.157, maximum aspect ratio 39.
 
-## Why it is not accepted yet
-Mesh quality far below the criteria, no prism layers (near-wall WSS under-resolved, maximum WSS mesh dependent), continuity above 1e-5, no mesh-independence check. Do not use these numbers in the A/R/H comparison. Re-mesh in Fluent Meshing (docs/07) and rerun the script. The `.cas.h5` is committed; the `.dat.h5` is git-ignored (rerun to regenerate).
+## Limits
+No prism layers, so near-wall WSS (especially the maximum) depends on the mesh; maximum skewness not read; no mesh-independence check; uniform inlet profile; 0 Pa outlets fix the flow split by geometry. Use for a first comparison only, as a candidate. The `.cas.h5` is committed; the `.dat.h5` is git-ignored (rerun the script to regenerate it).

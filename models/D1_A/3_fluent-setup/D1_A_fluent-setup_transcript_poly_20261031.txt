@@ -1,0 +1,572 @@
+Transcript Start Time:  15:55:36, 31 Oct 2026 Hora estándar romance 
+Current Directory: "C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\models\D1_A\3_fluent-setup"
+
+Build Time: Feb  2 2026 16:32:00 EST  Build Id: 10262 
+Executable Path: C:/PROGRA~1/ANSYSI~1/ANSYSS~1/v261/fluent/ntbin/win64/fluent.exe
+
+-------------------------------------------------------------------------------
+ID    Hostname    Core  O.S.         PID    CPU Model Name                    
+-------------------------------------------------------------------------------
+n3    HugoLaptop  4/16  Windows-x64  18112  AMD Ryzen AI 7 350 w/ Radeon 860M 
+n2    HugoLaptop  3/16  Windows-x64  53004  AMD Ryzen AI 7 350 w/ Radeon 860M 
+n1    HugoLaptop  2/16  Windows-x64  47248  AMD Ryzen AI 7 350 w/ Radeon 860M 
+n0*   HugoLaptop  1/16  Windows-x64  31624  AMD Ryzen AI 7 350 w/ Radeon 860M 
+host  HugoLaptop        Windows-x64  3632   AMD Ryzen AI 7 350 w/ Radeon 860M 
+
+MPI Option Selected: intel
+Selected system interconnect: default
+-------------------------------------------------------------------------------
+
+Cortex Process ID: 26604 
+License Server Path: () 
+
+Importing "C:/Users/hugoj/Desktop/UNI/3er/MOs/Project/models/D1_A/2_volume-mesh/D1_A_volume-mesh_gmsh-poly-ready_20261031.bdf"
+
+Opening library "C:\\PROGRA~1\\ANSYSI~1\\ANSYSS~1\\v261\\fluent\\fluent26.1.0\\ceetron_sam\\win64\\CeetronSAM.dll"... done.
+
+Read    68254 nodes
+  268908 tetrahedral cells, zone  1
+  495560 triangular interior faces, zone  2.
+   84512 triangular wall faces, zone  3.
+
+Building...
+     mesh
+	auto partitioning mesh by Metis (fast),
+	distributing mesh
+		parts....,
+		faces....,
+		nodes....,
+		cells....,
+        bandwidth reduction using Reverse Cuthill-McKee: 67179/432 = 155.507
+     materials,
+     interface,
+     domains,
+     zones,
+	default_exterior-1
+	default_interior-1
+	solid-1
+     parallel,
+The automatic selection for flux type has changed to Rhie-Chow: momentum based.
+
+Done.
+
+ Domain Extents:
+   x-coordinate: min (m) = -4.220357e-02, max (m) = 3.794334e-02
+   y-coordinate: min (m) = -2.731989e-02, max (m) = 5.387523e-02
+   z-coordinate: min (m) = -4.881432e-02, max (m) = 2.148669e-02
+ Volume statistics:
+   minimum volume (m3): 1.395369e-13
+   maximum volume (m3): 8.693870e-11
+     total volume (m3): 5.088206e-06
+ Face area statistics:
+   minimum face area (m2): 1.590867e-09
+   maximum face area (m2): 4.462050e-07
+ Checking mesh.........................................
+ Done.
+
+Mesh Quality:
+
+Minimum Orthogonal Quality =  5.05727e-03 cell 61743 on zone 1 (ID: 39799 on partition: 1) at location ( 1.89170e-03,  7.32735e-03,  1.07523e-04)
+Warning: minimum Orthogonal Quality below 0.01.
+
+
+Maximum Aspect Ratio =  3.60626e+01 cell 9650 on zone 1 (ID: 266418 on partition: 3) at location ( 3.06139e-02, -1.82007e-02, -6.06436e-03)
+
+Fluent can try to improve the mesh quality via the TUI command
+/mesh/repair-improve/improve-quality
+ 21 faces in contiguous region 0
+ 83443 faces in contiguous region 1
+ 232 faces in contiguous region 2
+ 1 faces in contiguous region 3
+ 2 faces in contiguous region 4
+ 2 faces in contiguous region 5
+ 84 faces in contiguous region 6
+ 67 faces in contiguous region 7
+ 57 faces in contiguous region 8
+ 1 faces in contiguous region 9
+ 4 faces in contiguous region 10
+ 2 faces in contiguous region 11
+ 1 faces in contiguous region 12
+ 1 faces in contiguous region 13
+ 2 faces in contiguous region 14
+ 33 faces in contiguous region 15
+ 56 faces in contiguous region 16
+ 4 faces in contiguous region 17
+ 61 faces in contiguous region 18
+ 3 faces in contiguous region 19
+ 1 faces in contiguous region 20
+ 58 faces in contiguous region 21
+ 35 faces in contiguous region 22
+ 45 faces in contiguous region 23
+ 294 faces in contiguous region 24
+ 2 faces in contiguous region 25
+ Separates zone 3 into 26 zone(s).
+Updating new zone information...
+  created new zone default_exterior-1.1 from default_exterior-1
+  created new zone default_exterior-1.2 from default_exterior-1
+  created new zone default_exterior-1.3 from default_exterior-1
+  created new zone default_exterior-1.4 from default_exterior-1
+  created new zone default_exterior-1.5 from default_exterior-1
+  created new zone default_exterior-1.6 from default_exterior-1
+  created new zone default_exterior-1.7 from default_exterior-1
+  created new zone default_exterior-1.8 from default_exterior-1
+  created new zone default_exterior-1.9 from default_exterior-1
+  created new zone default_exterior-1.10 from default_exterior-1
+  created new zone default_exterior-1.11 from default_exterior-1
+  created new zone default_exterior-1.12 from default_exterior-1
+  created new zone default_exterior-1.13 from default_exterior-1
+  created new zone default_exterior-1.14 from default_exterior-1
+  created new zone default_exterior-1.15 from default_exterior-1
+  created new zone default_exterior-1.16 from default_exterior-1
+  created new zone default_exterior-1.17 from default_exterior-1
+  created new zone default_exterior-1.18 from default_exterior-1
+  created new zone default_exterior-1.19 from default_exterior-1
+  created new zone default_exterior-1.20 from default_exterior-1
+  created new zone default_exterior-1.21 from default_exterior-1
+  created new zone default_exterior-1.22 from default_exterior-1
+  created new zone default_exterior-1.23 from default_exterior-1
+  created new zone default_exterior-1.24 from default_exterior-1
+  created new zone default_exterior-1.25 from default_exterior-1
+done.
+
+Merging zones...
+  merged default_exterior-1.23 (id=7) into default_exterior-1.25 (id=5)
+  merged default_exterior-1.22 (id=8) into default_exterior-1.25 (id=5)
+  merged default_exterior-1.21 (id=9) into default_exterior-1.25 (id=5)
+  merged default_exterior-1.17 (id=13) into default_exterior-1.25 (id=5)
+  merged default_exterior-1.16 (id=14) into default_exterior-1.25 (id=5)
+  merged default_exterior-1.15 (id=15) into default_exterior-1.25 (id=5)
+  merged default_exterior-1.14 (id=16) into default_exterior-1.25 (id=5)
+  merged default_exterior-1.13 (id=17) into default_exterior-1.25 (id=5)
+  merged default_exterior-1.12 (id=18) into default_exterior-1.25 (id=5)
+  merged default_exterior-1.9 (id=21) into default_exterior-1.25 (id=5)
+  merged default_exterior-1.7 (id=23) into default_exterior-1.25 (id=5)
+  merged default_exterior-1.6 (id=24) into default_exterior-1.25 (id=5)
+  merged default_exterior-1.1 (id=29) into default_exterior-1.25 (id=5)
+Done.
+
+Warning: Flow boundary zone (inlet_ba) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (inlet_ba) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_mca_r_1) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_mca_r_1) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_mca_r_2) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_mca_r_2) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_aca_1) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_aca_1) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_aca_2) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_aca_2) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_mca_l_1) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_mca_l_1) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_mca_l_2) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_mca_l_2) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_pca_r_1) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_pca_r_1) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_pca_l_1) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_pca_l_1) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_mca_l_3) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_mca_l_3) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (inlet_ica_r) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (inlet_ica_r) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (inlet_ica_l) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (inlet_ica_l) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Setup conversion to polyhedra.
+Creation of polyhedra mesh might take a long time. 
+Converting domain to polyhedra...
+	Creating polyhedra zones.
+	Processing face zones...............
+	Processing cell zones..
+	Building polyhedra mesh..................
+	Optimizing polyhedra mesh..............
+	Repartitioning polyhedra mesh.
+>> Dividing domain into 4 partitions using Metis.
+   Time = 0.05 seconds.
+   Done.
+
+>> 4 Stored Partitions:
+   ----------------------------------------------------------------------
+   Collective Partition Statistics:        Minimum   Maximum   Total     
+   ----------------------------------------------------------------------
+   Cell count                              20204     24397     88884     
+   Mean cell count deviation               -9.1%     9.8%      
+   Partition boundary cell count           98        158       505       
+   Partition boundary cell count ratio     0.5%      0.7%      0.6%      
+
+   Face count                              126157    127721    507293    
+   Mean face count deviation               -0.7%     0.6%      
+   Partition boundary face count           307       482       789       
+   Partition boundary face count ratio     0.2%      0.4%      0.2%      
+
+   Cell weights                            2e+04     2e+04     9e+04     
+   Mean cell weight deviation              -9.1%     9.8%      
+
+   Partition neighbor count                1         2         
+   ----------------------------------------------------------------------
+   Partition Method                        Metis                                
+   Stored Partition Count                  4                                    
+Done.
+
+   Smoothing partition boundaries...
+A new partitioning is created and stored but not used as this step will require significant additional memory.
+If you want to continue and solve in this session it is recommended that you use the stored partitioning
+and reorder the mesh prior to solving via the following commands:
+/parallel/partition/use-stored-partitions
+/mesh/reorder/reorder-domain
+Before proceeding, check that no more than half of the available memory of this system is currently used.
+Otherwise, it is recommended that you save your case file and continue in a new session.
+This process will automatically use the new partitions.
+Done.
+Warning: Flow boundary zone (inlet_ica_l) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (inlet_ica_r) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_mca_l_3) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_pca_l_1) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_pca_r_1) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_mca_l_2) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_mca_l_1) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_aca_2) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_aca_1) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_mca_r_2) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (outlet_mca_r_1) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+Warning: Flow boundary zone (inlet_ba) is adjacent to a solid zone (solid-1). 
+ This problem MUST be fixed before 
+         solution can proceed!
+
+ Domain Extents:
+   x-coordinate: min (m) = -4.216230e-02, max (m) = 3.794334e-02
+   y-coordinate: min (m) = -2.731989e-02, max (m) = 5.387343e-02
+   z-coordinate: min (m) = -4.881295e-02, max (m) = 2.148669e-02
+ Volume statistics:
+   minimum volume (m3): 5.591486e-14
+   maximum volume (m3): 5.467000e-10
+     total volume (m3): 5.059684e-06
+ Face area statistics:
+   minimum face area (m2): 5.302890e-10
+   maximum face area (m2): 3.777502e-07
+ Checking mesh.........................................
+ Done.
+
+Mesh Quality:
+
+Minimum Orthogonal Quality =  1.57318e-01 cell 21891 on zone 1 (ID: 58928 on partition: 2) at location (-3.51639e-02, -1.45620e-02, -6.28688e-03)
+
+
+Maximum Aspect Ratio =  3.90635e+01 cell 22528 on zone 1 (ID: 59565 on partition: 2) at location (-3.53543e-02, -1.46791e-02, -5.95031e-03)
+
+ Green-Gauss Node-Based will be used
+Initialize using the hybrid initialization method.
+
+Checking case topology... 
+-This case has both inlets & outlets 
+-Pressure information is not available at the boundaries.
+ Case will be initialized with constant pressure
+
+	iter		scalar-0
+
+	1		1.000000e+00
+	2		8.313551e-05
+	3		1.730729e-05
+	4		4.207253e-06
+	5		4.528693e-06
+	6		1.234083e-06
+	7		1.451120e-06
+	8		4.334181e-07
+	9		5.129719e-07
+	10		1.631706e-07
+
+Hybrid initialization is done.
+Fast-loading "C:\PROGRA~1\ANSYSI~1\ANSYSS~1\v261\fluent\fluent26.1.0\\addons\afd\lib\hdfio.bin"
+Done.
+
+Writing to HugoLaptop:"C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\models\D1_A\3_fluent-setup\D1_A_fluent-setup_steady-carreau_poly_20261031.cas.h5" in NODE0 mode and compression level 1 ...
+Grouping cells for Laplace smoothing ...
+       88884 cells,     1 zone  ...
+      507293 faces,    14 zones ...
+      399483 nodes,     1 zone  ...
+  Done.
+Done.
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+     1  1.0000e+00  3.2242e-02  3.4463e-02  3.8192e-02  0:58:04 1999
+     2  1.0000e+00  1.1346e-02  1.2341e-02  1.3628e-02  0:59:27 1998
+     3  7.8340e-01  5.3614e-03  5.9259e-03  6.2114e-03  0:51:40 1997
+     4  7.4374e-01  3.2484e-03  3.6458e-03  3.7932e-03  0:48:59 1996
+     5  6.1199e-01  2.3579e-03  2.6208e-03  2.6996e-03  0:44:44 1995
+     6  4.9467e-01  1.8339e-03  2.0082e-03  2.0576e-03  0:40:16 1994
+     7  3.9802e-01  1.5311e-03  1.6317e-03  1.6745e-03  0:37:37 1993
+     8  3.3590e-01  1.2513e-03  1.3078e-03  1.3458e-03  0:36:21 1992
+     9  2.9076e-01  1.0583e-03  1.0866e-03  1.1162e-03  0:34:25 1991
+    10  2.5409e-01  9.2835e-04  9.3917e-04  9.5814e-04  0:32:44 1990
+    11  2.2448e-01  8.0968e-04  8.1146e-04  8.2145e-04  0:33:46 1989
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    12  1.9896e-01  7.0343e-04  6.9852e-04  7.0332e-04  0:32:26 1988
+    13  1.7695e-01  6.0653e-04  6.0488e-04  6.0511e-04  0:31:33 1987
+    14  1.5645e-01  5.2928e-04  5.2946e-04  5.2470e-04  0:30:48 1986
+    15  1.3728e-01  4.5478e-04  4.5893e-04  4.4950e-04  0:29:16 1985
+    16  1.1842e-01  3.8899e-04  3.9616e-04  3.8214e-04  0:27:48 1984
+    17  1.0257e-01  3.4780e-04  3.5560e-04  3.4145e-04  0:26:33 1983
+    18  8.7775e-02  2.9080e-04  2.9805e-04  2.8356e-04  0:25:44 1982
+    19  7.4485e-02  2.5109e-04  2.5781e-04  2.4472e-04  0:25:11 1981
+    20  6.2450e-02  2.1099e-04  2.1647e-04  2.0428e-04  0:25:45 1980
+    21  5.2343e-02  1.8233e-04  1.8715e-04  1.7782e-04  0:25:50 1979
+    22  4.4299e-02  1.5743e-04  1.6105e-04  1.5440e-04  0:25:13 1978
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    23  3.7745e-02  1.3633e-04  1.3921e-04  1.3453e-04  0:25:04 1977
+    24  3.2229e-02  1.1785e-04  1.1996e-04  1.1680e-04  0:28:10 1976
+    25  2.7556e-02  1.0190e-04  1.0335e-04  1.0141e-04  0:26:12 1975
+    26  2.3555e-02  8.8026e-05  8.8920e-05  8.7891e-05  0:25:08 1974
+    27  2.0155e-02  7.5894e-05  7.6486e-05  7.6221e-05  0:23:14 1973
+    28  1.7248e-02  6.5294e-05  6.5743e-05  6.5809e-05  0:24:28 1972
+    29  1.4806e-02  5.6208e-05  5.6555e-05  5.6870e-05  0:22:36 1971
+    30  1.2751e-02  4.8197e-05  4.8549e-05  4.9086e-05  0:21:09 1970
+    31  1.1004e-02  4.1331e-05  4.1722e-05  4.2383e-05  0:20:10 1969
+    32  9.4913e-03  3.5376e-05  3.5831e-05  3.6540e-05  0:18:39 1968
+    33  8.1778e-03  3.0190e-05  3.0782e-05  3.1476e-05  0:17:23 1967
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    34  7.0480e-03  2.5806e-05  2.6532e-05  2.7200e-05  0:16:32 1966
+    35  6.0877e-03  2.2120e-05  2.2962e-05  2.3534e-05  0:16:11 1965
+    36  5.3073e-03  1.9465e-05  2.0447e-05  2.1002e-05  0:15:54 1964
+    37  4.6698e-03  1.6564e-05  1.7650e-05  1.8061e-05  0:15:19 1963
+    38  4.0618e-03  1.4041e-05  1.5081e-05  1.5308e-05  0:14:43 1962
+    39  3.5154e-03  1.2189e-05  1.3183e-05  1.3309e-05  0:14:12 1961
+    40  3.0541e-03  1.0541e-05  1.1474e-05  1.1506e-05  0:13:43 1960
+    41  2.6559e-03  9.1640e-06  1.0029e-05  9.9786e-06  0:13:30 1959
+    42  2.3093e-03  7.9892e-06  8.7599e-06  8.6463e-06  0:13:16 1958
+    43  2.0012e-03  6.9534e-06  7.6304e-06  7.4698e-06  0:13:27 1957
+    44  1.7335e-03  6.0789e-06  6.6596e-06  6.4820e-06  0:13:53 1956
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    45  1.5008e-03  5.3230e-06  5.8124e-06  5.6304e-06  0:14:33 1955
+    46  1.2988e-03  4.6672e-06  5.0736e-06  4.8962e-06  0:15:04 1954
+    47  1.1243e-03  4.1000e-06  4.4303e-06  4.2669e-06  0:14:50 1953
+    48  9.7406e-04  3.6049e-06  3.8711e-06  3.7292e-06  0:14:35 1952
+    49  8.4421e-04  3.1659e-06  3.3793e-06  3.2642e-06  0:14:18 1951
+    50  7.3226e-04  2.7817e-06  2.9506e-06  2.8653e-06  0:14:01 1950
+    51  6.3736e-04  2.4512e-06  2.5846e-06  2.5316e-06  0:13:43 1949
+    52  5.5576e-04  2.1565e-06  2.2577e-06  2.2345e-06  0:13:29 1948
+    53  4.8539e-04  1.8976e-06  1.9735e-06  1.9781e-06  0:13:12 1947
+    54  4.2471e-04  1.6693e-06  1.7257e-06  1.7533e-06  0:13:03 1946
+    55  3.7238e-04  1.4675e-06  1.5098e-06  1.5560e-06  0:12:58 1945
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    56  3.2658e-04  1.2866e-06  1.3180e-06  1.3783e-06  0:12:53 1944
+    57  2.8692e-04  1.1282e-06  1.1534e-06  1.2232e-06  0:12:48 1943
+    58  2.5275e-04  9.8893e-07  1.0102e-06  1.0857e-06  0:12:41 1942
+    59  2.2310e-04  8.6674e-07  8.8582e-07  9.6424e-07  0:12:45 1941
+    60  1.9730e-04  7.6010e-07  7.7764e-07  8.5636e-07  0:12:47 1940
+    61  1.7476e-04  6.6693e-07  6.8340e-07  7.6052e-07  0:12:43 1939
+    62  1.5499e-04  5.8561e-07  6.0135e-07  6.7571e-07  0:12:48 1938
+    63  1.3762e-04  5.1462e-07  5.2975e-07  6.0067e-07  0:13:12 1937
+    64  1.2229e-04  4.5256e-07  4.6714e-07  5.3416e-07  0:13:10 1936
+    65  1.0875e-04  3.9823e-07  4.1233e-07  4.7497e-07  0:16:27 1935
+    66  9.6784e-05  3.5065e-07  3.6417e-07  4.2222e-07  0:15:24 1934
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    67  8.6174e-05  3.0914e-07  3.2188e-07  3.7535e-07  0:14:33 1933
+    68  7.6976e-05  2.7393e-07  2.8620e-07  3.3532e-07  0:14:02 1932
+    69  6.8800e-05  2.4215e-07  2.5377e-07  2.9846e-07  0:13:33 1931
+    70  6.1499e-05  2.1426e-07  2.2532e-07  2.6577e-07  0:13:10 1930
+    71  5.4956e-05  1.8964e-07  2.0016e-07  2.3661e-07  0:12:49 1929
+    72  4.8950e-05  1.6721e-07  1.7699e-07  2.0939e-07  0:12:48 1928
+    73  4.3572e-05  1.4794e-07  1.5709e-07  1.8586e-07  0:12:45 1927
+    74  3.8786e-05  1.3097e-07  1.3935e-07  1.6480e-07  0:12:30 1926
+    75  3.4528e-05  1.1600e-07  1.2358e-07  1.4606e-07  0:12:18 1925
+    76  3.0728e-05  1.0274e-07  1.0951e-07  1.2939e-07  0:12:21 1924
+    77  2.7332e-05  9.1016e-08  9.7021e-08  1.1456e-07  0:12:17 1923
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    78  2.4300e-05  8.0625e-08  8.5914e-08  1.0139e-07  0:12:30 1922
+    79  2.1595e-05  7.1426e-08  7.6034e-08  8.9698e-08  0:13:00 1921
+    80  1.9350e-05  6.4604e-08  6.9017e-08  8.1997e-08  0:13:24 1920
+    81  1.7617e-05  5.8489e-08  6.2429e-08  7.3999e-08  0:13:17 1919
+    82  1.5936e-05  5.2044e-08  5.5515e-08  6.5673e-08  0:12:49 1918
+    83  1.4101e-05  4.4964e-08  4.7614e-08  5.5997e-08  0:12:25 1917
+    84  1.2341e-05  3.9820e-08  4.2095e-08  4.9508e-08  0:12:10 1916
+    85  1.0841e-05  3.5158e-08  3.7061e-08  4.3548e-08  0:12:03 1915
+    86  9.5345e-06  3.1083e-08  3.2664e-08  3.8367e-08  0:11:58 1914
+!   86 solution is converged
+
+Writing to HugoLaptop:"C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\models\D1_A\3_fluent-setup\D1_A_fluent-setup_steady-carreau_poly_20261031.cas.h5" in NODE0 mode and compression level 1 ...
+Grouping cells for Laplace smoothing ...
+       88884 cells,     1 zone  ...
+      507293 faces,    14 zones ...
+      399483 nodes,     1 zone  ...
+  Done.
+Done.
+
+Writing to HugoLaptop:"C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\models\D1_A\3_fluent-setup\D1_A_fluent-setup_steady-carreau_poly_20261031.dat.h5" in NODE0 mode and compression level 1 ...
+  Writing results.
+Done.
+
+                  Mass Flow Rate               [kg/s]
+-------------------------------- --------------------
+                        inlet_ba        0.00081003572
+                     inlet_ica_l         0.0054306496
+                     inlet_ica_r         0.0041683241
+                    outlet_aca_1        -0.0013572868
+                    outlet_aca_2        -0.0013767869
+                  outlet_mca_l_1        -0.0016312746
+                  outlet_mca_l_2        -0.0010637247
+                  outlet_mca_l_3       -0.00082199466
+                  outlet_mca_r_1        -0.0018500201
+                  outlet_mca_r_2        -0.0010897334
+                  outlet_pca_l_1       -0.00061789097
+                  outlet_pca_r_1       -0.00060028132
+                ---------------- --------------------
+                             Net         1.610339e-08
+Available surfaces: (wall_surf inlet_ica_l outlet_pca_r_1 outlet_mca_l_1 outlet_aca_2 inlet_ica_r inlet_ba outlet_mca_r_2 outlet_mca_l_3 wall outlet_mca_r_1 outlet_aca_1 outlet_pca_l_1 outlet_mca_l_2)
+
+           Area-Weighted Average
+               Wall Shear Stress                 [Pa]
+-------------------------------- --------------------
+                       wall_surf            6.3976287
+Available surfaces: (wall_surf inlet_ica_l outlet_pca_r_1 outlet_mca_l_1 outlet_aca_2 inlet_ica_r inlet_ba outlet_mca_r_2 outlet_mca_l_3 wall outlet_mca_r_1 outlet_aca_1 outlet_pca_l_1 outlet_mca_l_2)
+
+         Maximum of Facet Values
+               Wall Shear Stress                 [Pa]
+-------------------------------- --------------------
+                       wall_surf            45.567196
+Available surfaces: (wall_surf inlet_ica_l outlet_pca_r_1 outlet_mca_l_1 outlet_aca_2 inlet_ica_r inlet_ba outlet_mca_r_2 outlet_mca_l_3 wall outlet_mca_r_1 outlet_aca_1 outlet_pca_l_1 outlet_mca_l_2)
+
+           Area-Weighted Average
+                 Static Pressure                 [Pa]
+-------------------------------- --------------------
+                       wall_surf            1034.7214
+Available surfaces: (wall_surf inlet_ica_l outlet_pca_r_1 outlet_mca_l_1 outlet_aca_2 inlet_ica_r inlet_ba outlet_mca_r_2 outlet_mca_l_3 wall outlet_mca_r_1 outlet_aca_1 outlet_pca_l_1 outlet_mca_l_2)
+
+         Maximum of Facet Values
+                 Static Pressure                 [Pa]
+-------------------------------- --------------------
+                       wall_surf            1838.0326
+
+Mesh Quality:
+
+Minimum Orthogonal Quality =  1.57318e-01 cell 21891 on zone 1 (ID: 58928 on partition: 2) at location (-3.51639e-02, -1.45620e-02, -6.28688e-03)
+
+
+Maximum Aspect Ratio =  3.90635e+01 cell 22528 on zone 1 (ID: 59565 on partition: 2) at location (-3.53543e-02, -1.46791e-02, -5.95031e-03)
+
+Writing to HugoLaptop:"C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\models\D1_A\3_fluent-setup\D1_A_fluent-setup_steady-carreau_poly_20261031.cas.h5" in NODE0 mode and compression level 1 ...
+Grouping cells for Laplace smoothing ...
+       88884 cells,     1 zone  ...
+      507293 faces,    14 zones ...
+      399483 nodes,     1 zone  ...
+  Done.
+Done.
+
+Writing to HugoLaptop:"C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\models\D1_A\3_fluent-setup\D1_A_fluent-setup_steady-carreau_poly_20261031.dat.h5" in NODE0 mode and compression level 1 ...
+  Writing results.
+Done.
+Shutting down Server...
+Services Shutdown...Done.
+Server Shutdown...Done.
+Queue Cleared...Done.
+Shutdown Complete.
+Transcript Stop Time:  16:00:34, 31 Oct 2026 Hora estándar romance 
+Total Transcript Time: 4 Minute 57 Second.
