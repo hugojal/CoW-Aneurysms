@@ -1,5 +1,8 @@
 # D2_R volume-mesh candidate — 31/10/2026
 
-Gmsh (4.15.2) tetrahedral mesh of `../1_surface/` surface: `D2_R_volume-mesh_gmsh_candidate_20261031.bdf` (249,852 tetrahedra), generated with the same script as D2_A (`D2_R_volume-mesh_gmsh_candidate_20261031.geo`: Delaunay, facet-overlap tolerance 1e-8, one volume `vessel_lumen`, no boundary names, no prism layers). Zones are recovered in Fluent from the openings JSON by `tools/fluent-setup/setup_steady_cow.py`.
+Made by `tools/volume-mesh/gmsh_mesh.py` from `../1_surface/` (see `D2_R_volume-mesh_gmsh-poly-ready_20261031_report.json`):
+- Surface clean-up: vertices closer than 0.03 mm merged (micro-edges of 0.0005 mm gave tetrahedra of quality 1e-4), isotropic remesh at 0.4 mm with sharp edges kept (35 degrees, surface deviation at most 0.02 mm). Result `D2_R_volume-mesh_gmsh-poly-ready_20261031.stl`: 81,704 faces, watertight, volume 4.662 mL (input 4.663 mL), worst triangle quality 0.21.
+- Gmsh 4.15.2, Delaunay, facet-overlap tolerance 1e-8: 249,663 tetrahedra, Nastran BDF `D2_R_volume-mesh_gmsh-poly-ready_20261031.bdf`. No boundary names and no prism layers.
+- In Fluent the tetrahedra are converted to **polyhedra** (`setup_steady_cow.py --poly`): minimum orthogonal quality 0.126, maximum aspect ratio 47. (Tetrahedra alone: about 1e-3 to 1e-5.)
 
-**Unvalidated candidate.** Minimum orthogonal quality 9.3e-04, maximum aspect ratio 125 (criteria: above 0.1 and skewness below 0.9, plus prism layers). Replace with a Fluent Meshing mesh before any result is used.
+**Candidate, not accepted:** quality passes (orthogonal quality above 0.1) but there are **no prism layers** (project recipe: 5), maximum skewness has not been read, and there is no mesh-independence check. A Fluent Meshing mesh with prism layers should replace it.

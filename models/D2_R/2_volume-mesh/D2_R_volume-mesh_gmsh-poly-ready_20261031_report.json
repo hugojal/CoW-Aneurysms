@@ -1,0 +1,12 @@
+{
+  "model": "D2_R",
+  "input": "D2_R_surface-remesh_script-fill_20261020.stl",
+  "input_volume_mL": 4.662946790499122,
+  "self_intersections_after": 0,
+  "faces": 81704,
+  "watertight": true,
+  "volume_mL": 4.661526220201569,
+  "triangles_quality_below_0_1": 0,
+  "min_triangle_quality": 0.21344192360147504,
+  "tetrahedra": 249663
+}
