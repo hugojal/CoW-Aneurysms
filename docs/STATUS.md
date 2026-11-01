@@ -1,6 +1,6 @@
 # STATUS
 
-Last update: 01/11/2026 (round 3: Fluent Meshing with prism layers for the four diseased models, figures, literature comparison, results report). Simulation and incident log: [10](10-simulation-log.md). Per-model status table: [models/README.md](../models/README.md).
+Last update: 01/11/2026 (round 4: flow diagnosis, D2's second A2 reopened, parabolic inlet, all four remeshed with 3 prism layers at about 0.5 M cells; results preliminary). Simulation and incident log: [10](10-simulation-log.md). Per-model status table: [models/README.md](../models/README.md).
 
 ## Where we are
 Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; plan in [08](08-model-matrix-and-aneurysm-removal.md)).
@@ -10,19 +10,20 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 | surface-clean | done | – | done | – | todo | 58 y candidate; connectivity checks pending |
 | aneurysm-removal | – | script fill | – | script fill | – | – |
 | surface-remesh (CFD-ready surface) | **done** | **done** | **done** | **done** | todo | 58 y candidates; uncapped and unvalidated |
-| volume-mesh | round 3 (prisms; quality below criterion) | round 3 | round 3 | round 3 (quality 0.0018, remesh) | todo | todo |
-| fluent-setup | **current run** | **current run** | **current run** | **current run** | todo | todo |
+| volume-mesh | round 4 (3 prisms, 496k solved) | round 4 (495k, quality 0.100) | round 4 (515k solved) | round 4 (507k solved) | todo | todo |
+| fluent-setup | **round 4, preliminary** | **round 4, preliminary** | **round 4, preliminary** | **round 4, preliminary** | todo | todo |
 | results | figures, whole-wall and aneurysm-region values | same | same | same | todo | todo |
 
-**Next steps:** (1) decision 12 is kept at 0.1 / 500k; the best 3-layer variant reaches 0.090 (docs/10), so ask the supervisor (questions in `report/CoW_Group_Preliminary_Report.pdf`) and then remesh all four; (2) mesh-independence check on one model (same surface, two sizes, WSS change below 5 %); (3) per-bifurcation metrics (apex, daughters, WSS gradient, relative WSS); (4) H1 and H2 surfaces. Current runs, figures and incidents: [10](10-simulation-log.md); comparison with the literature: [11](11-results-vs-literature.md); results draft: `report/CoW_Group_Preliminary_Results_Draft.pdf`.
+**Next steps:** (1) decide whether the 500k limit applies to the mesh as written (all four below) or as solved after the polyhedra conversion (D2_A, D2_R 1-3 % above), docs/05 12a; (2) supervisor questions in `report/CoW_Group_Preliminary_Report.pdf` (mesh quality: only D1_R reaches 0.1; outlet conditions: D1's 2.0 mm basilar takes 8 % of the inflow with the split by area); (3) mesh-independence check on one model; (4) per-bifurcation metrics; (5) H1 and H2 surfaces; (6) update the preliminary report with round 4. Current runs, figures and incidents: [10](10-simulation-log.md); comparison with the literature: [11](11-results-vs-literature.md).
 
 ## Decisions taken (details in [05](05-open-decisions.md))
-- Six models in three states; blood is Carreau; steady, laminar, rigid wall, 9.9 mL/s split by inlet area, 0 Pa outlets; WSS compared relatively (no fixed thresholds). Known limitations (steady flow gives no OSI, 0 Pa outlets, different processing and sources) are listed in 05.
+- Six models in three states; blood is Carreau; steady, laminar, rigid wall, 9.9 mL/s split by inlet area with a parabolic profile (from round 4), 0 Pa outlets; WSS compared relatively (no fixed thresholds). Known limitations (steady flow gives no OSI, 0 Pa outlets, different processing and sources) are listed in 05.
 - R models are the script fills for now; a Meshmixer fill may replace them.
 - Volume mesh by hand in Fluent Meshing: Gmsh and TetGen failed on the 85k-triangle surfaces and fTetWild is slow and alters the surface (tested 21/10/2026 on D1_A). The fTetWild script is kept in `tools/volume-mesh/` as an unvalidated fallback.
 - Git: everyone pushes directly to `main`, one commit per finished step of one model, message `<MODEL> <step>: ...` ([09](09-repo-workflow.md)).
 
 ## History
+- 01/11/2026 (evening): **round 4.** Flow-split diagnosis (docs/10 I-10): D2's second A2 had been closed by the surface pipeline (reopened, `tools/surface-remesh/reopen_branch.py`); D1's basilar inlet is 2.0 mm (cut just below the tip, kept; split by area kept); 0 Pa outlets; the inlet profile does not change the split. Parabolic inlet profile added (`setup_steady_cow.py --profile parabolic`, files in `BC/profiles/`). D1_A's PCA_R_1 cap had been dented by pymeshfix (I-11, fixed with `--local-repair`). All four remeshed with 3 prism layers (I-12) and rerun: D2 split now close to healthy (ACA 21 %), region WSS A → R +15 % (D1) and +21 % (D2) as before. Round-3 result files renamed `*_preliminary-*`.
 - 01/11/2026: **round 3**: Fluent Meshing scripted (`tools/fluent-meshing/`), 5 prism layers, 0.74-0.80 M cells, all four diseased models converged; wall fields exported and plotted (`tools/postproc/`, `results/comparison/`); literature comparison (docs/11, new refs A14-A20); results report. Round-2 meshes and cases removed (in git history); Fluent case files are now git-ignored (about 60 MB each).
 - 31/10/2026: **meshes and runs of the four diseased models.** The first Gmsh meshes had minimum orthogonal quality 5e-5 to 9e-4 because of a few sliver triangles in our surfaces (D1: two vertices 0.0005 mm apart; D1 surfaces also had 13 self-intersecting faces). Fix: `tools/volume-mesh/gmsh_mesh.py` (merge micro-edges, pymeshfix for D1, 0.4 mm remesh, Gmsh) plus polyhedra conversion in Fluent (`setup_steady_cow.py --poly`): minimum orthogonal quality 0.11-0.16, aspect ratio below 50, all runs converge in 77-86 iterations (continuity below 1e-5), mass imbalance below 3e-8 kg/s, inflow exactly 9.9 mL/s. Candidate results (WSS area average / maximum, Pa): D2_A 5.2 / 53.6, D2_R 5.2 / 44.4, D1_A 6.5 / 46.1, D1_R 6.5 / 44.6: the maximum is lower after aneurysm removal in both, the average does not change. **Still candidates:** no prism layers (near-wall WSS under-resolved, maxima mesh dependent), skewness not read, no mesh-independence check. The first tetrahedral runs were deleted (reproducible with the scripts). Also: reference authors in `BC/velocity-profile.md` corrected, H2 is 58 y (healthy control confirmed by the owner, dataset citation pending), `.gitattributes` forces LF.
 - 18/10/2026: scaffold, literature redone with a 2022–2026 limit (PubMed and full texts), parameters in [03](03-parameters.md).
@@ -35,8 +36,7 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 - 22–24/10/2026: project pushed to github.com/hugojal/CoW-Aneurysms (PR 1 merged). Repository reorganised by model and step (`models/<ID>/<step folder>/`, `tools/`, `archive/`), files renamed `<MODEL>_<step>_<variant>_<date>`, docs and scripts updated to the new paths (`finish_removed.py` re-tested: reproduces D1_R, 82,476 faces, 5.058 mL).
 
 ## Open
-- **Next: prism layers**, then a mesh-independence check on one model and the per-bifurcation metrics in ParaView (WSS gradient, relative WSS, apex pressure and velocity).
-- Inlet profile: runs use uniform velocity; decide whether to add a parabolic-profile sensitivity run (`BC/velocity-profile.md`).
+- Mesh-independence check on one model and the per-bifurcation metrics in ParaView (WSS gradient, relative WSS, apex pressure and velocity).
 - H2 dataset citation (Natalia is checking); the paper has a placeholder.
 - Hooks in `.githooks/` enforce commit-message format, 50 MB limit and no raw data; each person must run `git config core.hooksPath .githooks` once.
 - H2 source/health eligibility remains open: supplied filenames use topcow_mr_sano2; confirm the dataset and whether it qualifies as a healthy control. Verify the communicating arteries are connected and quantify the owner-reported thickening. The cut mesh needs caps, the common ring frame, named zones and openings JSON.

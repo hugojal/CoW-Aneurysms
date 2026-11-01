@@ -2,6 +2,8 @@
 
 Updated: 29 October 2026 (reference authors corrected 31/10/2026 against PubMed; see [docs/03-parameters.md](../docs/03-parameters.md) for the profile used in the runs)
 
+**Applied from round 4 (01/11/2026):** the main runs now use this recommendation, a parabolic profile with the flow per inlet unchanged (split by area). The profile files written for each run are in [profiles/](profiles/); how they are built is in docs/03.
+
 ## Recommendation
 
 For the current steady, rigid-wall Circle of Willis (CoW) simulations, prescribe a fully developed laminar inlet profile at each inlet and preserve the flow rate assigned to that inlet. A parabolic (Poiseuille) profile is a literature-supported practical choice when the inlet section is approximately circular:

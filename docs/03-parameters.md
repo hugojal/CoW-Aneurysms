@@ -23,13 +23,19 @@ Every value below comes from a 2022–2026 paper in [04-literature.md](04-litera
 
 Notes: μ∞ = 0.0035 Pa·s is the same value as the brief's Newtonian viscosity, so the Newtonian run is the high-shear limit and can serve as a comparison case. The Carreau set is the one Fluent implements directly; Carreau–Yasuda needs a UDF or a Yasuda-capable setup, so use it only if time remains. The Carreau constants also appear in other 2024–2025 aneurysm CFD papers found by web search, which agree with A9 (not read in full).
 | Laminar check | Re ≈ 220–830 | A2; verify from the mesh: Re = ρ·U·D/μ |
-| Inlets (3) | Velocity inlet, equal mean velocity, set so total flow = **9.9 mL/s (≈ 594 mL/min)** | Total cerebral inflow in the controls of A3: 9.9 ± 1.4 mL/s. Range 9.0–11.3 mL/s. Context: A7 reports 695–831 mL/min distal flow in younger adults. |
+| Inlets (3) | Velocity inlet, equal mean velocity, set so total flow = **9.9 mL/s (≈ 594 mL/min)**; parabolic shape from round 4 (below) | Total cerebral inflow in the controls of A3: 9.9 ± 1.4 mL/s. Range 9.0–11.3 mL/s. Context: A7 reports 695–831 mL/min distal flow in younger adults. |
 | Outlets | Pressure outlets, 0 Pa gauge | A1, A2 (both use zero gauge pressure). A4: outflow strategy did not change WSS significantly. A5: zero-pressure outlets are acceptable. |
 | Mesh | At most 500k cells (project deck; Student limit 1 M), 5 prism layers, mesh-independence check on one model | A1 used ≈ 1 M cells; recipe in [07](07-meshing-and-fluent-brief.md) |
 | Convergence | Residuals < 1e-5 and mass imbalance < 0.1 % | Project |
 
 ## Inlet profile
-Runs use a **uniform** velocity normal to each inlet (as in the plan). [BC/velocity-profile.md](../BC/velocity-profile.md) discusses a developed parabolic profile; it is kept as a sensitivity option (same flow rate, different shape) for one model, not applied to the main runs.
+From round 4 (01/11/2026) the runs use a **developed parabolic profile** normal to each inlet, as recommended in [BC/velocity-profile.md](../BC/velocity-profile.md); rounds 1-3 used a uniform velocity. The flow through each inlet is the same as before (same mean velocity U, split by area). How it is built (`setup_steady_cow.py --profile parabolic`):
+
+u = k · d (2R − d) / R², with d the distance from the face centre to the rim of the inlet (capped at R) and R = √(A/π) the equivalent radius.
+
+On a circle this is Poiseuille, u = 2U(1 − r²/R²). On a non-circular cut it is still zero on the whole rim. k is set so the area-averaged velocity equals U. The face values are written as a Fluent point profile (`BC/profiles/<MODEL>_inlet-profile_parabolic<tag>.prof`) and read as the velocity magnitude of each inlet. Check on D1_A (01/11/2026): peak / mean 1.95 (BA), 1.99 and 1.96 (ICAs), against 2 for an exact parabola on a fine grid; inlet mass flows unchanged to 6 digits.
+
+The shape is the Newtonian one; with Carreau blood the real developed profile is a little blunter (BC/velocity-profile.md). The 5-diameter inlet extensions remain.
 
 ## Inlet velocity (how to compute it)
 Splitting the total inflow by inlet area makes every inlet have the same mean velocity:

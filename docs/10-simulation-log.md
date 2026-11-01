@@ -6,13 +6,36 @@ What was meshed and simulated, which runs are valid, and every problem found on 
 
 | Round | Models | Mesh | Status | Where |
 |---|---|---|---|---|
-| **3 (01/11/2026), current** | D1_A, D1_R, D2_A, D2_R | Cleaned surface, **Fluent Meshing with 5 prism layers** (scripted), tetrahedra converted to polyhedra; 0.74-0.80 M cells | **Current runs.** Converged, exact mass balance. Mesh below the 0.1 quality criterion (0.0018-0.040) and above 500k cells (decision 12 in [05](05-open-decisions.md) pending); no mesh-independence check. | `models/<ID>/3_fluent-setup/*_preliminary-fluent-meshing_20261101.*`, figures `results/comparison/` |
+| **4 (01/11/2026), current** | D1_A, D1_R, D2_A, D2_R | Even 0.4 mm surfaces (D2: second A2 reopened, I-9; D1_A: local repair, I-11), **Fluent Meshing, 3 prism layers**, 0.45-1.2 mm; 414-433k cells written, **495-515k solved** (I-12); **parabolic inlet** (decision 10) | **Current runs, preliminary.** Converged in 80-85 iterations, exact mass balance. Minimum orthogonal quality 0.0032-0.0215, D1_R 0.100. D2_A and D2_R are 1-3 % above 500k as solved. No mesh-independence check; 0 Pa outlets. | `models/<ID>/3_fluent-setup/*_preliminary-round4_20261101.*`, figures `results/comparison/*_preliminary-round4_20261101.png` |
+| 3 (01/11/2026) | D1_A, D1_R, D2_A, D2_R | Cleaned surface, **Fluent Meshing with 5 prism layers** (scripted), tetrahedra converted to polyhedra; 0.74-0.80 M cells; uniform inlet | **Superseded by round 4** (kept for comparison). D2 had one ACA outlet (I-9); D1_A's PCA_R_1 outlet was 17 % wall (I-11). | `models/<ID>/3_fluent-setup/*_preliminary-fluent-meshing_20261101.*`, figures `results/comparison/*_preliminary-fluent-meshing_*` |
 | 2 (31/10/2026) | D1_A, D1_R, D2_A, D2_R | Cleaned surface, Gmsh tetrahedra, converted to polyhedra in Fluent; **no prism layers** | **Superseded on 01/11** (summaries kept as `*_summary_poly_20261031.json`; meshes and cases removed, in git history). Usable for flow patterns, outlet split, pressures and A vs R trends. Peak WSS and WSS gradient not reliable (no prism layers, max WSS changed by about 50 % between rounds 1 and 2). | `models/<ID>/3_fluent-setup/*_poly_20261031.*` |
 | 1 (31/10/2026) | D1_A, D1_R, D2_A, D2_R | Gmsh tetrahedra from the uncleaned surfaces | **Exploratory, superseded.** Do not use. Deleted from the folders on 31/10/2026; kept in git history. | commits `88f0d3c` (D2_A), `9129cbd` (D1_A), `ce534c4` (D1_R), `b6516db` (D2_R) |
 
 **Naming (01/11/2026):** all round-3 outputs are **preliminary** (mesh below the criteria, flow split not yet physiological; see the open diagnosis of the outlet boundary conditions). Their files were renamed from `*_fluent-meshing_20261101.*` to `*_preliminary-fluent-meshing_20261101.*` (summaries, transcripts, wall fields, `results/comparison/` figures), and the results draft became `report/CoW_Group_Preliminary_Results_Draft/`. The transcripts and summary JSONs still quote the old names inside, because that is what the scripts were run with (`--tag _fluent-meshing_20261101`). Meshes keep their names (`*_volume-mesh_fluent-meshing_20261101.msh.h5`); they are not results. To redraw the figures, pass the tag `preliminary-fluent-meshing_20261101` to the post-processing scripts.
 
 ## Incidents
+
+### I-12 (01/11/2026): round-4 meshing, cell count and script problems
+- **Target (Hugo, 01/11/2026): every model remeshed from an even surface, below 500k cells.** The 0.4 mm isotropic surface (`gmsh_mesh.py`) runs evenly across the joint between each vessel and its straight extension; Fluent Meshing remeshes it again (0.45-1.2 mm). The extensions themselves were not changed (they follow the cut normal, as is standard).
+- **Which count:** Fluent converts the tetrahedra to polyhedra before solving, and with 3 prism layers this *adds* cells (D2_A: 432,785 written, 514,543 solved). Coarser settings write fewer cells but give more polyhedra (D2_A: 311-394k written gave 521-547k solved), so the solved count could not be pushed below 500k for D2 with these settings. The maximum size does not change the count (0.4-1.2, 1.4 and 1.6 mm gave 509-510k for D1_A). Round-4 meshes: written 413,901 / 413,693 / 432,785 / 420,176, solved 496,347 / 495,030 / 514,543 / 506,608 (D1_A / D1_R / D2_A / D2_R). **Open: which count the 500k limit refers to** (all four are below it as written).
+- Script problems found on the way, all fixed: (1) Fluent does not overwrite an existing transcript, so a rerun left the old one (`setup_steady_cow.py` now deletes it first); (2) `check_mesh.py` read the count before the conversion (now also reads Fluent's size table after it); (3) stopping a background job left its Fluent session running, and two jobs then collided on the single Student licence and overwrote meshes; all round-4 meshes and runs were redone in one sequential pass afterwards.
+
+### I-11 (01/11/2026): D1_A outlet cap dented by the self-intersection repair
+- The 31/10 clean-up of D1_A (`gmsh_mesh.py --repair`, pymeshfix) dented the 1.5 mm `outlet_PCA_R_1` cap: only 1.41 of 1.70 mm² stayed in the cap plane, so about 17 % of that outlet was meshed as wall. **This applies to round 3** (and round 2) of D1_A. D1_R was not affected.
+- Fix: `gmsh_mesh.py --local-repair` refills only the self-intersecting faces (4, about 41 mm from the cap, near the right MCA), fairs the patch and remeshes it. All caps within 1-2 % of the JSON; no self-intersections; volume −0.2 %.
+
+### I-10 (01/11/2026): outlet flow split not physiological, diagnosis
+Round 3 split (ACA / MCA / PCA): D1 25 / 62 / 12 %, D2 15 / 57 / 28 %; healthy about 24-28 / 50-52 / 22-24 % (docs/11). Causes found, largest first:
+1. **Geometry (our processing).** D2 had only one ACA outlet because the second A2 was closed (I-9). Per vessel, D2's 15 % is about normal (about 12 % per A2).
+2. **D1 basilar inlet only 2.0 mm wide**, so with the inflow split by area it takes **7.9 %** of the inflow (D2: 23.2 %; healthy about 23 %, A14 *(our arithmetic)*); ICA left / right 52 / 40 %. Measured every 1 mm along the vessel: 2.0 mm from the cap through the extension and the 6 mm of native vessel, then the tip and P1s of about 1.4 mm. **The straight extension is not the cause** (it copies the cut section). In the original IntrA surface the basilar tapers to about 2.1 mm only in the last mm below the tip, where our cut sits; further down, above the vertebral junction, it is about 3.0-3.4 mm (oblique slices). Decision 13: keep the cut; decision 5: keep the split by area.
+3. **0 Pa at every outlet**: the split follows only the resistance of the vessels kept in the model (D1's MCAs take 62 %). Resistance outlets (A3) would fix it; not done.
+4. **Uniform inlet profile** on 5-diameter extensions (entrance length about 17 diameters at Re about 350): affects local WSS a little, not the split. Replaced by a parabolic profile from round 4 (decision 10). **Checked on D1_A with the round-3 mesh** (only the profile changed, `*_preliminary-parabolic_20261101.*`): outlet split identical to 0.01 %, wall-averaged WSS 5.59 → 5.46 Pa (−2.2 %), maximum WSS unchanged (85.5 Pa), mean wall pressure 945 → 943 Pa; converged in 100 iterations. Same check on D1_R: WSS 5.62 → 5.50 Pa (−2.2 %), split unchanged.
+Total inflow (9.9 mL/s) and mean inlet velocity (0.25 m/s) are in the healthy range and were not changed.
+
+### I-9 (01/11/2026): D2's second A2 closed by the surface pipeline
+- AN213 (D2_A and D2_R) had a single ACA outlet. The original surface has both A2s up to about 38 mm above the ring plane; stage 2 of `tools/surface-remesh/` cut the second one about 8 mm above the AComA and closed it with a flat cap, so no flow left through it. It is a full-size A2 (2.25 mm), not a twig.
+- Fix: `tools/surface-remesh/reopen_branch.py` cuts it 1.25 mm below the old cap (first round section, circularity 0.957), adds a 3-diameter extension (6.75 mm) and names it `outlet_ACA_2`. D2_R is cut at exactly the same plane. New files `models/D2_A/1_surface/D2_A_surface-remesh_aca2-open_20261101.stl`, `D2_A_openings_aca2-open_20261101.json` (used for both D2 models) and `models/D2_R/1_surface/D2_R_surface-remesh_script-fill_aca2-open_20261101.stl`; volumes +0.022 mL. The old files are kept.
+- D1 has both A2 outlets. The other flat patches in both models are twig bases below the 1.2 mm rule.
 
 ### Mesh variants for decision 12 (01/11/2026)
 Keeping 0.1 / 500k (decision 12), four 3-layer variants of D2_A were tested with `tools/fluent-meshing/watertight_mesh.py` and `check_mesh.py` (minimum orthogonal quality as tetrahedra / after polyhedra): A uniform 0.05 mm, surface 0.4-1.2 mm: 509,594 cells, 0.011 / **0.090** (best); B smooth-transition: 493,620, 0.0006 / 0.040; C first 0.06 mm, rate 1.3, surface 0.5-1.2: 360,816, 0.0018 / 0.040; D curvature 30 deg: 446,864, 0.0038 / 0.044. None reaches 0.1; coarser settings made the worst cells worse, so they come from local features. Question to the supervisor in the preliminary report.
@@ -57,7 +80,17 @@ Keeping 0.1 / 500k (decision 12), four 3-layer variants of D2_A were tested with
 - 29/10/2026: H2 replaced by a 58-year-old case (Natalia); the old case had two disconnected blocks.
 - 31/10/2026: Natalia's D2_A Gmsh BDF (252,746 tetrahedra) uploaded; Fluent imports it without problems. Her original notes are in commit `252add0`.
 
-## Round 3 results (01/11/2026)
+## Round 4 results (01/11/2026, preliminary)
+| Model | Cells written / solved | Min orth. quality | Iterations | Wall WSS mean / max (Pa) | Aneurysm-region WSS mean / p99 (Pa) | Outlet split ACA / MCA / PCA (%) |
+|---|---|---|---|---|---|---|
+| D1_A | 413,901 / 496,347 | 0.0215 | 85 | 5.31 / 78.7 | 9.06 / 28.3 | 25.3 / 62.7 / 12.1 |
+| D1_R | 413,693 / 495,030 | **0.1001** | 84 | 5.33 / 79.1 | 10.42 / 31.8 | 25.3 / 62.7 / 12.0 |
+| D2_A | 432,785 / 514,543 | 0.0039 | 81 | 4.19 / 69.9 | 7.00 / 25.1 | **21.0** / 51.7 / 27.3 |
+| D2_R | 420,176 / 506,608 | 0.0032 | 80 | 4.21 / 71.8 | 8.45 / 26.6 | **20.7** / 52.1 / 27.2 |
+
+Compared with round 3: **D2's split is now close to healthy** (ACA 15 → 21 %, MCA 57 → 52 %; healthy about 24-28 / 50-52 / 22-24 %) because the second A2 is open (I-9). D1's split hardly changes; its low PCA share comes from the 2.0 mm basilar inlet (I-10, decisions 5 and 13). Wall-averaged WSS is 5-7 % lower than in round 3 (2 % of that from the parabolic inlet, the rest from the mesh and, for D2, the extra outlet). The aneurysm-region result is unchanged in direction and size: removing the aneurysm raises the region's mean WSS by 15 % (D1) and 21 % (D2), as in round 3 (14 % and 21 %).
+
+## Round 3 results (01/11/2026, superseded)
 | Model | Cells | Min orth. quality | Iterations | Wall WSS mean / max (Pa) | Aneurysm-region WSS mean / p99 (Pa) | Outlet split ACA / MCA / PCA (%) |
 |---|---|---|---|---|---|---|
 | D1_A | 770,309 | 0.0192 | 100 | 5.59 / 85.5 | 9.5 / 32.0 | 25.3 / 62.4 / 12.2 |

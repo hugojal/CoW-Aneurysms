@@ -29,10 +29,10 @@ Steps (same words as in the commit messages, [docs/09](../docs/09-repo-workflow.
 
 | Model | surface-clean | aneurysm-removal | surface-remesh | volume-mesh | fluent-setup | results |
 |---|---|---|---|---|---|---|
-| D1_A | done | – | **done** | round 3 (Fluent Meshing, prisms) | current run 01/11 | figures |
-| D1_R | – | script fill | **done** | round 3 (Fluent Meshing, prisms) | current run 01/11 | figures |
-| D2_A | done | – | **done** | round 3 (Fluent Meshing, prisms) | current run 01/11 | figures |
-| D2_R | – | script fill | **done** | round 3 (Fluent Meshing, prisms) | current run 01/11 | figures |
+| D1_A | done | – | **done** | round 4 (3 prism layers, about 0.5 M cells) | round 4 run 01/11 (preliminary) | figures |
+| D1_R | – | script fill | **done** | round 4 (3 prism layers, about 0.5 M cells) | round 4 run 01/11 (preliminary) | figures |
+| D2_A | done | – | **done** | round 4 (3 prism layers, about 0.5 M cells) | round 4 run 01/11 (preliminary) | figures |
+| D2_R | – | script fill | **done** | round 4 (3 prism layers, about 0.5 M cells) | round 4 run 01/11 (preliminary) | figures |
 | H1 | todo | – | todo | todo | todo | todo |
 | H2 | candidate; connectivity checks pending | – | candidate; uncapped, unvalidated | todo | todo | todo |
 
