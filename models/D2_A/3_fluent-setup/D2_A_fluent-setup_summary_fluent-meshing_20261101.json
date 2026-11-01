@@ -1,0 +1,32 @@
+{
+  "model": "D2_A",
+  "case": "D2_A_fluent-setup_steady-carreau_fluent-meshing_20261101.cas.h5",
+  "mass_flow_kg_s": {
+    "inlet_ba": 0.0024385859,
+    "inlet_ica_l": 0.0036312763,
+    "inlet_ica_r": 0.0044241378,
+    "outlet_aca_1": -0.0015826979,
+    "outlet_mca_l_1": -0.001225282,
+    "outlet_mca_l_2": -0.00093745242,
+    "outlet_mca_l_3": -0.00066050692,
+    "outlet_mca_r_1": -0.0012646253,
+    "outlet_mca_r_2": -0.0018912787,
+    "outlet_pca_l_1": -0.0014870019,
+    "outlet_pca_l_2": -0.00024747127,
+    "outlet_pca_r_1": -0.001197687
+  },
+  "net_mass_imbalance_kg_s": -3.3994282e-09,
+  "wall_shear_stress_pa": {
+    "area_avg": 4.4948905,
+    "facet_max": 75.312645
+  },
+  "wall_static_pressure_pa": {
+    "area_avg": 585.22351,
+    "facet_max": 1184.7401
+  },
+  "mesh_quality": {
+    "min_orthogonal_quality": 0.0395268,
+    "max_aspect_ratio": 113.06,
+    "max_cell_skewness": null
+  }
+}
