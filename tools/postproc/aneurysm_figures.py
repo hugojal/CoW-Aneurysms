@@ -3,8 +3,9 @@
 Usage (project venv): python tools/postproc/aneurysm_figures.py <tag> <outdir>
   reads models/<ID>/4_results/<ID>_results_wall-fields_<tag>.npz and the summary JSONs (same tag)
 Writes to <outdir>:
-  fig_aneurysm_location_<tag>.png  whole models, aneurysm in red (A) or the repaired spot outlined (R), with an arrow
+  fig_aneurysm_location_<tag>.png  whole models, aneurysm in red (A) or the repaired wall in orange (R)
   fig_aneurysm_closeup_<tag>.png   WSS around the aneurysm, same camera for A and R, dome / repair outlined
+  fig_wss_ring_<tag>.png           WSS on the ring from above, zoomed (inlet tubes cut off), neck / repair outlined
   fig_flow_split_simple_<tag>.png  share of the inflow per territory against the healthy range
   fig_region_wss_simple_<tag>.png  mean WSS around the aneurysm site, with and without the aneurysm
 The aneurysm (dome) is found as the part of the A wall that is not on the R wall (further than 0.25 mm), near the
@@ -114,22 +115,11 @@ for i, pat in enumerate(("D1", "D2")):
         p.add_mesh(rest, color="lightgrey", smooth_shading=True)
         if st == "A":
             p.add_mesh(I["dome"], color="red")
-            label = "aneurysm"
         else:
             p.add_mesh(I["patch"], color="orange")
-            p.add_mesh(I["patch"].extract_feature_edges(boundary_edges=True, feature_edges=False, manifold_edges=False), color="black", line_width=4)
-            label = "aneurysm removed here"
         up = (0, 0, 1) if abs(I["dv"][2]) < 0.9 else (0, 1, 0)
         p.view_vector(I["dv"], viewup=up); p.reset_camera(); p.camera.zoom(1.15)
-        arr, start = arrow_to(I["focus"], I["dv"], length=22)
-        p.add_mesh(arr, color="black")
-        p.add_point_labels([start], [label], font_size=22, text_color="black", shape_opacity=0.7, show_points=False, always_visible=True)
-        title = f"{PAT[pat]['name']}, {'with the aneurysm (A)' if st == 'A' else 'aneurysm removed (R)'}"
-        p.add_text(title, font_size=14, position="upper_left")
-        if pat == "D1" and st == "A":
-            p.add_text("Aneurysm at the " + PAT[pat]["site"] + ";\n" + PAT[pat]["note"], font_size=11, position="lower_left")
-        if pat == "D2" and st == "A":
-            p.add_text("Aneurysm at the " + PAT[pat]["site"], font_size=11, position="lower_left")
+        p.add_text(f"{pat}_{st}", font_size=16, position="upper_left")
 p.screenshot(str(outdir / f"fig_aneurysm_location_{tag}.png")); p.close()
 
 # 2. close-ups of WSS, same camera for A and R
@@ -146,8 +136,26 @@ for i, pat in enumerate(("D1", "D2")):
         p.add_mesh(edge_src.extract_feature_edges(boundary_edges=True, feature_edges=False, manifold_edges=False),
                    color="red" if st == "A" else "orange", line_width=6)
         place(p, I["focus"], I["dv"], 45 if pat == "D1" else 30)
-        p.add_text(f"{PAT[pat]['name']} {'A: red line = aneurysm neck' if st == 'A' else 'R: orange line = repaired wall'}", font_size=13, position="upper_left")
+        p.add_text(f"{pat}_{st}", font_size=16, position="upper_left")
 p.screenshot(str(outdir / f"fig_aneurysm_closeup_{tag}.png")); p.close()
+
+# 2b. WSS on the whole ring, from above, zoomed on the ring (the long inlet tubes are cut off)
+p = pv.Plotter(shape=(2, 2), window_size=(2 * W, 2 * W), off_screen=True, border=False)
+for i, pat in enumerate(("D1", "D2")):
+    I = info[pat]
+    for j, st in enumerate(("A", "R")):
+        p.subplot(i, j)
+        m = models[f"{pat}_{st}"]
+        ring = m.extract_cells(np.where(np.linalg.norm(m.cell_centers().points[:, :2], axis=1) < 48)[0])
+        ring = ring.extract_cells(np.where(ring.cell_centers().points[:, 2] > -25)[0])
+        p.add_mesh(ring, scalars="WSS (Pa)", cmap="viridis", clim=CLIM, show_scalar_bar=(i == 1 and j == 1),
+                   scalar_bar_args=dict(title="Wall shear stress (Pa)", n_labels=4, fmt="%.0f"))
+        edge_src = I["dome"] if st == "A" else I["patch"]
+        p.add_mesh(edge_src.extract_feature_edges(boundary_edges=True, feature_edges=False, manifold_edges=False),
+                   color="red" if st == "A" else "orange", line_width=6)
+        p.view_xy(); p.reset_camera(); p.camera.zoom(1.2)
+        p.add_text(f"{pat}_{st}", font_size=16, position="upper_left")
+p.screenshot(str(outdir / f"fig_wss_ring_{tag}.png")); p.close()
 
 # 3. flow split against the healthy range (A14 / A3, docs/11)
 HEALTHY = {"ACA": (24, 28), "MCA": (50, 52), "PCA": (22, 24)}
