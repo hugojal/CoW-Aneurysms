@@ -80,6 +80,16 @@ Keeping 0.1 / 500k (decision 12), four 3-layer variants of D2_A were tested with
 - 29/10/2026: H2 replaced by a 58-year-old case (Natalia); the old case had two disconnected blocks.
 - 31/10/2026: Natalia's D2_A Gmsh BDF (252,746 tetrahedra) uploaded; Fluent imports it without problems. Her original notes are in commit `252add0`.
 
+## Bifurcation angles (01/11/2026, round-4 surfaces)
+`tools/postproc/bifurcation_angles.py` + `bifurcation_wss.py`, results in `models/<ID>/4_results/<ID>_results_bifurcation-angles_20261101.json`, figure `results/comparison/fig_bifurcation_angles_20261101.png`. Angle between the two daughters measured 3 mm past the junction; the range for 2-4 mm is up to about 20 deg, so only clear differences count. R models (anatomy before the aneurysm), angle / WSS within 4 mm:
+
+| | ICA end L | ICA end R | MCA split L | MCA split R | Basilar tip |
+|---|---|---|---|---|---|
+| D1_R | **142 deg / 12.2 Pa** (aneurysm) | 137 / 11.2 | 102 / 12.3 | 133 / 11.6 | 75 / 3.9 |
+| D2_R | 113 / 6.3 | 136 / 7.2 | 50 / 6.4 | **132 deg / 9.7 Pa** (aneurysm) | 73 / 2.1 |
+
+D2: the aneurysm MCA split is much wider than the other MCA split and, without the aneurysm, the most loaded of the five (with the aneurysm 7.7 Pa). D1: the aneurysm ICA end does not stand out. In both patients the aneurysm points towards the larger-angle daughter (Guo et al. found mostly the smaller-angle one). Diagnostics also checked: residual histories (`fig_convergence_*`) and the inlet profiles given to Fluent follow the parabola, peak 2x the mean (`fig_inlet_profiles_*`).
+
 ## Round 4 results (01/11/2026, preliminary)
 | Model | Cells written / solved | Min orth. quality | Iterations | Wall WSS mean / max (Pa) | Aneurysm-region WSS mean / p99 (Pa) | Outlet split ACA / MCA / PCA (%) |
 |---|---|---|---|---|---|---|
