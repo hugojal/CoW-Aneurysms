@@ -1,0 +1,193 @@
+{
+  "model": "D1_R",
+  "surface": "D1_R_surface-remesh_script-fill_20261020.stl",
+  "pitch_mm": 0.3,
+  "reach_mm": 3.0,
+  "bifurcations": {
+    "ICA terminus L": {
+      "point_mm": [
+        15.3,
+        -8.7,
+        3.3
+      ],
+      "bifurcation_angle_deg": 141.9,
+      "daughter_angles_to_parent_deg": {
+        "MCA": 40.2,
+        "ACA (A1)": 119.2
+      },
+      "diameters_mm": {
+        "parent": 3.0,
+        "MCA": 3.0,
+        "ACA (A1)": 1.99
+      },
+      "smaller_angle_daughter": "MCA",
+      "directions": {
+        "parent_back": [
+          -0.6202,
+          0.7442,
+          -0.2481
+        ],
+        "MCA": [
+          0.8137,
+          -0.465,
+          -0.3487
+        ],
+        "ACA (A1)": [
+          -0.9847,
+          -0.1231,
+          0.1231
+        ]
+      },
+      "aneurysm_direction_to_daughters_deg": {
+        "MCA": 126.2,
+        "ACA (A1)": 58.5
+      },
+      "wss_mean_within_4mm_pa": 12.23
+    },
+    "MCA bifurcation L": {
+      "point_mm": [
+        23.1,
+        -11.7,
+        -2.1
+      ],
+      "bifurcation_angle_deg": 102.2,
+      "daughter_angles_to_parent_deg": {
+        "M2 to MCA_L_1": 59.8,
+        "M2 to MCA_L_2": 49.3
+      },
+      "diameters_mm": {
+        "parent": 2.55,
+        "M2 to MCA_L_1": 2.16,
+        "M2 to MCA_L_2": 2.4
+      },
+      "smaller_angle_daughter": "M2 to MCA_L_2",
+      "directions": {
+        "parent_back": [
+          -0.647,
+          0.1078,
+          0.7548
+        ],
+        "M2 to MCA_L_1": [
+          0.6508,
+          -0.7593,
+          0.0
+        ],
+        "M2 to MCA_L_2": [
+          -0.0976,
+          0.1952,
+          -0.9759
+        ]
+      },
+      "wss_mean_within_4mm_pa": 12.31
+    },
+    "ICA terminus R": {
+      "point_mm": [
+        -16.2,
+        -5.4,
+        4.2
+      ],
+      "bifurcation_angle_deg": 137.4,
+      "daughter_angles_to_parent_deg": {
+        "MCA": 46.4,
+        "ACA (A1)": 123.7
+      },
+      "diameters_mm": {
+        "parent": 2.78,
+        "MCA": 2.75,
+        "ACA (A1)": 2.51
+      },
+      "smaller_angle_daughter": "MCA",
+      "directions": {
+        "parent_back": [
+          0.8137,
+          0.465,
+          -0.3487
+        ],
+        "MCA": [
+          -0.93,
+          -0.1162,
+          -0.3487
+        ],
+        "ACA (A1)": [
+          0.8889,
+          -0.4444,
+          -0.1111
+        ]
+      },
+      "wss_mean_within_4mm_pa": 11.24
+    },
+    "MCA bifurcation R": {
+      "point_mm": [
+        -27.3,
+        -12.6,
+        -6.3
+      ],
+      "bifurcation_angle_deg": 133.3,
+      "daughter_angles_to_parent_deg": {
+        "M2 to MCA_R_1": 51.2,
+        "M2 to MCA_R_2": 89.2
+      },
+      "diameters_mm": {
+        "parent": 2.47,
+        "M2 to MCA_R_1": 2.55,
+        "M2 to MCA_R_2": 2.16
+      },
+      "smaller_angle_daughter": "M2 to MCA_R_1",
+      "directions": {
+        "parent_back": [
+          0.4558,
+          0.6838,
+          0.5698
+        ],
+        "M2 to MCA_R_1": [
+          -0.9363,
+          0.0,
+          -0.3511
+        ],
+        "M2 to MCA_R_2": [
+          0.5976,
+          -0.7171,
+          0.3586
+        ]
+      },
+      "wss_mean_within_4mm_pa": 11.58
+    },
+    "Basilar tip": {
+      "point_mm": [
+        0.6,
+        6.9,
+        0.6
+      ],
+      "bifurcation_angle_deg": 74.8,
+      "daughter_angles_to_parent_deg": {
+        "PCA L (P1)": 45.8,
+        "PCA R (P1)": 42.1
+      },
+      "diameters_mm": {
+        "parent": 2.03,
+        "PCA L (P1)": 1.9,
+        "PCA R (P1)": 1.47
+      },
+      "smaller_angle_daughter": "PCA R (P1)",
+      "directions": {
+        "parent_back": [
+          0.0,
+          0.8682,
+          -0.4961
+        ],
+        "PCA L (P1)": [
+          0.7171,
+          -0.5976,
+          0.3586
+        ],
+        "PCA R (P1)": [
+          -0.3665,
+          -0.3665,
+          0.8552
+        ]
+      },
+      "wss_mean_within_4mm_pa": 3.9
+    }
+  },
+  "aneurysm_site": "ICA terminus L"
+}
