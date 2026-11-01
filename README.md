@@ -12,7 +12,7 @@ The four diseased models (D1_A, D1_R, D2_A, D2_R) are meshed in Fluent Meshing w
 | `tools/` | scripts that make the files; install notes in [tools/README.md](tools/README.md) |
 | `docs/` | plan, parameters, literature, decisions, status; start at [CLAUDE.md](CLAUDE.md) |
 | `results/comparison/` | cross-model comparison |
-| `report/` | seminar deck, first-draft paper (`CoW_Group_First_Draft/`) results draft (`CoW_Group_Results_Draft/`) and preliminary report with all issues and questions (`CoW_Group_Preliminary_Report/`); each with LaTeX source, `.pdf` and `.zip` for Overleaf |
+| `report/` | seminar deck, first-draft paper (`CoW_Group_First_Draft/`) results draft (`CoW_Group_Preliminary_Results_Draft/`) and preliminary report with all issues and questions (`CoW_Group_Preliminary_Report/`); each with LaTeX source, `.pdf` and `.zip` for Overleaf |
 | `skills/`, `archive/` | agent skills, superseded files |
 
 File names are `<MODEL>_<step>_<variant>_<date>`: the step in the name is the last step applied.

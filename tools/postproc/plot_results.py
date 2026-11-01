@@ -1,7 +1,7 @@
 """Figures for the current runs: WSS maps of every model and bar charts comparing the models.
 
 Usage (project venv): python tools/postproc/plot_results.py <tag> <outdir>
-  tag     run tag in the file names, e.g. fluent-meshing_20261101
+  tag     run tag in the file names, e.g. preliminary-fluent-meshing_20261101
   reads   models/<ID>/4_results/<ID>_results_wall-fields_<tag>.npz (export_wall_fields.py)
           models/<ID>/3_fluent-setup/<ID>_fluent-setup_summary_<tag>.json (report_case.py)
 """
