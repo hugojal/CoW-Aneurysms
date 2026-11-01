@@ -1,6 +1,6 @@
 # STATUS
 
-Last update: 31/10/2026 (candidate meshes and Fluent runs of all four diseased models, Fluent set-up scripts, BC note in the docs). Per-model status table: [models/README.md](../models/README.md).
+Last update: 31/10/2026 (candidate meshes and Fluent runs of all four diseased models, Fluent set-up scripts, BC note in the docs). Simulation and incident log: [10](10-simulation-log.md). Per-model status table: [models/README.md](../models/README.md).
 
 ## Where we are
 Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; plan in [08](08-model-matrix-and-aneurysm-removal.md)).

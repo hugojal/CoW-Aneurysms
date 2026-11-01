@@ -14,6 +14,7 @@ Design (agreed 20/10/2026, supervisor Manal Barrouhou): **six models, three stat
 8. [docs/07-meshing-and-fluent-brief.md](docs/07-meshing-and-fluent-brief.md) — self-contained brief for volume meshing (Fluent Meshing) and Fluent set-up.
 9. [docs/08-model-matrix-and-aneurysm-removal.md](docs/08-model-matrix-and-aneurysm-removal.md) — **the plan**: the six models, what is compared, the aneurysm-removal method and acceptance checks.
 10. [docs/09-repo-workflow.md](docs/09-repo-workflow.md) — **git rules**: everyone pushes directly to `main`; one commit per finished step of one model, message `<MODEL> <step>: ...` (e.g. `D1_A volume-mesh: ...`); `git pull --rebase` first; hooks in `.githooks/` (`git config core.hooksPath .githooks`).
+11. [docs/10-simulation-log.md](docs/10-simulation-log.md) — which meshes and runs are valid, and every incident so far. **Add a line for every new mesh or run.**
 
 ## Folders
 - `models/<ID>/` — **all model files, one folder per model, one subfolder per step**: `0_input/` (or `0_aneurysm-removal/` for R), `1_surface/`, `2_volume-mesh/`, `3_fluent-setup/`, `4_results/`. Map, file-naming rule and status table: [models/README.md](models/README.md). `<ID>` = H1, H2, D1_A, D1_R, D2_A, D2_R.
