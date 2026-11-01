@@ -8,7 +8,7 @@ Results (`D1_R_fluent-setup_summary_preliminary-round4_20261101.json`; figures `
 - Outlet split: ACA 25.3 %, MCA 62.7 %, PCA 12.0 %.
 - Aneurysm region (6 mm sphere): 10.42 Pa mean, 31.8 Pa 99th percentile, 39.4 Pa max.
 
-Status: **preliminary** (mesh quality below the 0.1 criterion except D1_R, solved count below 500k, no mesh-independence check, 0 Pa outlets). Case file git-ignored; rerun the command above (about 8 min) to regenerate it.
+Status: **preliminary** (mesh quality below the 0.1 criterion except D1_R, below 500k cells as written (the counted number), no mesh-independence check, 0 Pa outlets). Case file git-ignored; rerun the command above (about 8 min) to regenerate it.
 
 Profile check on the round-3 mesh (`D1_R_fluent-setup_summary_preliminary-parabolic_20261101.json`): only the inlet profile changed; wall-averaged WSS -2.2 %, outlet split unchanged (docs/10 I-10).
 

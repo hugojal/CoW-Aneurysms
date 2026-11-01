@@ -8,7 +8,7 @@ Results (`D2_A_fluent-setup_summary_preliminary-round4_20261101.json`; figures `
 - Outlet split: ACA 21.0 % (A2 9.9 + 11.1), MCA 51.7 %, PCA 27.3 %.
 - Aneurysm region (6 mm sphere): 7.00 Pa mean, 25.1 Pa 99th percentile, 40.7 Pa max.
 
-Status: **preliminary** (mesh quality below the 0.1 criterion except D1_R, solved count above 500k, no mesh-independence check, 0 Pa outlets). Case file git-ignored; rerun the command above (about 8 min) to regenerate it.
+Status: **preliminary** (mesh quality below the 0.1 criterion except D1_R, below 500k cells as written (the counted number), no mesh-independence check, 0 Pa outlets). Case file git-ignored; rerun the command above (about 8 min) to regenerate it.
 
 # D2_A fluent-setup — 01/11/2026 (round 3, superseded)
 
