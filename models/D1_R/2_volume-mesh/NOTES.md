@@ -1,4 +1,15 @@
-# D1_R volume-mesh — 01/11/2026 (round 3, Fluent Meshing with prism layers)
+# D1_R volume-mesh — 01/11/2026 (round 4, current)
+
+Current mesh: `D1_R_volume-mesh_fluent-meshing-3layers_20261101.msh.h5`: **413,693 cells as written** by Fluent Meshing, **495,030 cells as solved** (after Fluent's conversion to polyhedra, which adds cells here); minimum orthogonal quality after conversion **0.1001**.
+
+How it was made:
+1. Clean 0.4 mm surface `D1_R_volume-mesh_gmsh-poly-ready_20261031.stl`: the clean-up of 31/10 (`gmsh_mesh.py --repair`; caps checked, all within 1-2 % of the JSON).
+2. `fluent-meshing/make_zoned_stl.py` with `../../D1_A/1_surface/D1_A_openings_20261020.json` -> `D1_R_volume-mesh_zones_20261101.stl` (every cap within 1-2 % of the JSON area).
+3. `fluent-meshing/watertight_mesh.py --layers 3 --min 0.45 --max 1.2` (curvature 24 deg, uniform prisms, first height 0.05 mm, rate 1.2, tetrahedral fill, growth 1.3). The minimum size was raised from 0.4 to 0.45 mm to stay near 500k cells; the maximum size does not change the count (docs/10 I-12).
+
+Superseded: round 3 (`D1_R_volume-mesh_fluent-meshing_20261101.msh.h5`, 5 prism layers, about 0.8 M cells) is kept for the round-3 comparison only.
+
+# D1_R volume-mesh — 01/11/2026 (round 3, superseded)
 
 Current mesh: `D1_R_volume-mesh_fluent-meshing_20261101.msh.h5` (737,695 cells: 5 prism layers on the wall plus tetrahedra; Fluent converts it to polyhedra at set-up).
 
