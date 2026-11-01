@@ -15,11 +15,16 @@ if "--no-poly" not in sys.argv:
     s.tui.mesh.polyhedra.convert_domain()
     s.tui.mesh.check()
     s.tui.mesh.quality()
-    s.tui.mesh.mesh_info(0) if hasattr(s.tui.mesh, "mesh_info") else None
+    s.tui.mesh.size_info()  # prints the cell count after the conversion
 s.tui.file.stop_transcript()
 s.exit()
 t = tr.read_text(errors="ignore")
 oq = re.findall(r"Minimum Orthogonal Quality =\s+([\d.e+-]+)", t)
 ar = re.findall(r"Maximum Aspect Ratio =\s+([\d.e+-]+)", t)
 cells = re.findall(r"(\d+) cells,", t)
-print("CHECK", Path(mesh).name, "cells", cells[-1] if cells else "?", "minOQ tet->poly", oq, "maxAR", ar)
+# size-info table after the conversion: "Level Cells Faces Nodes ..." then "0 <cells> <faces> <nodes> ..."
+size = re.findall(r"^\s*0\s+(\d+)\s+\d+\s+\d+", t, flags=re.M)
+if size:
+    cells.append(size[-1])
+# first count = mesh as written, last = after the polyhedra conversion (what Fluent solves; can be 2-5 % higher)
+print("CHECK", Path(mesh).name, "cells", cells[-1] if cells else "?", "written", cells[0] if cells else "?", "minOQ tet->poly", oq, "maxAR", ar)

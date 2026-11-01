@@ -5,7 +5,8 @@ Steps (same as the class recipe, done by script):
   2. separate the exterior faces by angle, identify every opening by comparing its
      centroid with the centres in the surface openings JSON, rename and set zone types
   3. blood = Carreau (docs/03-parameters.md), laminar, steady, rigid wall
-  4. inlets: velocity inlets with the same mean velocity U = Q / sum(A_inlet), Q = 9.9 mL/s
+  4. inlets: velocity inlets with the same mean velocity U = Q / sum(A_inlet), Q = 9.9 mL/s,
+     uniform or (--profile parabolic) a developed laminar profile with the same mean, read from a point-profile file
      outlets: pressure outlets, 0 Pa gauge
   5. solve, report mass balance and WSS, save case and data
 
@@ -52,6 +53,53 @@ def identify_zones(s, openings, tol_mm=1.5):
     return mapping
 
 
+def parabolic_profiles(s, inlets, U, path):
+    """Write a Fluent point profile with a developed laminar (parabolic) velocity at every inlet face.
+
+    Shape: u = k * d (2 D - d) / D^2, with d the distance of the face centre to the rim of the inlet (capped at D) and
+    D the equivalent radius sqrt(A / pi). On a circle this is exactly Poiseuille, u = 2 U (1 - r^2 / R^2); on a
+    non-circular cut it is still zero on the whole rim. k is set so the area-averaged velocity is U (the flow rate of
+    the uniform case), so the flow per inlet does not change.
+    """
+    fd = s.fields.field_data
+    info = fd.surfaces()
+    blocks, summary = [], {}
+    for zn in inlets:
+        sid = info[zn]["surface_id"][0]
+        r = fd.get_field_data(pf.SurfaceFieldDataRequest(
+            surfaces=[sid], data_types=[pf.SurfaceDataType.Vertices, pf.SurfaceDataType.FacesConnectivity]))
+        geo = r[sid] if sid in r else list(r.values())[0]
+        v = np.asarray(geo.vertices).reshape(-1, 3)
+        faces = [np.asarray(f, dtype=np.int64) for f in geo.connectivity]
+        cen = np.array([v[f].mean(0) for f in faces])
+        area = np.array([0.5 * np.linalg.norm(np.cross(v[f], np.roll(v[f], -1, 0)).sum(0)) for f in faces])
+        edges = {}
+        for f in faces:
+            for e in zip(f, np.roll(f, -1)):
+                e = tuple(sorted(e)); edges[e] = edges.get(e, 0) + 1
+        seg = np.array([e for e, k in edges.items() if k == 1])
+        p0, p1 = v[seg[:, 0]], v[seg[:, 1]]  # rim edges
+
+        def rim_distance(p):
+            t = np.clip(((p - p0) * (p1 - p0)).sum(1) / ((p1 - p0) ** 2).sum(1), 0, 1)
+            return np.linalg.norm(p0 + t[:, None] * (p1 - p0) - p, axis=1).min()
+
+        d = np.array([rim_distance(p) for p in cen])
+        D = np.sqrt(area.sum() / np.pi)  # equivalent radius (the largest face-centre distance underestimates it)
+        dd = np.minimum(d, D)
+        f = dd * (2 * D - dd) / D ** 2
+        k = U / ((f * area).sum() / area.sum())
+        vel = k * f
+        summary[zn] = dict(faces=len(faces), area_mm2=float(area.sum() * 1e6), R_eq_mm=float(D * 1e3),
+                           max_rim_distance_mm=float(d.max() * 1e3), u_max=float(vel.max()),
+                           u_mean=float((vel * area).sum() / area.sum()), u_max_over_mean=float(vel.max() / U))
+        cols = "\n".join(f"({name}\n" + "\n".join(f"{x:.9e}" for x in col) + ")" for name, col in
+                         (("x", cen[:, 0]), ("y", cen[:, 1]), ("z", cen[:, 2]), ("vel", vel)))
+        blocks.append(f"((prof_{zn} point {len(faces)})\n{cols}\n)")
+    Path(path).write_text("\n".join(blocks) + "\n")
+    return summary
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("model")
@@ -63,6 +111,9 @@ def main():
     ap.add_argument("--angle", default="70")
     ap.add_argument("--tag", default="")
     ap.add_argument("--poly", action="store_true", help="convert the tetrahedra to polyhedra (lifts the minimum orthogonal quality)")
+    ap.add_argument("--profile", choices=("uniform", "parabolic"), default="uniform",
+                    help="inlet velocity shape; both carry the same flow per inlet (docs/03, BC/velocity-profile.md)")
+    ap.add_argument("--profile-dir", default="BC/profiles", help="where the parabolic profile file is written")
     a = ap.parse_args()
     bdf, outdir = Path(a.bdf).resolve(), Path(a.outdir).resolve()
     openings = json.load(open(a.openings))["openings"]
@@ -70,7 +121,9 @@ def main():
 
     s = pf.launch_fluent(mode="solver", dimension=3, precision="double", processor_count=a.cores,
                          ui_mode="no_gui", cwd=str(outdir))
-    s.tui.file.start_transcript(str(outdir / f"{a.model}_fluent-setup_transcript{a.tag}.txt"))
+    transcript = outdir / f"{a.model}_fluent-setup_transcript{a.tag}.txt"
+    transcript.unlink(missing_ok=True)  # Fluent silently keeps an existing transcript instead of overwriting it
+    s.tui.file.start_transcript(str(transcript))
     if bdf.name.endswith(".msh.h5"):
         # Fluent Meshing mesh: already in m, zones already named from the zoned STL
         s.settings.file.read_mesh(file_name=str(bdf))
@@ -154,11 +207,23 @@ def main():
             a_in += si_.get_area(surface_names=["area_" + zn])["area_" + zn]  # m2
     U = Q_TOTAL / a_in
     print(f"INLET AREA {a_in*1e6:.3f} mm2  U = {U:.4f} m/s")
+    inlets = [o["name"].lower() for o in openings if o["type"] == "inlet"]
+    if a.profile == "parabolic":
+        prof = Path(a.profile_dir).resolve() / f"{a.model}_inlet-profile_parabolic{a.tag}.prof"
+        prof.parent.mkdir(parents=True, exist_ok=True)
+        for zn, v in parabolic_profiles(s, inlets, U, prof).items():
+            print("PROFILE", zn, json.dumps(v))
+        s.tui.file.read_profile(str(prof))
     for o in openings:
         if o["type"] == "inlet":
-            bc = s.settings.setup.boundary_conditions.velocity_inlet[o["name"].lower()]
+            zn = o["name"].lower()
+            bc = s.settings.setup.boundary_conditions.velocity_inlet[zn]
             bc.momentum.velocity_specification_method = "Magnitude, Normal to Boundary"
-            bc.momentum.velocity_magnitude.value = U
+            if a.profile == "parabolic":
+                bc.momentum.velocity_magnitude = {"option": "profile", "profile_name": f"prof_{zn}", "field_name": "vel"}
+                print("INLET BC", zn, bc.momentum.velocity_magnitude.get_state())
+            else:
+                bc.momentum.velocity_magnitude.value = U
         else:
             bc = s.settings.setup.boundary_conditions.pressure_outlet[o["name"].lower()]
             bc.momentum.gauge_pressure.value = 0

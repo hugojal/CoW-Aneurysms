@@ -1,12 +1,13 @@
 """Surface clean-up + Gmsh tetrahedral mesh of one model, written as a Nastran BDF.
 
 0. merge vertices closer than 0.03 mm (micro edges)
-1. (optional, --repair) remove self-intersections with pymeshfix, needed for D1_A and D1_R
+1. (optional, --repair) remove self-intersections with pymeshfix (D1_R); --local-repair instead refills only the
+   self-intersecting faces after step 2 (D1_A, from round 4: pymeshfix dented a small outlet cap)
 2. isotropic remesh at 0.4 mm with sharp edges kept (removes sliver triangles that give tetrahedra of quality ~1e-5)
 3. Gmsh Delaunay tetrahedra, facet-overlap tolerance 1e-8, one physical volume
 Fluent then converts the tetrahedra to polyhedra (setup_steady_cow.py --poly), which lifts the minimum orthogonal quality above 0.1.
 
-Usage: python tools/volume-mesh/gmsh_mesh.py <MODEL> <surface.stl> <out_prefix> [--repair]
+Usage: python tools/volume-mesh/gmsh_mesh.py <MODEL> <surface.stl> <out_prefix> [--repair | --local-repair] [--edge 0.4]
 Writes <out_prefix>.stl (input to Gmsh), <out_prefix>.bdf and <out_prefix>_report.json
 """
 import argparse, json
@@ -27,6 +28,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("model"); ap.add_argument("stl"); ap.add_argument("out")
     ap.add_argument("--repair", action="store_true"); ap.add_argument("--edge", type=float, default=0.4)
+    ap.add_argument("--local-repair", action="store_true", help="refill only the self-intersecting faces after the remesh")
     a = ap.parse_args()
     out = Path(a.out)
     rep = {"model": a.model, "input": Path(a.stl).name, "input_volume_mL": trimesh.load(a.stl).volume / 1000}
@@ -45,6 +47,21 @@ def main():
         ms = pm.MeshSet(); ms.add_mesh(pm.Mesh(np.asarray(fx.points), fm))
     ms.meshing_isotropic_explicit_remeshing(iterations=6, targetlen=pm.PureValue(a.edge), featuredeg=35, adaptive=False,
                                             checksurfdist=True, maxsurfdist=pm.PureValue(0.02), reprojectflag=True)
+    if a.local_repair:
+        # delete only the self-intersecting faces (plus two rings) and refill the hole; pymeshfix (--repair) dented
+        # the 1.5 mm PCA_R_1 outlet cap of D1_A (docs/10 I-11)
+        ms.compute_selection_by_self_intersections_per_face()
+        rep["self_intersecting_faces_before_local_repair"] = ms.current_mesh().selected_face_number()
+        for _ in range(2):
+            ms.apply_selection_dilatation()
+        ms.meshing_remove_selected_faces(); ms.meshing_remove_unreferenced_vertices()
+        ms.meshing_close_holes(maxholesize=200, refinehole=True, refineholeedgelen=pm.PureValue(a.edge),
+                               newfaceselected=True, selfintersection=False)
+        # fair the patch and its rim, then even out the triangles again (an unfaired patch gave cells of quality 4e-4)
+        ms.apply_selection_dilatation()
+        ms.apply_coord_laplacian_smoothing(stepsmoothnum=5, selected=True)
+        ms.meshing_isotropic_explicit_remeshing(iterations=3, targetlen=pm.PureValue(a.edge), featuredeg=35,
+                                                adaptive=False)
     ms.compute_selection_by_self_intersections_per_face()
     rep["self_intersections_after"] = ms.current_mesh().selected_face_number()
     stl = out.with_suffix(".stl"); ms.save_current_mesh(str(stl), binary=True)

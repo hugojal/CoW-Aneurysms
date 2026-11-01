@@ -85,9 +85,9 @@ Two CFD-ready surface models of the Circle of Willis (CoW) with an aneurysm, mad
 
 ## Known limitations (read before simulating)
 
-- **Anatomical names of the outlets are assigned by position** (posterior = PCA, midline anterior = ACA, lateral = MCA). They were checked on the plots, not by an expert. AN208 has three MCA-side branches on +x and two on -x; AN213 has one ACA outlet only. Some outlets are second-order branches (M2/M3, P2), not main trunks.
+- **Anatomical names of the outlets are assigned by position** (posterior = PCA, midline anterior = ACA, lateral = MCA). They were checked on the plots, not by an expert. AN208 has three MCA-side branches on +x and two on -x; AN213 had one ACA outlet only: stage 2 closed its second A2 flat; it was reopened on 01/11/2026 with `reopen_branch.py` (new `*_aca2-open_20261101` files, docs/10 I-9). Some outlets are second-order branches (M2/M3, P2), not main trunks.
 - **The ICA extensions are straight prisms** added to the original flat stumps (about 21 to 26 mm). The inlet cross-sections are not exactly circular.
-- The basilar inlet sits at a different height in each model (chosen above the vertebral junction). The vertebral arteries were removed, so the basilar is fed alone.
+- The basilar inlet sits at a different height in each model (chosen above the vertebral junction). In AN208 the cut is just below the tip, where the basilar narrows to about 2.0 mm (about 3 mm further down); kept on purpose, docs/05 decision 13. The vertebral arteries were removed, so the basilar is fed alone.
 - The L/R labels are an assumption (see above).
 - Branches below 0.75 mm radius were removed, which also removes perforators. Some twig bases are flat patches.
 - Surface only: no volume mesh, boundary layers or mesh independence study yet (next step in Fluent Meshing, [docs/07](../../docs/07-meshing-and-fluent-brief.md)).
