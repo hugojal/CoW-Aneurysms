@@ -1,0 +1,333 @@
+\documentclass[10pt,twocolumn,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1.9cm,columnsep=0.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.3em}
+\setlength{\parskip}{3pt}
+\bibliographystyle{unsrtnat}
+\setlength{\bibsep}{1pt}
+\newcommand{\issue}[1]{\textbf{\textcolor{red!60!black}{#1}}}
+
+\title{\vspace{-0.6cm}\textbf{Haemodynamic Analysis of Circle of Willis Bifurcations\\ and Their Relationship with Intracranial Aneurysm Formation}\\[2pt]
+\large Preliminary report: procedure, first results of the four diseased models, and open issues}
+\author{Jinane Hammouchi, Hugo Jal, Iker Mateos, Gemma Otero, Natalia P\'erez and David R\'ios\\[2pt]
+\small Modelling of Organs and Systems, Universitat Pompeu Fabra}
+\date{\small 01/11/2026 \quad (internal document for the group and the supervisor; not a final result)}
+
+\begin{document}
+
+\twocolumn[
+\maketitle
+\begin{abstract}
+\noindent We simulated blood flow in four Circle of Willis (CoW) models built from two patients with an intracranial aneurysm (IntrA cases AN208 and AN213), each with the aneurysm (A) and with the aneurysm virtually removed (R). The simulations are steady, laminar and rigid-wall, with Carreau blood, 9.9~mL/s total inflow and 0~Pa outlets, on meshes with five prism layers made in Fluent Meshing. All four runs converge and conserve mass. The wall-averaged wall shear stress (WSS) is 4.5--5.6~Pa, in the range of recent CFD of healthy controls. Removing the aneurysm leaves the whole-wall values almost unchanged but raises the WSS in the aneurysm region by 14--21\,\%, the same direction reported by earlier studies. \textbf{These results are preliminary}: the meshes do not meet our own quality criteria, the WSS is not yet mesh independent (between our last two mesh versions the mean changed by 14\,\% and the maximum by up to 97\,\%), the outlet conditions fix an unrealistic flow split, the healthy models are not finished, and per-bifurcation values are not extracted yet. This report describes the full procedure, every issue we met, and the questions we would like advice on (Section~\ref{sec:questions}).
+\end{abstract}
+\vspace{4pt}
+]
+
+\section*{Summary for the reader}
+\begin{itemize}
+  \item \textbf{Done:} surfaces of the four diseased models; virtual aneurysm removal; scripted meshing in Fluent Meshing (5 prism layers); scripted Fluent set-up; converged steady runs for D1\_A, D1\_R, D2\_A, D2\_R; WSS and pressure maps; first comparison with the literature.
+  \item \textbf{Main preliminary findings:} plausible WSS and pressure levels; low WSS on both aneurysm domes; higher WSS at the rebuilt bifurcation after removal.
+  \item \textbf{Not yet reliable:} peak WSS, any value next to the worst cells (worst in D2\_R), the flow split between territories, anything about the healthy models.
+  \item \textbf{Open decisions:} we decided to keep the planned mesh criteria (orthogonal quality above 0.1, at most 500k cells). The best variant tested so far reaches 0.090 with 3 prism layers and about 500k cells (Section~\ref{sec:meshvariants}); we would like advice on whether that is acceptable.
+\end{itemize}
+
+\section{Introduction}
+The Circle of Willis (CoW) is a group of arteries at the base of the brain. Its branches and junctions have different shapes, which affect how blood flows through them. Intracranial aneurysms are dilations of arterial walls and can rupture, causing serious bleeding. They often form at bifurcations, where an artery splits in two.
+
+We are interested in wall shear stress (WSS), the frictional force of blood on the vessel wall, together with pressure, velocity and the shape of each bifurcation. Computational fluid dynamics (CFD) lets us calculate these quantities in 3D models of real vessels.
+
+\subsection{State of the art}
+Guo et al.\ compared 80 patients with aneurysms and 80 controls at the major CoW bifurcations with steady CFD \citep{Guo2023}. Pressure was highest where the flow hits the bifurcation wall, WSS was lowest there and rose towards the daughter branches, and most aneurysms leaned towards the daughter branch forming the smaller angle. After virtually removing the aneurysm, the WSS at the initiation site was several times higher than on the dome (18.0 vs 3.85~Pa in \citep{Guo2023}; 23.4 vs 5.3~Pa in \citep{Gao2022}). Other studies used the same virtual-removal approach \citep{Csippa2025,Zheng2023,Yang2023paraclinoid}; one of them showed that high-WSS regions also appear in arteries that never formed an aneurysm, so high WSS alone does not predict one \citep{Yang2023paraclinoid}.
+
+Modelling choices matter. Half CoW models gave a 62\,\% WSS error in one of five cases \citep{Yang2024CoW}. A steady simulation with the average flow gave WSS close to the pulsatile time average \citep{Li2022,Bruneau2024}. The viscosity model changes WSS \citep{Lyu2025,Boniforti2024}, and WSS is very sensitive to the mesh, so it must be checked by refinement \citep{Weiss2023}. We found no validated WSS threshold for aneurysm initiation, so we compare regions and models relative to each other.
+
+\subsection{Aim}
+To see whether the place where an aneurysm formed already shows different flow conditions, by comparing the same patient with and without the aneurysm and, later, with healthy models.
+
+\section{Objectives}
+\label{sec:obj}
+\textbf{Main objective.} To compare local haemodynamics at CoW bifurcations and investigate their possible relationship with aneurysm formation.
+
+\textbf{Specific objectives.}
+\begin{itemize}
+  \item Prepare six vascular models (2 healthy, 2 with aneurysm, the same 2 with the aneurysm removed).
+  \item Run CFD simulations in ANSYS Fluent with identical settings.
+  \item Measure WSS, pressure, velocity, bifurcation angle and diameter.
+  \item Compare the aneurysm site with the same region after removal, with healthy bifurcations and with unaffected regions.
+\end{itemize}
+This report covers the four diseased models only.
+
+\section{Procedure}
+\label{sec:methods}
+Figure~\ref{fig:workflow} shows the workflow. Every step after the surface is done by Python scripts kept in the project repository, so all models get exactly the same settings and the runs can be repeated.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=0.25cm,
+  box/.style={draw,rounded corners=2pt,align=center,font=\scriptsize,minimum height=1.2cm,text width=1.95cm,inner sep=3pt,fill=blue!6},
+  arr/.style={-{Stealth[length=2mm]},thick}]
+  \node[box] (a) {IntrA surface, repair, crop, cut, remesh 0.4~mm};
+  \node[box,right=of a,fill=orange!12] (b) {Aneurysm removal (R models)};
+  \node[box,right=of b] (c) {Surface clean-up (micro-edges, self-intersections)};
+  \node[box,right=of c] (d) {Fluent Meshing: 5 prism layers + tetrahedra};
+  \node[box,right=of d] (e) {Fluent: polyhedra, steady, Carreau};
+  \node[box,right=of e] (f) {Export wall WSS, $p$; flows};
+  \node[box,right=of f,fill=green!10] (g) {Maps, statistics, comparisons};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g} \draw[arr] (\x)--(\y);
+\end{tikzpicture}
+\caption{Workflow used for the four diseased models (01/11/2026).}
+\label{fig:workflow}
+\end{figure*}
+
+\subsection{Geometries}
+The two diseased anatomies come from the whole-artery meshes of the IntrA dataset \citep{Yang2020intra}: AN208 (D1), with an aneurysm at the internal carotid artery (ICA) terminus, and AN213 (D2), with an aneurysm at the middle cerebral artery (MCA) bifurcation. They were chosen because each has one aneurysm and almost all of its surface is one connected piece. Holes were closed in Meshmixer. A script then removed thin twigs and the vertebral arteries, cropped distal branches at 45~mm from the ring, cut flat openings with straight extensions (5 diameters at inlets, 3 at outlets), remeshed the surface at 0.4~mm and placed every model in the same reference frame. Each model has three inlets (both ICAs and the basilar artery, BA) and nine outlets (ACA, MCA and PCA branches), named by position (Fig.~\ref{fig:models}). The healthy models (H1, H2) are not ready: H1 has no surface yet and H2 was replaced by a 58-year-old case whose surface is still being finished.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_diseased_models.png}
+\caption{The two diseased anatomies, AN208 (top) and AN213 (bottom), in three views (mm). Green: inlets; yellow: outlets.}
+\label{fig:models}
+\end{figure}
+
+\subsection{Virtual aneurysm removal}
+The region to remove comes from the expert labels of IntrA (dome and neck line), transferred to our models by matching points by distance and by surface normal. The dome is deleted and the hole is closed with a smooth patch made by a script (hole filling plus smoothing of the patch only). The patch removes 0.033~mL (AN208) and 0.094~mL (AN213) (Fig.~\ref{fig:removal}). The result is only an estimate of the artery before the aneurysm, especially for AN213, where the neck sits at the bifurcation itself.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_aneurysm_removal.png}
+\caption{With the aneurysm (red) and after virtual removal (blue). Top: AN208; bottom: AN213.}
+\label{fig:removal}
+\end{figure}
+
+\subsection{Meshing (three rounds)}
+Meshing took three rounds, summarised in Table~\ref{tab:rounds}; the issues are listed in Section~\ref{sec:issues}.
+\begin{itemize}
+  \item \textbf{Round 1 (31/10):} tetrahedral meshes made with Gmsh directly from our surfaces (D2\_A by Natalia, the rest by script). Quality was very poor (minimum orthogonal quality $6\times10^{-5}$ to $9\times10^{-4}$).
+  \item \textbf{Round 2 (31/10):} we found the cause in our own surfaces (sliver triangles, two vertices 0.0005~mm apart, self-intersecting faces in D1). Cleaned surfaces, Gmsh tetrahedra and conversion to polyhedra in Fluent gave good quality (0.11--0.16) but \emph{no prism layers}.
+  \item \textbf{Round 3 (01/11, current):} cleaned surfaces split into named zones and meshed by script in Fluent Meshing (Watertight Geometry workflow): surface cells 0.35--1.0~mm, \textbf{5 prism layers} (first layer 0.05~mm, growth 1.2) and tetrahedra, converted to polyhedra in Fluent. 0.74--0.80 million cells.
+\end{itemize}
+
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{Mesh rounds. Quality = minimum orthogonal quality (criterion: above 0.1). Cells for round 3 are before polyhedra conversion.}
+\label{tab:rounds}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Round & Mesh & Quality & Status \\
+\midrule
+1 & Gmsh tetrahedra & $6\!\times\!10^{-5}$--$9\!\times\!10^{-4}$ & discarded \\
+2 & clean surface, poly, no prisms & 0.11--0.16 & superseded \\
+3 & Fluent Meshing, 5 prisms & 0.0018--0.040 & current \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Simulation set-up}
+Steady, laminar, pressure-based coupled solver with second-order schemes; rigid walls with no slip. Blood is non-Newtonian (Carreau),
+\begin{equation}
+\mu(\dot\gamma)=\mu_\infty+(\mu_0-\mu_\infty)\,[1+(\lambda\dot\gamma)^2]^{(n-1)/2},
+\end{equation}
+with $\mu_0=0.056$~Pa\,s, $\mu_\infty=0.0035$~Pa\,s, $\lambda=3.313$~s, $n=0.3568$, $\rho=1060$~kg/m$^3$ \citep{Boniforti2024}. The total inflow is 9.9~mL/s \citep{Vikstrom2024}, split by inlet area so that the three inlets have the same uniform velocity (0.2465~m/s in D1, 0.254~m/s in D2), and the nine outlets are at 0~Pa gauge \citep{Guo2023,Yang2024CoW,Yang2023visc}. The run stops when all residuals are below $10^{-5}$.
+
+\subsection{Post-processing}
+For each run we export the wall geometry with WSS and pressure per face and the mass flow through every opening. We report: wall-averaged WSS (area weighted), the WSS distribution (median, 95th and 99th percentiles, area below 1~Pa and above 7 and 15~Pa), the single-cell maximum (only as an indication, since it is mesh dependent), the outlet flow split, and the WSS in an \emph{aneurysm region}: the wall within 6~mm of the aneurysm centre, which contains the dome in the A models and the rebuilt bifurcation in the R models.
+
+\section{Results}
+\subsection{Convergence and mass balance}
+All four runs reached residuals below $10^{-5}$ in 99--100 iterations. The inflow, 0.010494~kg/s (9.9~mL/s), leaves through the outlets with an imbalance below $10^{-8}$~kg/s. The area-weighted WSS computed from the exported data matches the value reported by Fluent, which checks the export.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Results of the current runs (round 3). WSS in Pa. Region = wall within 6~mm of the aneurysm centre. Pressure is gauge, relative to the 0~Pa outlets.}
+\label{tab:results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrcccccccc@{}}
+\toprule
+Model & Cells & Quality & WSS mean & WSS median & WSS p99 & WSS max & Area $>$7 Pa & Region WSS mean & Pressure mean & Split ACA / MCA / PCA (\%) \\
+\midrule
+D1\_A & 770\,309 & 0.019 & 5.59 & 3.98 & 25.0 & 85.5 & 25.9\,\% & 9.5 & 945 & 25.3 / 62.4 / 12.3 \\
+D1\_R & 737\,695 & 0.035 & 5.62 & 4.01 & 25.1 & 87.9 & 26.2\,\% & 10.8 & 943 & 25.3 / 62.4 / 12.3 \\
+D2\_A & 797\,075 & 0.040 & 4.49 & 3.67 & 17.2 & 75.3 & 16.4\,\% & 8.2 & 585 & 15.1 / 57.0 / 27.9 \\
+D2\_R & 741\,156 & \issue{0.0018} & 4.51 & 3.66 & 17.5 & 74.1 & 16.5\,\% & 9.9 & 588 & 14.9 / 57.2 / 27.9 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Wall shear stress over the whole wall}
+The mean WSS is 5.6~Pa in D1 and 4.5~Pa in D2; half of the wall is below about 4~Pa (Table~\ref{tab:results}). High WSS appears along the MCAs and at the junctions of the ring, and low WSS in the wide carotid inlets (Fig.~\ref{fig:wss}). D1 has more wall at high WSS (26\,\% above 7~Pa, 6\,\% above 15~Pa) than D2 (16\,\% and 1.7\,\%). The distributions of the A and R models of the same patient are almost identical (Fig.~\ref{fig:dist}): the aneurysm affects the flow only locally.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_wss_maps.png}
+\caption{WSS on the wall of the four models, seen from above (0--15~Pa; yellow = 15~Pa or more).}
+\label{fig:wss}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_wss_distribution.png}
+\caption{Left: area-weighted cumulative WSS distribution (A solid, R dashed). Right: percentage of wall area below 1~Pa and above 7 and 15~Pa.}
+\label{fig:dist}
+\end{figure}
+
+\subsection{Pressure and flow split}
+The wall pressure is about 945~Pa (7.1~mmHg) in D1 and 590~Pa (4.4~mmHg) in D2 above the outlet pressure, highest in the ICAs and lowest at the outlets (Fig.~\ref{fig:pressure}). With 0~Pa at every outlet the flow divides according to the vessels in the model: the MCAs take 57--62\,\%; in D1 the posterior cerebral arteries take only 12\,\%, and in D2 the ACA takes only 15\,\% (Fig.~\ref{fig:bars}). Removing the aneurysm does not change the split (differences below 0.3 percentage points).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_pressure_maps.png}
+\caption{Wall static pressure (gauge), seen from above; one colour scale for all models.}
+\label{fig:pressure}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_summary_bars.png}
+\caption{Wall-averaged WSS, single-cell maximum WSS and outlet flow split.}
+\label{fig:bars}
+\end{figure}
+
+\subsection{Aneurysm region: with and without the aneurysm}
+In the aneurysm region, removing the aneurysm raises the mean WSS from 9.5 to 10.8~Pa in D1 (+14\,\%) and from 8.2 to 9.9~Pa in D2 (+21\,\%); the 99th percentile rises from 32.0 to 33.3~Pa and from 30.3 to 34.3~Pa. Both domes have low WSS. In D2 the rebuilt bifurcation shows a band of high WSS exactly where the aneurysm grew (Fig.~\ref{fig:regionD2}). In D1 the view is more crowded because other vessels pass in front of the ICA terminus (Fig.~\ref{fig:regionD1}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_region_D2.png}
+\caption{D2 (MCA bifurcation aneurysm): WSS with the aneurysm (left) and after removal (right), 0--15~Pa.}
+\label{fig:regionD2}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_region_D1.png}
+\caption{D1 (ICA terminus aneurysm): WSS with the aneurysm (left) and after removal (right), 0--15~Pa, seen from above.}
+\label{fig:regionD1}
+\end{figure}
+
+\subsection{Mesh sensitivity}
+Figure~\ref{fig:rounds} compares the three mesh rounds. The wall-averaged WSS changed by 13--14\,\% between rounds 2 and 3 (and by up to 35\,\% between rounds 1 and 2), and the single-cell maximum by 40--97\,\%. A published criterion is a change below 5\,\% \citep{Weiss2023}. The rounds also differ in the surface (round 3 remeshes it), so this is not yet a clean mesh-independence test. The outlet split changed by less than 1.1 percentage points between rounds, so it does not depend on the mesh.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_mesh_rounds.png}
+\caption{Wall-averaged and maximum WSS for the three mesh rounds.}
+\label{fig:rounds}
+\end{figure}
+
+\section{Comparison with the literature}
+\label{sec:lit}
+Table~\ref{tab:lit} summarises the comparison (details in the repository note \texttt{docs/11}).
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\caption{Our values against recent literature.}
+\label{tab:lit}
+\begin{tabular}{@{}p{1.7cm}p{2.0cm}p{2.5cm}p{1.6cm}@{}}
+\toprule
+Quantity & Ours & Literature & Verdict \\
+\midrule
+Inlet velocity & 0.25~m/s & ICA 0.24--0.31, BA 0.25--0.34~m/s \citep{Luo2025} & in range \\
+Mean WSS & 4.5--5.6~Pa & 3.8~Pa, healthy CoW CFD \citep{Abdelmohsen2026}; 1.3~Pa MCA by MRI (underestimates) \citep{Bai2022} & plausible, upper end \\
+Wall $>$7~Pa & 16--26\,\% & 10.6\,\% \citep{Abdelmohsen2026} & higher \\
+Flow split & see Table~\ref{tab:results} & ACA 25, MCA 52, PCA 23\,\% (our estimate from \citep{Luo2025}) & not realistic \\
+Region A$\to$R & +14--21\,\% & initiation site 4--5$\times$ dome \citep{Guo2023,Gao2022} & same direction \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Velocity and WSS.} Our inlet velocity is within the range measured with 4D flow MRI in healthy ICAs and basilar arteries \citep{Luo2025}. The mean WSS is close to, and somewhat above, the 3.8~Pa of a recent pulsatile CFD study of healthy controls \citep{Abdelmohsen2026}, and we have more wall area above 7~Pa (16--26\,\% against 10.6\,\%). Direct MRI measurements give lower values, but MRI underestimates WSS in small vessels \citep{Bai2022}. Higher values in our models can come from the 0~Pa outlets, the steady flow at mean inflow, the narrow distal branches and the remaining mesh dependence.
+
+\textbf{Flow split.} Healthy 4D flow data suggest roughly 25\,\% ACA, 52\,\% MCA and 23\,\% PCA (our estimate from \citep{Luo2025}). Our split differs because, with 0~Pa outlets, it is fixed only by the vessels inside the model, while in reality it also depends on the resistance of each brain territory \citep{Vikstrom2024}. This affects the absolute WSS in the ACA and PCA.
+
+\textbf{Aneurysm region.} The increase of WSS after removal agrees in direction with \citep{Guo2023,Gao2022}, but our ratio is much smaller (about 1.2 against 4--5). Our region also contains the parent and daughter vessels, while those studies measured the initiation site itself, and their absolute values were obtained at 0.1~m/s inflow. We also found that \citep{Guo2023} gives different numbers in its text and in its table; we use the table.
+
+\section{Issues and limitations}
+\label{sec:issues}
+We list every issue we met, including the ones that were solved, so that the results can be judged fairly.
+
+\subsection{Issues found and how they were handled}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Poor mesh quality caused by our surfaces.} The CFD-ready surfaces we made on 20/10 contain a few sliver triangles and, in D1, two vertices 0.0005~mm apart and 4--13 self-intersecting faces. Any mesher that keeps these triangles makes near-flat cells. This explains the bad round-1 meshes (including the D2\_A mesh made by Natalia, whose meshing was correct). \emph{Handled:} surfaces are cleaned before meshing (volume change below 0.1\,\%); the original surface files are unchanged.
+  \item \textbf{Gmsh and TetGen failed} on the original surfaces (21/10 and 31/10); fTetWild worked but slowly and changed the surface. \emph{Handled:} Fluent Meshing.
+  \item \textbf{No prism layers in round 2}, so near-wall WSS was under-resolved. \emph{Handled} in round 3.
+  \item \textbf{Fluent Meshing scripting.} Poly and poly-hexcore volume fills are refused because each geometry has a ``non-manifold point contact'' (vessels touching at a point). \emph{Workaround:} tetrahedral fill, then conversion to polyhedra in Fluent. The prism layers were silently skipped until we found the right command.
+  \item \textbf{Inflow 0.9\,\% too low} in one set of runs, because the inlet area changes slightly when converting to polyhedra. \emph{Handled:} the area is measured on the final mesh; all current runs have exactly 9.9~mL/s.
+  \item \textbf{One run lost} (crash in our reporting code before saving) and several set-up errors in the first attempts (zone names, the cell zone imported as solid). \emph{Handled} before any result was kept.
+\end{enumerate}
+
+\subsection{Open issues that affect the current results}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \issue{Mesh quality below our criterion.} Minimum orthogonal quality is 0.019--0.040, and \textbf{0.0018 in D2\_R} (aspect ratio 1,217), against 0.1; the worst cells are where prism layers meet in narrow gaps. Fluent itself only warns below 0.01, so the D2\_R mesh must be redone.
+  \item \issue{Too many cells.} 0.74--0.80 million against the planned 500k (the Student licence allows about 1 million). We decided to keep 500k and 0.1, which needs fewer prism layers and a coarser surface (Section~\ref{sec:meshvariants}).
+  \item \issue{No mesh independence.} The mean WSS changed by up to 35\,\% and the maximum by up to 97\,\% between mesh rounds. Until a proper refinement test is done, only relative comparisons between models meshed the same way are meaningful, and single-cell maxima should not be used.
+  \item \issue{Outlet boundary conditions.} 0~Pa at every outlet sets an unrealistic flow split (D1: PCA 12\,\%; D2: ACA 15\,\%). Absolute WSS in under-perfused territories is biased.
+  \item \issue{Inlet conditions.} Uniform velocity profile with the same velocity at all inlets (split by area, not measured); no patient-specific flow data exist for IntrA cases.
+  \item \issue{Steady flow, rigid walls.} No oscillatory shear index, residence time or systolic peaks; no wall motion.
+  \item \issue{Site-specific metrics missing.} The aneurysm region is a 6~mm sphere that also contains other vessels; WSS at the apex, the neck patch, the daughter branches, the WSS gradient, normalised WSS and bifurcation angles are not extracted yet. The research question needs these.
+  \item \issue{Virtual removal is an estimate} made by a script fill; the parent artery may have remodelled, and a manual Meshmixer fill could give a different shape (not compared yet).
+  \item \issue{Geometry uncertainties.} IntrA does not give the imaging modality, resolution or patient data; left/right and outlet names are assigned by position; branches were cropped at 45~mm.
+  \item \issue{Healthy models missing.} H1 has no surface; H2 (58 y) needs its dataset citation, a check of the manually thickened communicating arteries and the shared surface recipe.
+  \item \issue{Literature.} Some sources were read only as abstracts \citep{Li2022,Bruneau2024}; one key paper has inconsistent numbers between text and table \citep{Guo2023}.
+  \item \issue{Two patients only}, with aneurysms at two locations, so no general conclusion is possible.
+\end{enumerate}
+
+\subsection{Mesh variants tested to meet 0.1 and 500k}
+\label{sec:meshvariants}
+We decided to keep the planned criteria (orthogonal quality above 0.1, at most 500k cells) and tested four variants on D2\_A, all with 3 prism layers (Table~\ref{tab:variants}). \textbf{None reaches 0.1.} The best, variant A (uniform layers from 0.05~mm, surface 0.4--1.2~mm), reaches 0.090 after conversion to polyhedra with 510k cells before conversion (fewer after). Smooth-transition layers, a coarser surface or a coarser curvature setting made the worst cells \emph{worse}, which suggests that the worst cells come from a few local features (narrow gaps, vessels nearly touching) and not from the overall size. Removing those features locally, or accepting about 0.09, is one of our questions (Section~\ref{sec:questions}).
+
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{Mesh variants on D2\_A (3 prism layers). Quality = minimum orthogonal quality as tetrahedra / after polyhedra conversion.}
+\label{tab:variants}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Variant & Settings & Cells (tet) & Quality \\
+\midrule
+A & uniform 0.05~mm, surface 0.4--1.2 & 509\,594 & 0.011 / \textbf{0.090} \\
+B & as A, smooth-transition & 493\,620 & 0.0006 / 0.040 \\
+C & 0.06~mm, rate 1.3, surf.\ 0.5--1.2 & 360\,816 & 0.0018 / 0.040 \\
+D & as A, curvature 30$^\circ$ & 446\,864 & 0.0038 / 0.044 \\
+round 3 & 5 layers, surface 0.35--1.0 & 797\,075 & 0.021 / 0.040 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Questions for the supervisor}
+\label{sec:questions}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Mesh criteria.} Our best mesh with 3 prism layers reaches 0.090 (criterion 0.1) at about 500k cells. Is that acceptable, or should we remove the local features causing the worst cells? More generally, is a lower value acceptable if the worst cells are few and away from the regions of interest, and are 3 prism layers enough for WSS at this scale?
+  \item \textbf{Mesh independence.} Is a three-level refinement on one model (for example D2\_A) enough for the course, with a 5\,\% WSS criterion?
+  \item \textbf{Outlet conditions.} Should we replace 0~Pa outlets with resistance outlets (for example scaled from territorial resistances \citep{Vikstrom2024}), or keep 0~Pa for simplicity and comparability with \citep{Guo2023}?
+  \item \textbf{Region definition.} What is a good, simple way to define the ``aneurysm site'' on the R models: the neck patch only, or a fixed distance from the bifurcation apex?
+  \item \textbf{Healthy models.} Is a public healthy MRA case with slightly thickened communicating arteries acceptable as a control, if we document and quantify the change?
+\end{enumerate}
+
+\section{Next steps}
+\begin{enumerate}[leftmargin=1.5em]
+  \item Depending on the answer to question 1, remesh the four models with variant A (or with local geometry fixes) and rerun.
+  \item Mesh-independence test on one model (three sizes, same surface).
+  \item Extract per-bifurcation values: apex and daughter WSS, WSS gradient, WSS normalised by the parent artery, apex pressure and velocity, bifurcation angle and diameter ratio.
+  \item Finish H1 and H2 with the same recipe and simulate them.
+  \item Optional: one model with resistance outlets, and one pulsatile run to check the steady assumption.
+\end{enumerate}
+
+\FloatBarrier
+\bibliography{references}
+
+\end{document}

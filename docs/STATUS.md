@@ -14,7 +14,7 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 | fluent-setup | **current run** | **current run** | **current run** | **current run** | todo | todo |
 | results | figures, whole-wall and aneurysm-region values | same | same | same | todo | todo |
 
-**Next steps:** (1) decide the mesh acceptance criteria (decision 12 in [05](05-open-decisions.md)) and remesh D2_R; (2) mesh-independence check on one model (same surface, two sizes, WSS change below 5 %); (3) per-bifurcation metrics (apex, daughters, WSS gradient, relative WSS); (4) H1 and H2 surfaces. Current runs, figures and incidents: [10](10-simulation-log.md); comparison with the literature: [11](11-results-vs-literature.md); results draft: `report/CoW_Group_Results_Draft.pdf`.
+**Next steps:** (1) decision 12 is kept at 0.1 / 500k; the best 3-layer variant reaches 0.090 (docs/10), so ask the supervisor (questions in `report/CoW_Group_Preliminary_Report.pdf`) and then remesh all four; (2) mesh-independence check on one model (same surface, two sizes, WSS change below 5 %); (3) per-bifurcation metrics (apex, daughters, WSS gradient, relative WSS); (4) H1 and H2 surfaces. Current runs, figures and incidents: [10](10-simulation-log.md); comparison with the literature: [11](11-results-vs-literature.md); results draft: `report/CoW_Group_Results_Draft.pdf`.
 
 ## Decisions taken (details in [05](05-open-decisions.md))
 - Six models in three states; blood is Carreau; steady, laminar, rigid wall, 9.9 mL/s split by inlet area, 0 Pa outlets; WSS compared relatively (no fixed thresholds). Known limitations (steady flow gives no OSI, 0 Pa outlets, different processing and sources) are listed in 05.

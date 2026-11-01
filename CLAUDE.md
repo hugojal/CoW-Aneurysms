@@ -19,7 +19,7 @@ Design (agreed 20/10/2026, supervisor Manal Barrouhou): **six models, three stat
 ## Folders
 - `models/<ID>/` — **all model files, one folder per model, one subfolder per step**: `0_input/` (or `0_aneurysm-removal/` for R), `1_surface/`, `2_volume-mesh/`, `3_fluent-setup/`, `4_results/`. Map, file-naming rule and status table: [models/README.md](models/README.md). `<ID>` = H1, H2, D1_A, D1_R, D2_A, D2_R.
 - `tools/` — scripts that make the files (`surface-remesh/`, `aneurysm-removal/`, `volume-mesh/`); install notes in [tools/README.md](tools/README.md).
-- `results/comparison/` — cross-model comparison. `report/` — seminar deck, the first-draft paper (`CoW_Group_First_Draft/`) and the results draft (`CoW_Group_Results_Draft/`, 01/11/2026): each folder is the LaTeX source with `references.bib`, the `.pdf` is compiled, the `.zip` uploads to Overleaf. `docs/` — notes (`docs/figures/` previews). `skills/` — agent skills (read the relevant `SKILL.md` before that step). `archive/` — superseded files, do not use.
+- `results/comparison/` — cross-model comparison. `report/` — seminar deck, the first-draft paper (`CoW_Group_First_Draft/`) the results draft (`CoW_Group_Results_Draft/`) and the extended preliminary report for the group and supervisor (`CoW_Group_Preliminary_Report/`, 01/11/2026): each folder is the LaTeX source with `references.bib`, the `.pdf` is compiled, the `.zip` uploads to Overleaf. `docs/` — notes (`docs/figures/` previews). `skills/` — agent skills (read the relevant `SKILL.md` before that step). `archive/` — superseded files, do not use.
 - `data/` — raw third-party data (IntrA, MRA), git-ignored, never overwrite; use `IntrA/IntrA/complete/` only. `.venv/` — local Python environment, git-ignored.
 
 ## Rules

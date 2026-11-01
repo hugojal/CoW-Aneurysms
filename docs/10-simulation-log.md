@@ -12,6 +12,9 @@ What was meshed and simulated, which runs are valid, and every problem found on 
 
 ## Incidents
 
+### Mesh variants for decision 12 (01/11/2026)
+Keeping 0.1 / 500k (decision 12), four 3-layer variants of D2_A were tested with `tools/fluent-meshing/watertight_mesh.py` and `check_mesh.py` (minimum orthogonal quality as tetrahedra / after polyhedra): A uniform 0.05 mm, surface 0.4-1.2 mm: 509,594 cells, 0.011 / **0.090** (best); B smooth-transition: 493,620, 0.0006 / 0.040; C first 0.06 mm, rate 1.3, surface 0.5-1.2: 360,816, 0.0018 / 0.040; D curvature 30 deg: 446,864, 0.0038 / 0.044. None reaches 0.1; coarser settings made the worst cells worse, so they come from local features. Question to the supervisor in the preliminary report.
+
 ### I-8 (01/11/2026): round-3 mesh quality below the criterion
 - Minimum orthogonal quality after polyhedra conversion: D1_A 0.019, D1_R 0.035, D2_A 0.040, **D2_R 0.0018** (aspect ratio 1,217; Fluent itself warns below 0.01). The worst cells sit where prism layers meet in narrow gaps and sharp junctions. Cell counts 0.74-0.80 M (project limit 500k, Student limit about 1 M).
 - Effect: all four runs still converge (continuity below 1e-5 in about 100 iterations, exact mass balance), but local values near the worst cells are doubtful, and D2_R needs a better mesh before its numbers are final.
