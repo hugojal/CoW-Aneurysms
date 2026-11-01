@@ -41,6 +41,21 @@ Older, background only: Gao et al., J Clin Neurosci, published 28/12/2021, doi:1
 
 **Reading across these:** (1) virtual removal is a standard way to recover the pre-aneurysm flow; (2) the aneurysm sac itself has a different flow (A1: lower stress on the dome), so the post-aneurysm flow is not the thing that predicts initiation; (3) A12 warns that high-stress spots also occur in arteries that never formed an aneurysm, so a hotspot is a necessary-looking signature, not a prediction. Limitation shared by all: the reconstruction is an estimate and the parent vessel may have remodelled.
 
+### A-ter. Added 01/11/2026 for the comparison of results ([11](11-results-vs-literature.md))
+DOIs checked against PubMed on 01/11/2026.
+
+| ID | Paper | Status | Used for |
+|---|---|---|---|
+| A14 | Luo M et al. Repeatability and reproducibility of hemodynamic measurements by intracranial 4D Flow MRI. BMC Med Imaging 2025;25:494. doi:10.1186/s12880-025-02039-8 | ✅ | Healthy ICA/basilar velocities and territorial flow split |
+| A15 | Abdelmohsen L et al. CFD analysis of cerebrovascular hemodynamic differences in adults with sickle cell disease. Ann Biomed Eng 2026;54(8):2665-2684. doi:10.1007/s10439-026-04112-x | ✅ | CoW TAWSS in healthy controls; boundary-layer mesh check |
+| A16 | Weiss AJ et al. Hemodynamic predictors of cerebral aneurysm growth (matched-pair CFD). Front Physiol 2023;14:1300754. doi:10.3389/fphys.2023.1300754 | ✅ | Mesh-independence criterion (WSS change below 5 %), peak/mean WSS |
+| A17 | Gao BL et al. Aneurysms at major bifurcations and the smaller-angle branch. Sci Rep 2022;12:5106. doi:10.1038/s41598-022-09000-7 | ✅ | Initiation-site vs dome WSS (same group as A1) |
+| A18 | Bai X et al. WSS in the curved MCA by 4D flow MRI. Quant Imaging Med Surg 2022;12(12):5462-5473. doi:10.21037/qims-22-67 | ✅ | Measured MCA WSS (lower bound) |
+| A19 | Gaidzik F et al. Image-based hemodynamic simulations for intracranial aneurysms: the impact of complex vasculature. Int J CARS 2024;19(4):687-697. doi:10.1007/s11548-023-03045-3 | ✅ | Outflow and vasculature effects |
+| A20 | Bruneau DA et al. Steady flow rates for approximating flow instabilities in intracranial aneurysms. J Biomech 2024;173:112237. doi:10.1016/j.jbiomech.2024.112237 | 📄 | Steady vs pulsatile (abstract only) |
+
+**Note on A1 (found 01/11/2026):** the Results text of A1 gives WSS 6.2 vs 1.9 Pa and total pressure 141.0 vs 126.2 Pa (initiation site vs dome), while its Table 1 gives 18.03 vs 3.85 Pa and 400.8 vs 142.4 Pa. We quote Table 1 and mention the inconsistency.
+
 ## B. What the papers say (only what was read)
 
 **Where aneurysms form.** AComA aneurysms are 30–35 % of the total (A2) and over 25 % (A1). Aneurysms form at ICA, MCA, ACA and basilar bifurcations (A1).

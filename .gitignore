@@ -12,3 +12,6 @@ __tracked_surface.stl
 *.dat.h5
 *.dat
 *.trn
+
+# Fluent case files of the runs are ~60 MB (over the 50 MB rule): regenerate with tools/fluent-setup/setup_steady_cow.py
+models/*/3_fluent-setup/*.cas.h5

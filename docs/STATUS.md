@@ -1,6 +1,6 @@
 # STATUS
 
-Last update: 31/10/2026 (candidate meshes and Fluent runs of all four diseased models, Fluent set-up scripts, BC note in the docs). Simulation and incident log: [10](10-simulation-log.md). Per-model status table: [models/README.md](../models/README.md).
+Last update: 01/11/2026 (round 3: Fluent Meshing with prism layers for the four diseased models, figures, literature comparison, results report). Simulation and incident log: [10](10-simulation-log.md). Per-model status table: [models/README.md](../models/README.md).
 
 ## Where we are
 Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; plan in [08](08-model-matrix-and-aneurysm-removal.md)).
@@ -10,11 +10,11 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 | surface-clean | done | – | done | – | todo | 58 y candidate; connectivity checks pending |
 | aneurysm-removal | – | script fill | – | script fill | – | – |
 | surface-remesh (CFD-ready surface) | **done** | **done** | **done** | **done** | todo | 58 y candidates; uncapped and unvalidated |
-| volume-mesh | candidate (poly, no prism layers) | candidate (poly, no prism layers) | candidate (poly, no prism layers) | candidate (poly, no prism layers) | todo | todo |
-| fluent-setup | **candidate run** | **candidate run** | **candidate run** | **candidate run** | todo | todo |
-| results | todo | todo | todo | todo | todo | todo |
+| volume-mesh | round 3 (prisms; quality below criterion) | round 3 | round 3 | round 3 (quality 0.0018, remesh) | todo | todo |
+| fluent-setup | **current run** | **current run** | **current run** | **current run** | todo | todo |
+| results | figures, whole-wall and aneurysm-region values | same | same | same | todo | todo |
 
-**Next step: prism layers.** All four diseased models have a candidate polyhedral mesh and a converged candidate run (31/10/2026); the project target is a Fluent Meshing mesh with 5 prism layers (script it with PyFluent meshing mode or do it by hand), then rerun `tools/fluent-setup/setup_steady_cow.py --poly` and `report_case.py` and compare for mesh dependence. Inlet velocities (solved mesh): 0.252 m/s (D2_A), 0.2525 (D2_R), 0.2445 (D1_A), 0.2444 (D1_R). H2 and H1 still need their surfaces.
+**Next steps:** (1) decide the mesh acceptance criteria (decision 12 in [05](05-open-decisions.md)) and remesh D2_R; (2) mesh-independence check on one model (same surface, two sizes, WSS change below 5 %); (3) per-bifurcation metrics (apex, daughters, WSS gradient, relative WSS); (4) H1 and H2 surfaces. Current runs, figures and incidents: [10](10-simulation-log.md); comparison with the literature: [11](11-results-vs-literature.md); results draft: `report/CoW_Group_Results_Draft.pdf`.
 
 ## Decisions taken (details in [05](05-open-decisions.md))
 - Six models in three states; blood is Carreau; steady, laminar, rigid wall, 9.9 mL/s split by inlet area, 0 Pa outlets; WSS compared relatively (no fixed thresholds). Known limitations (steady flow gives no OSI, 0 Pa outlets, different processing and sources) are listed in 05.
@@ -23,6 +23,7 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 - Git: everyone pushes directly to `main`, one commit per finished step of one model, message `<MODEL> <step>: ...` ([09](09-repo-workflow.md)).
 
 ## History
+- 01/11/2026: **round 3**: Fluent Meshing scripted (`tools/fluent-meshing/`), 5 prism layers, 0.74-0.80 M cells, all four diseased models converged; wall fields exported and plotted (`tools/postproc/`, `results/comparison/`); literature comparison (docs/11, new refs A14-A20); results report. Round-2 meshes and cases removed (in git history); Fluent case files are now git-ignored (about 60 MB each).
 - 31/10/2026: **meshes and runs of the four diseased models.** The first Gmsh meshes had minimum orthogonal quality 5e-5 to 9e-4 because of a few sliver triangles in our surfaces (D1: two vertices 0.0005 mm apart; D1 surfaces also had 13 self-intersecting faces). Fix: `tools/volume-mesh/gmsh_mesh.py` (merge micro-edges, pymeshfix for D1, 0.4 mm remesh, Gmsh) plus polyhedra conversion in Fluent (`setup_steady_cow.py --poly`): minimum orthogonal quality 0.11-0.16, aspect ratio below 50, all runs converge in 77-86 iterations (continuity below 1e-5), mass imbalance below 3e-8 kg/s, inflow exactly 9.9 mL/s. Candidate results (WSS area average / maximum, Pa): D2_A 5.2 / 53.6, D2_R 5.2 / 44.4, D1_A 6.5 / 46.1, D1_R 6.5 / 44.6: the maximum is lower after aneurysm removal in both, the average does not change. **Still candidates:** no prism layers (near-wall WSS under-resolved, maxima mesh dependent), skewness not read, no mesh-independence check. The first tetrahedral runs were deleted (reproducible with the scripts). Also: reference authors in `BC/velocity-profile.md` corrected, H2 is 58 y (healthy control confirmed by the owner, dataset citation pending), `.gitattributes` forces LF.
 - 18/10/2026: scaffold, literature redone with a 2022–2026 limit (PubMed and full texts), parameters in [03](03-parameters.md).
 - 19/10/2026: Carreau blood (A9); four-geometry plan; IntrA inspected (only `complete/` usable; 103 whole trees); AN208 and AN213 extracted.

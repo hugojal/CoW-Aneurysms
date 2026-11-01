@@ -1,6 +1,6 @@
 # models — one folder per model, one subfolder per step
 
-Six models: **H1, H2** (healthy), **D1_A, D2_A** (diseased, with aneurysm), **D1_R, D2_R** (same diseased anatomies, aneurysm virtually removed). D1 = IntrA AN208 (ICA terminus aneurysm), D2 = IntrA AN213 (MCA bifurcation aneurysm). Plan: [docs/08](../docs/08-model-matrix-and-aneurysm-removal.md). Updated 31/10/2026.
+Six models: **H1, H2** (healthy), **D1_A, D2_A** (diseased, with aneurysm), **D1_R, D2_R** (same diseased anatomies, aneurysm virtually removed). D1 = IntrA AN208 (ICA terminus aneurysm), D2 = IntrA AN213 (MCA bifurcation aneurysm). Plan: [docs/08](../docs/08-model-matrix-and-aneurysm-removal.md). Updated 01/11/2026.
 
 ## Where to find a file
 
@@ -29,10 +29,10 @@ Steps (same words as in the commit messages, [docs/09](../docs/09-repo-workflow.
 
 | Model | surface-clean | aneurysm-removal | surface-remesh | volume-mesh | fluent-setup | results |
 |---|---|---|---|---|---|---|
-| D1_A | done | – | **done** | candidate (Gmsh + polyhedra, no prism layers) | candidate run 31/10 | todo |
-| D1_R | – | script fill | **done** | candidate (Gmsh + polyhedra, no prism layers) | candidate run 31/10 | todo |
-| D2_A | done | – | **done** | candidate (Gmsh + polyhedra, no prism layers) | candidate run 31/10 | todo |
-| D2_R | – | script fill | **done** | candidate (Gmsh + polyhedra, no prism layers) | candidate run 31/10 | todo |
+| D1_A | done | – | **done** | round 3 (Fluent Meshing, prisms) | current run 01/11 | figures |
+| D1_R | – | script fill | **done** | round 3 (Fluent Meshing, prisms) | current run 01/11 | figures |
+| D2_A | done | – | **done** | round 3 (Fluent Meshing, prisms) | current run 01/11 | figures |
+| D2_R | – | script fill | **done** | round 3 (Fluent Meshing, prisms) | current run 01/11 | figures |
 | H1 | todo | – | todo | todo | todo | todo |
 | H2 | candidate; connectivity checks pending | – | candidate; uncapped, unvalidated | todo | todo | todo |
 

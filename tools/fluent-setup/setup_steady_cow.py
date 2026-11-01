@@ -71,32 +71,44 @@ def main():
     s = pf.launch_fluent(mode="solver", dimension=3, precision="double", processor_count=a.cores,
                          ui_mode="no_gui", cwd=str(outdir))
     s.tui.file.start_transcript(str(outdir / f"{a.model}_fluent-setup_transcript{a.tag}.txt"))
-    s.tui.file.import_.nastran.bulkdata(str(bdf))
-    s.tui.mesh.scale(0.001, 0.001, 0.001)
-    s.tui.mesh.check()
-    s.tui.mesh.quality()
+    if bdf.name.endswith(".msh.h5"):
+        # Fluent Meshing mesh: already in m, zones already named from the zoned STL
+        s.settings.file.read_mesh(file_name=str(bdf))
+        for z in list(s.settings.setup.cell_zone_conditions.fluid.keys()):
+            if z != "fluid":
+                s.tui.mesh.modify_zones.zone_name(z, "fluid")
+        for z in list(s.settings.setup.boundary_conditions.wall.keys()):
+            if z != "wall":
+                s.tui.mesh.modify_zones.zone_name(z, "wall")
+        s.tui.mesh.check()
+        s.tui.mesh.quality()
+    else:
+        s.tui.file.import_.nastran.bulkdata(str(bdf))
+        s.tui.mesh.scale(0.001, 0.001, 0.001)
+        s.tui.mesh.check()
+        s.tui.mesh.quality()
 
-    # zones
-    s.tui.mesh.modify_zones.sep_face_zone_angle("default_exterior-1", a.angle)
-    mapping = identify_zones(s, openings)
-    for k, v in sorted(mapping.items(), key=lambda kv: kv[1][0]):
-        print("ZONEMAP", k, v)
-    found = {v[0] for v in mapping.values()} - {"wall"}
-    missing = {o["name"] for o in openings} - found
-    if missing:
-        print("MISSING OPENINGS", missing)
-        s.exit()
-        sys.exit(1)
-    walls = [k for k, v in mapping.items() if v[0] == "wall"]
-    for k, v in mapping.items():
-        if v[0] != "wall":
-            s.tui.mesh.modify_zones.zone_name(k, v[0])
-    if len(walls) > 1:
-        s.tui.mesh.modify_zones.merge_zones(*walls)  # merges into the first
-    s.tui.mesh.modify_zones.zone_name(walls[0], "wall")
-    for o in openings:
-        t = "velocity-inlet" if o["type"] == "inlet" else "pressure-outlet"
-        s.tui.define.boundary_conditions.modify_zones.zone_type(o["name"], t)
+        # zones
+        s.tui.mesh.modify_zones.sep_face_zone_angle("default_exterior-1", a.angle)
+        mapping = identify_zones(s, openings)
+        for k, v in sorted(mapping.items(), key=lambda kv: kv[1][0]):
+            print("ZONEMAP", k, v)
+        found = {v[0] for v in mapping.values()} - {"wall"}
+        missing = {o["name"] for o in openings} - found
+        if missing:
+            print("MISSING OPENINGS", missing)
+            s.exit()
+            sys.exit(1)
+        walls = [k for k, v in mapping.items() if v[0] == "wall"]
+        for k, v in mapping.items():
+            if v[0] != "wall":
+                s.tui.mesh.modify_zones.zone_name(k, v[0])
+        if len(walls) > 1:
+            s.tui.mesh.modify_zones.merge_zones(*walls)  # merges into the first
+        s.tui.mesh.modify_zones.zone_name(walls[0], "wall")
+        for o in openings:
+            t = "velocity-inlet" if o["type"] == "inlet" else "pressure-outlet"
+            s.tui.define.boundary_conditions.modify_zones.zone_type(o["name"], t)
 
     if a.poly:
         s.tui.mesh.polyhedra.convert_domain()
@@ -104,7 +116,8 @@ def main():
         s.tui.mesh.quality()
 
     # the BDF cell zone is imported as a solid: change it to fluid (class step 11)
-    s.tui.define.boundary_conditions.modify_zones.zone_type("solid-1", "fluid")
+    if not bdf.name.endswith(".msh.h5"):
+        s.tui.define.boundary_conditions.modify_zones.zone_type("solid-1", "fluid")
 
     # physics
     s.settings.setup.models.viscous.model = "laminar"
