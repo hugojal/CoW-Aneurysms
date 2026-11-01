@@ -1,0 +1,32 @@
+{
+  "model": "D1_R",
+  "case": "D1_R_fluent-setup_steady-carreau_preliminary-parabolic_20261101.cas.h5",
+  "mass_flow_kg_s": {
+    "inlet_ba": 0.00082601836,
+    "inlet_ica_l": 0.0054722053,
+    "inlet_ica_r": 0.0041958421,
+    "outlet_aca_1": -0.0013753673,
+    "outlet_aca_2": -0.0012788183,
+    "outlet_mca_l_1": -0.0017034379,
+    "outlet_mca_l_2": -0.0010582771,
+    "outlet_mca_l_3": -0.00087979,
+    "outlet_mca_r_1": -0.0019997124,
+    "outlet_mca_r_2": -0.00090297968,
+    "outlet_pca_l_1": -0.00063428975,
+    "outlet_pca_r_1": -0.00066139234
+  },
+  "net_mass_imbalance_kg_s": 1.0600115e-09,
+  "wall_shear_stress_pa": {
+    "area_avg": 5.4973244,
+    "facet_max": 87.853699
+  },
+  "wall_static_pressure_pa": {
+    "area_avg": 942.20325,
+    "facet_max": 1615.7771
+  },
+  "mesh_quality": {
+    "min_orthogonal_quality": 0.0352662,
+    "max_aspect_ratio": 222.955,
+    "max_cell_skewness": null
+  }
+}
