@@ -8,4 +8,9 @@ Bundle: `cow_meshing_candidate_20261106/` (68-year-old case, same centreline / r
 - Several posterior and lateral branches are flat, ribbon-like sheets, and a thin membrane joins vessels near the middle of the ring: probably segmentation artefacts.
 - Not in the ring frame; no caps, zone names or openings JSON.
 
+Why the scripts give this result (read 06/11/2026; the bundle is the scripts received from the team, Catalan comments):
+- Step 1 (`1_interactive_centerline_generation.py`) asks for 10 clicks (RICA, LICA, RBA, LBA, RMCA, LMCA, RACA, LACA, RPCA, LPCA) and runs vmtkCenterlines. Only the two carotid paths came out. The other 7 lines are 2-4 points long and sit at 4 click positions: three identical at (-15.8, -4.8, -2.4), two at (4.5, 52.2, 37.8), one at (-37.4, -6.1, 16.7) and one at (14.6, -3.4, 2.1). The surface is one piece, so VMTK did not find a path from those clicks. Probably clicks on thin, ribbon or membrane parts, or the same point picked again.
+- Step 3 (`3_cow_cut_generation.py`) cuts 3 mm in from **each centreline end** and does not cap. With stub centrelines it cuts small holes at the click positions; nothing was cut at (14.6, -3.4, 2.1). It cuts near the vessel tips, not at 45 mm from the ring as in our recipe.
+- So the fix is upstream: clean the surface (ribbons, membrane, non-manifold edges), redo the clicks so that every one gives a full centreline (check: 9-10 lines, each longer than about 20 mm), then crop with our recipe.
+
 Needed before CFD: open the basilar inlet; crop the branches at 45 mm path length from the ring with flat cuts and outlets (same recipe as the D models, `tools/surface-remesh/`); remove ribbons and membranes; repair non-manifold edges; ring frame, caps, zones and openings JSON.
