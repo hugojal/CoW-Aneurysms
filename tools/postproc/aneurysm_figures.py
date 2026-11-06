@@ -9,7 +9,7 @@ Writes to <outdir>:
   fig_flow_split_simple_<tag>.png  share of the inflow per territory against the healthy range
   fig_region_wss_simple_<tag>.png  mean WSS around the aneurysm site, with and without the aneurysm
 The aneurysm (dome) is found as the part of the A wall that is not on the R wall (further than 0.25 mm), near the
-aneurysm centre of the openings JSON; the repaired patch of R is found the same way the other way round. The camera
+aneurysm centre of the openings JSON; the repaired patch of R is the R wall inside the dome's neck line. The camera
 looks at it from the direction where the most of it is visible (tested on 26 directions).
 """
 import json, sys
@@ -52,9 +52,23 @@ def difference(a, b, c0, r=9.0, tol=0.25):
     far[np.where(near)[0]] = np.linalg.norm(cc[near] - closest, axis=1) > tol
     # keep the largest connected piece (removes slivers where the two meshes differ slightly)
     ids = np.where(far)[0]
-    piece = a.extract_cells(ids).connectivity("largest")
-    keep = ids[np.isin(np.arange(len(ids)), np.asarray(piece.cell_data["vtkOriginalCellIds"]))] if "vtkOriginalCellIds" in piece.cell_data else ids
-    return keep
+    sub = a.extract_cells(ids)
+    sub.cell_data["orig"] = ids
+    return np.asarray(sub.connectivity("largest").cell_data["orig"])
+
+
+def under_dome(r_surf, a_surf, dome_ids, c0, slab=1.5):
+    """Rebuilt patch: R-wall cells inside the dome's neck line, seen along the neck-plane normal (as roi_metrics.py)."""
+    from matplotlib.path import Path as MPath
+    neck = a_surf.extract_cells(dome_ids).extract_feature_edges(boundary_edges=True, feature_edges=False,
+                                                                 manifold_edges=False, non_manifold_edges=False).points
+    ctr = neck.mean(0); _, _, (e1, e2, nrm) = np.linalg.svd(neck - ctr)
+    poly = np.c_[(neck - ctr) @ e1, (neck - ctr) @ e2][np.argsort(np.arctan2((neck - ctr) @ e2, (neck - ctr) @ e1))]
+    cc = r_surf.cell_centers().points
+    near = np.where((np.linalg.norm(cc - c0, axis=1) < 12) & (np.abs((cc - ctr) @ nrm) < slab))[0]
+    ids = near[MPath(poly).contains_points(np.c_[(cc[near] - ctr) @ e1, (cc[near] - ctr) @ e2])]
+    sub = r_surf.extract_cells(ids); sub.cell_data["orig"] = ids
+    return np.asarray(sub.connectivity("largest").cell_data["orig"])  # drop pieces of neighbouring vessels
 
 
 def best_direction(surf, target, c0, dist=60):
@@ -94,7 +108,7 @@ info = {}
 for pat in ("D1", "D2"):
     c0 = centre(pat)
     dome_ids = difference(models[f"{pat}_A"], models[f"{pat}_R"], c0)
-    patch_ids = difference(models[f"{pat}_R"], models[f"{pat}_A"], c0)
+    patch_ids = under_dome(models[f"{pat}_R"], models[f"{pat}_A"], dome_ids, c0)
     dome = models[f"{pat}_A"].extract_cells(dome_ids)
     patch = models[f"{pat}_R"].extract_cells(patch_ids)
     focus = dome.cell_centers().points.mean(0)
