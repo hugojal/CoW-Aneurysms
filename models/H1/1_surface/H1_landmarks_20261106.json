@@ -1,0 +1,3 @@
+{"note": "Source frame of cow_meshing_candidate_20261106/CoW_patient_68years.stl, mm. The three inferior ends of the 0.3 mm skeleton are the inlets (two ICAs, one basilar/vertebral end). Hubs: junction where the paths from each ICA end to the most anterior (ACA) and most lateral ends part, and where the paths from the basilar end to both PCA ends part (06/11/2026).",
+ "hubs": [[-15.0, 25.8, 6.0], [14.4, 34.8, 7.2], [-2.4, 14.4, 4.5]],
+ "inlets": {"ICA": [[-25.8, 22.5, -23.1], [23.1, 23.7, -21.9]], "BA": [-17.1, 4.5, -22.8]}}

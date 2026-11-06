@@ -14,3 +14,11 @@ Why the scripts give this result (read 06/11/2026; the bundle is the scripts rec
 - So the fix is upstream: clean the surface (ribbons, membrane, non-manifold edges), redo the clicks so that every one gives a full centreline (check: 9-10 lines, each longer than about 20 mm), then crop with our recipe.
 
 Needed before CFD: open the basilar inlet; crop the branches at 45 mm path length from the ring with flat cuts and outlets (same recipe as the D models, `tools/surface-remesh/`); remove ribbons and membranes; repair non-manifold edges; ring frame, caps, zones and openings JSON.
+
+## Attempt with the D1/D2 recipe, 06/11/2026 (branch `healthy/cfd-ready`)
+`tools/healthy-surface/make_cfd_surface.py` was run with `H1_landmarks_20261106.json`, which places the three inferior ends as inlets and the hubs on a 0.3 mm skeleton. The output was written to the scratchpad only and is not kept.
+- After pruning, only the three inlet trunks and one anterior vessel (ACA, 2.3 mm) are thicker than 0.6 mm skeleton radius. 15 of the 18 skeleton ends have radius 0.3 mm (one voxel): the ribbons.
+- The ring paths (ICA to ICA, ICA to basilar) all pass through 0.3 mm sections, so the ring is connected only through sheets.
+- The surface came out closed, but with **4 openings (3 inlets, 1 outlet)**: no MCA or PCA outflow.
+- The inlets are small: 2.5-2.7 mm, against 4.6-5.1 mm in H2. In the frame, the "basilar" end sits about 29 mm off the midline, so it may be a vertebral artery.
+- Conclusion: **H1 cannot be made CFD-ready by scripts**. It needs a new segmentation from the image, or a different healthy case (the heavy-repair case the team agreed to replace).
