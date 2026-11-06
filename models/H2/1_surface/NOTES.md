@@ -57,3 +57,29 @@ Made from `../0_input/H2_segmentation_binary_20261029.stl` with `tools/healthy-s
 - Still open from the check above:
   - healthy-control eligibility (TopCoW, "no aneurysm reported");
   - how much the communicating arteries were thickened by the model owner.
+
+## Cleaned surface (current), 06/11/2026 (branch `healthy/cfd-ready`)
+`H2_surface-remesh_clean_20261106.stl` + `H2_openings_clean_20261106.json` + `H2_surface-remesh_clean_preview_20261106.png`. Same tool and landmarks, with the clean-up steps (tools/healthy-surface/README.md) and `--r-out 0.7`. It replaces Hugo's request to erase and fill minor artefacts and secondary vessels by hand and to smooth the vessel-to-extension joints.
+- Removed by the clean-up:
+  - 15 loops of touching vessels outside the ring broken (including the right MCA loop);
+  - side branches with no outlet removed instead of closed flat;
+  - 2,277 thin-sheet faces (ribbons and webs below 0.6 mm wall to wall) erased and filled;
+  - a final pass erased and filled thin walls and narrow gaps below 0.3 mm (639, then 83 faces), at the PCA extensions and the old left-MCA stump;
+  - self-intersections near the right PCA erased and filled.
+- Joints: Taubin-smoothed between each vessel and its straight extension. Caps protected throughout.
+- Result: 74,388 faces, watertight, 4.71 mL. **3 inlets, 6 outlets:**
+
+  | Outlet | Equivalent D (mm) |
+  |---|---|
+  | ACA_1 | 2.79 |
+  | ACA_2 | 1.42 |
+  | MCA_L_1 | 2.00 |
+  | MCA_R_1 | 1.94 |
+  | PCA_L_1 | 2.05 |
+  | PCA_R_1 | 2.47 |
+
+  The inlets are unchanged.
+- **Compared with the first version above, 2 outlets fewer:**
+  - **left MCA:** one outlet now, not two; the 1.4 mm `MCA_L_2` is below `--r-out 0.7`;
+  - **right PCA:** the small side branch beside `PCA_R_1` is lost; its cut overlapped the PCA_R_1 slice.
+- The two A2s are cut separately. At 45 mm they curve forward and down around the corpus callosum, so both extensions point anterior-inferior. ACA_1 (2.8 mm) may include a short stretch where the A2s touch (section ratio 1.27).
