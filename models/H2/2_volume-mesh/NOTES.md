@@ -15,3 +15,21 @@ How it was made:
 The low-quality cells are probably at the 31 small holes closed flat (sharp rim between a flat patch and a thin vessel) or at the merged right-MCA loop; not located yet. Possible fixes:
 - remove those short stubs before capping, instead of closing them flat;
 - or check where the worst cells are in Fluent.
+
+# H2 volume-mesh, cleaned surface (current) — 06/11/2026
+
+Mesh: `H2_volume-mesh_fluent-meshing-3layers-clean_20261106.msh.h5`.
+- **Cells: 294,409 as written, 429,400 as solved.** Both are under 500k.
+- **Minimum orthogonal quality:** 0.012 as tetrahedra, **0.056 after the polyhedra conversion**. That is better than D1/D2 (about 0.02) but still below the 0.1 criterion; maximum aspect ratio 66.
+
+Chain, same as above:
+1. `gmsh_mesh.py --local-repair` gave `H2_volume-mesh_gmsh-poly-ready-clean_20261106.stl`: no self-intersections, all triangles of quality at least 0.24, volume 4.70 mL.
+2. `make_zoned_stl.py` gave `H2_volume-mesh_zones-clean_20261106.stl`; caps within 1-4 % of the JSON.
+3. `watertight_mesh.py --layers 3 --min 0.45 --max 1.2 --curv 24`.
+
+What made the difference, in scratchpad tests of the same chain:
+- **Thin walls and narrow gaps** left at the PCA extensions and the old left-MCA stump each gave one degenerate cell after the conversion (minimum quality 0.000-0.0013).
+- **Other mesh settings did not help** (minimum size 0.40 or 0.50 mm, curvature 30°): quality stayed between 0.000 and 0.011.
+- **The final thin-wall and gap pass fixed it.**
+
+Superseded: the first-version mesh above (`..._fluent-meshing-3layers_20261106.msh.h5`, quality 0.0087).
