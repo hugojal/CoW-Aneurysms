@@ -41,6 +41,22 @@ It reuses the D-model functions (`tools/surface-remesh/stage2.py` `refine_cut`, 
    - `tools/fluent-meshing/watertight_mesh.py <zones.stl> <out.msh.h5> --layers 3 --min 0.45 --max 1.2 --curv 24` (mcp venv, one Fluent session). Then `check_mesh.py`.
 4. **Fluent setup:** `tools/fluent-setup/setup_steady_cow.py` with `--profile parabolic`, as round 4.
 
+## Clean-up options (added 06/11/2026; default on)
+
+These replace the manual Meshmixer erase-and-fill.
+
+- **Loops outside the ring:** vessels that touch in the segmentation form closed loops. Each cycle of at least 10 mm whose nodes are all more than 20 mm from the hubs loses its thinnest segment (`break_extra_loops`).
+- **Side branches:** dead-end branches with no outlet cut are removed, not closed flat (`prune_side_branches`; `--keep-side-branches` gives the D1/D2 behaviour).
+- **Grouping of cut points:** frontier points are grouped by distance along the skeleton (6 mm), not straight-line distance, so touching vessels such as the two A2s get one cut each. A cut whose section is not round (area ratio outside 0.75-1.3) moves upstream in 3 mm steps (`refine_retry`).
+- **Thin sheets** (ribbons, webs between vessels): `--sheet 0.6` finds faces whose wall-to-wall thickness, from a ray cast inward, is below 0.6 mm. They are replaced with the flat patches.
+- **Erase and fill:** the flat patches plus one ring of faces are deleted, the holes closed, and only the new vertices faired (Laplacian, 60 steps).
+- **Smooth joints:** Taubin smoothing (`--joint-smooth 30`) from 2 radii inside the vessel to 1 radius along each extension. Caps are untouched, so the opening areas stay exact.
+- **Extensions protected:** the straight extensions and their caps are never erased, so each cap keeps its area within 1-4 %. An earlier version without this protection lost 21 % of a PCA cap.
+- **Final pass** (`final_cleanup`, 2 rounds) on the finished surface erases and fills two kinds of defect (caps protected): walls thinner than 0.6 mm, and gaps narrower than 0.3 mm to another part of the surface (a ray cast outward). Vessels pressed against each other, or against an extension, otherwise give one degenerate cell after Fluent's polyhedra conversion.
+- **Self-intersections** (`fix_self_intersections`): faces within 1.2 mm of any self-intersection are erased and filled (up to 3 rounds); `gmsh_mesh.py --local-repair` removes what is left.
+- `--r-out`: minimum skeleton radius for a frontier vessel to become an outlet (H2: 0.7).
+- **Run time:** about 5 min for H2; the ray casting takes most of it.
+
 ## Differences from D1/D2 (state them in the report)
 
 - **Skeleton pitch:** 0.3 mm instead of 0.4 mm, so thin communicating arteries stay connected. The minimum outlet radius on the skeleton was lowered to 0.6 mm (0.75 at 0.4 mm).

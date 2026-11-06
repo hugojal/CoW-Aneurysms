@@ -39,6 +39,7 @@ from stage3 import finish                                         # noqa: E402
 from stage4 import remesh                                         # noqa: E402
 
 R_TWIG, DD, MARGIN = 0.75, 45.0, 6.0
+RAD = None
 R_OUT = 0.6   # frontier vessels thinner than this (skeleton radius) are closed flat, as in D1/D2 (0.75 at pitch 0.4)
 
 
@@ -79,7 +80,11 @@ def crop(pts, rad, G, hubs, stumps):
 def repair(V, F):
     """Remove non-manifold edges/vertices left by the slices and close the holes this opens (pymeshlab)."""
     import pymeshlab as pml
-    ms = pml.MeshSet(); ms.add_mesh(pml.Mesh(V, F))
+    t0 = trimesh.Trimesh(V, F, process=True); parts = t0.split(only_watertight=False)
+    if len(parts) > 1:   # fragments left by removed branches
+        print(f"repair: kept the largest of {len(parts)} pieces (dropped {sum(len(q.faces) for q in parts) - max(len(q.faces) for q in parts)} faces)")
+        t0 = max(parts, key=lambda q: len(q.faces))
+    ms = pml.MeshSet(); ms.add_mesh(pml.Mesh(t0.vertices, t0.faces))
     for _ in range(3):
         ms.meshing_repair_non_manifold_edges(method=0); ms.meshing_repair_non_manifold_vertices()
         ms.meshing_close_holes(maxholesize=60, newfaceselected=False, selfintersection=False)
@@ -90,10 +95,209 @@ def repair(V, F):
     return t
 
 
+def group_frontier(front, G, pts, rad, same_vessel_mm=6.0):
+    """Group frontier nodes that belong to the same vessel: joined within same_vessel_mm along the skeleton.
+    (A plain distance rule merged the two touching A2s into one cut through both.)"""
+    groups = []
+    for n in sorted(front, key=lambda n: -rad[n]):
+        for g in groups:
+            if n in g[1]: g[0].append(n); break
+        else:
+            groups.append(([n], nx.single_source_dijkstra_path_length(G, n, cutoff=same_vessel_mm, weight="w")))
+    return [g[0] for g in groups]
+
+
+def refine_retry(K, pts, rad, path, n, steps=(0.0, 3.0, 6.0, 9.0, 12.0), ok=(0.75, 1.3)):
+    """refine_cut, moved upstream in 3 mm steps until the section is round (area ratio within ok); where two vessels
+    touch, the plane otherwise cuts both."""
+    best_all = None
+    for back in steps:
+        k = len(path) - 1
+        while k > 0 and plen(pts, path[k:]) < back: k -= 1
+        if k < 4: break
+        b = refine_cut(K, pts, rad, path[:k + 1], path[k], rad[path[k]])
+        if b is None: continue
+        if ok[0] <= b[5] <= ok[1]: return b, back
+        if best_all is None or abs(np.log(b[5])) < abs(np.log(best_all[0][5])): best_all = (b, back)
+    return best_all if best_all else (None, 0.0)
+
+
+def sheet_faces(M, tmin, min_faces=6):
+    """Faces of thin sheets (segmentation ribbons and webs): wall-to-wall thickness, measured by a ray cast inward
+    from each face, below tmin mm. Isolated thin faces (fewer than min_faces connected) are ignored."""
+    o = M.triangles_center - 1e-3 * M.face_normals
+    th = np.full(len(M.faces), np.inf)
+    for s in range(0, len(o), 20000):
+        sl = slice(s, s + 20000)
+        loc, ri, _ = M.ray.intersects_location(o[sl], -M.face_normals[sl], multiple_hits=False)
+        th[s + ri] = np.linalg.norm(loc - o[sl][ri], axis=1)
+    thin = th < tmin
+    if not thin.any(): return thin
+    sub = np.where(thin)[0]
+    adj = M.face_adjacency; keep = thin[adj].all(1); Gs = nx.Graph(); Gs.add_nodes_from(sub); Gs.add_edges_from(adj[keep])
+    out = np.zeros(len(M.faces), bool)
+    for comp in nx.connected_components(Gs):
+        if len(comp) >= min_faces: out[list(comp)] = True
+    return out
+
+
+def break_extra_loops(G, keep, hubs, dist, ring_mm=20.0, min_len=10.0):
+    """Vessels that touch in the segmentation form closed loops outside the Circle of Willis. For every cycle of the
+    kept graph whose nodes are all further than ring_mm from the hubs (so not the ring itself), remove the thinnest
+    vessel segment of that cycle. Returns the new kept set and the number of loops broken."""
+    keep = set(keep); n_broken = 0
+    for _ in range(50):
+        Gk = G.subgraph(keep); R = reduced(Gk)
+        loop = None
+        for cyc in nx.cycle_basis(R):   # skip the small cycles the voxel skeleton makes inside thick vessels
+            L = sum(R[u][v]["L"] for u, v in zip(cyc, cyc[1:] + cyc[:1]) if R.has_edge(u, v))
+            if L >= min_len and all(dist.get(n, 0) > ring_mm for n in cyc): loop = cyc; break
+        if loop is None: return keep, n_broken
+        segs = [(u, v) for u, v in zip(loop, loop[1:] + loop[:1]) if R.has_edge(u, v)]
+        best = min(segs, key=lambda e: float(np.mean(RAD[R[e[0]][e[1]]["path"]])))
+        body = set(R[best[0]][best[1]]["path"]) - {best[0], best[1]}
+        if not body:   # adjacent junctions: drop one end instead
+            body = {best[0]} if R.degree(best[0]) <= R.degree(best[1]) else {best[1]}
+        keep -= body; n_broken += 1
+    return keep, n_broken
+
+
+def prune_side_branches(G, keep, outlet_nodes, protected, dist):
+    """Remove, iteratively, every dead-end branch of the kept graph that holds no outlet cut and no inlet trunk
+    (secondary vessels and frontier vessels too thin for an outlet). Dead ends lying wholly beyond 45 mm are the
+    margin behind an outlet cut and stay: the cut plane slices them away."""
+    keep = set(keep); hold = set(outlet_nodes) | set(protected)
+    while True:
+        R = reduced(G.subgraph(keep)); drop = set()
+        for u, v, d in R.edges(data=True):
+            if not (R.degree(u) == 1 or R.degree(v) == 1): continue
+            junc = v if R.degree(u) == 1 else u
+            body = set(d["path"]) - {junc}
+            if body & hold or min(dist.get(n, 0) for n in body) > DD: continue
+            drop |= body
+        if not drop: return keep
+        keep -= drop
+
+
+def flat_patch_faces(cur, planes, M):
+    """Faces of M that finish() closed with a flat fan: holes that are not cuts, and cuts below 1.2 mm."""
+    from stage2 import boundary_edges, loops_from_edges
+    from stage3 import poly_area
+    cents = []
+    for lp in loops_from_edges(boundary_edges(cur.faces)):
+        P = cur.vertices[lp]
+        pl = [q for q in planes if np.abs((P - q["origin"]) @ q["axis"]).max() < 1e-3]
+        if not pl or (not pl[0]["kind"].startswith("inlet") and 2 * np.sqrt(poly_area(P, pl[0]["axis"]) / np.pi) < 1.2):
+            cents.append(P.mean(0))
+    if not cents: return np.zeros(len(M.faces), bool)
+    d, _ = cKDTree(np.array(cents)).query(M.vertices)
+    return (d < 1e-6)[M.faces].any(1)
+
+
+def erase_and_fill(M, fmask, rings=1, steps=60, protect=None):
+    """Meshmixer-style erase and fill, done locally: delete the flat patches plus `rings` rings of faces around them,
+    close each hole (pymeshlab), then fair only the new vertices (Laplacian, the old surface stays fixed). The global
+    0.4 mm remesh afterwards gives the patch the same edge length as the rest."""
+    if not fmask.any(): return M
+    import pymeshlab as pml
+    F = M.faces; sel = fmask.copy()
+    for _ in range(rings):   # one ring = every face sharing a vertex with the selection
+        vs = np.zeros(len(M.vertices), bool); vs[F[sel].ravel()] = True; sel = vs[F].any(1)
+        if protect is not None: sel &= ~protect
+    keepF = F[~sel]; nold = len(M.vertices)
+    ms = pml.MeshSet(); ms.add_mesh(pml.Mesh(M.vertices, keepF))
+    ms.meshing_close_holes(maxholesize=1000, selfintersection=False, refinehole=True, refineholeedgelen=pml.PureValue(0.4))
+    m = ms.current_mesh(); V, F2 = m.vertex_matrix().copy(), m.face_matrix()
+    # vertices on the kept faces stay; all others (new ones from the hole refinement) are faired
+    old = np.zeros(len(V), bool)
+    k = cKDTree(M.vertices[np.unique(keepF)]); d, _ = k.query(V); old = d < 1e-9
+    E = trimesh.Trimesh(V, F2, process=False).edges_unique; nb = np.bincount(E.ravel(), minlength=len(V)).astype(float)
+    for _ in range(steps):
+        acc = np.zeros_like(V); np.add.at(acc, E[:, 0], V[E[:, 1]]); np.add.at(acc, E[:, 1], V[E[:, 0]])
+        V[~old] = (acc / np.maximum(nb, 1)[:, None])[~old]
+    out = trimesh.Trimesh(V, F2, process=True)
+    print(f"erase and fill: {int(fmask.sum())} flat-patch faces + {rings} rings replaced ({int((~old).sum())} new vertices), watertight {out.is_watertight}")
+    return out
+
+
+def thin_or_gap_faces(M, tmin=0.6, gmin=0.3):
+    """Faces whose wall-to-wall thickness (ray inward) is below tmin, or whose clearance to another part of the
+    surface (ray outward) is below gmin: thin sheets, and vessels pressed against each other or against an extension.
+    Both give degenerate cells after the polyhedra conversion."""
+    out = np.zeros(len(M.faces), bool)
+    for sgn, lim in ((-1.0, tmin), (1.0, gmin)):
+        o = M.triangles_center + sgn * 1e-3 * M.face_normals; d = sgn * M.face_normals
+        for s in range(0, len(o), 20000):
+            sl = slice(s, s + 20000)
+            loc, ri, _ = M.ray.intersects_location(o[sl], d[sl], multiple_hits=False)
+            out[s + ri[np.linalg.norm(loc - o[sl][ri], axis=1) < lim]] = True
+    return out
+
+
+def final_cleanup(S, caps, rounds=2):
+    """Last pass on the finished surface: erase and fill thin walls and narrow gaps (caps protected)."""
+    for k in range(rounds):
+        mark = thin_or_gap_faces(S)
+        cc = S.triangles_center; guard = np.zeros(len(S.faces), bool)
+        for c, ax, r in caps:
+            guard |= (np.abs((cc - c) @ ax) < 0.6) & (np.linalg.norm(cc - c, axis=1) < 1.5 * r)
+        mark &= ~guard
+        print(f"final clean-up: {int(mark.sum())} thin-wall or narrow-gap faces (round {k})")
+        if not mark.any(): break
+        S = erase_and_fill(S, mark, protect=guard); S = repair(S.vertices, S.faces)
+    return S
+
+
+def fix_self_intersections(S, caps, radius=1.2, rounds=3):
+    """Touching vessels leave self-intersections or near-contacts that give degenerate cells after the polyhedra
+    conversion. Erase and fill the wall within `radius` mm of every self-intersecting face (caps protected)."""
+    import pymeshlab as pml
+    for k in range(rounds):
+        ms = pml.MeshSet(); ms.add_mesh(pml.Mesh(S.vertices, S.faces))
+        ms.compute_selection_by_self_intersections_per_face()
+        bad = ms.current_mesh().face_selection_array()
+        if not bad.any():
+            print(f"self-intersections: none (round {k})"); return S
+        cc = S.triangles_center; d, _ = cKDTree(cc[bad]).query(cc); mark = d < radius
+        guard = np.zeros(len(S.faces), bool)
+        for c, ax, r in caps:
+            guard |= (np.abs((cc - c) @ ax) < 0.6) & (np.linalg.norm(cc - c, axis=1) < 1.5 * r)
+        print(f"self-intersections: {int(bad.sum())} faces, erase and fill {int((mark & ~guard).sum())} (round {k})")
+        S = erase_and_fill(S, mark & ~guard, protect=guard)
+        S = repair(S.vertices, S.faces)
+    return S
+
+
+def smooth_joints(S, joints, steps):
+    """Smooth transition between each vessel and its straight extension: Taubin smoothing (no shrinkage) of the wall
+    from 2 radii inside the vessel to 1 radius along the extension, within 1.8 radii of the axis. The cap and the rest
+    of the extension are not touched, so the opening stays flat and keeps its area."""
+    V = S.vertices; sel = np.zeros(len(V), bool)
+    for c, ax, r in joints:
+        tt = (V - c) @ ax; rr = np.linalg.norm(V - c - np.outer(tt, ax), axis=1)
+        sel |= (tt > -2.0 * r) & (tt < 1.0 * r) & (rr < 1.8 * r)
+    E = S.edges_unique; nb = np.bincount(E.ravel(), minlength=len(V)).astype(float)
+    def lap(X):   # umbrella operator: mean of the neighbours minus the vertex
+        acc = np.zeros_like(X); np.add.at(acc, E[:, 0], X[E[:, 1]]); np.add.at(acc, E[:, 1], X[E[:, 0]])
+        return acc / nb[:, None] - X
+    X = V.copy(); m_ = sel[:, None]
+    for _ in range(steps):   # Taubin lambda/mu: smooths without shrinking; only the selected vertices move
+        X = X + 0.5 * lap(X) * m_
+        X = X - 0.53 * lap(X) * m_
+    out = trimesh.Trimesh(X, S.faces, process=False)
+    print(f"joint smoothing: {int(sel.sum())} vertices, {steps} Taubin steps, watertight {out.is_watertight}")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("model"); ap.add_argument("stl"); ap.add_argument("landmarks"); ap.add_argument("outdir"); ap.add_argument("date")
     ap.add_argument("--pitch", type=float, default=0.3); ap.add_argument("--png", action="store_true")
+    ap.add_argument("--r-out", type=float, default=R_OUT, help="minimum skeleton radius of a frontier vessel that becomes an outlet")
+    ap.add_argument("--keep-side-branches", action="store_true",
+                    help="keep dead-end branches that end inside the crop (closed flat, as D1/D2); default: remove them")
+    ap.add_argument("--sheet", type=float, default=0.6, help="erase and fill surface sheets thinner than this (mm, 0 = off)")
+    ap.add_argument("--joint-smooth", type=int, default=30, help="Taubin steps on the vessel-extension joints (0 = off)")
     a = ap.parse_args()
     lm = json.load(open(a.landmarks)); out = Path(a.outdir); out.mkdir(parents=True, exist_ok=True)
     s = skeleton(a.stl, a.pitch); pts, rad, G0 = s["pts"], s["rad"], s["G"]
@@ -105,6 +309,21 @@ def main():
     G, keep, dist, pred, trunks, protected = crop(pts, rad, G0, hubs, stumps)
     print(f"skeleton {G0.number_of_nodes()} nodes, after pruning {G.number_of_nodes()}, kept {len(keep)}")
 
+    front = [n for n in keep if dist.get(n, 1e9) <= DD and n not in protected
+             and any(dist.get(nb, 1e9) > DD and nb not in protected for nb in G[n])]
+    groups = group_frontier(front, G, pts, rad)
+    global RAD; RAD = rad
+    if not a.keep_side_branches:
+        keep, nb_ = break_extra_loops(G, keep, hubs, dist)
+        print(f"   loops outside the ring broken: {nb_}")
+        front = [n for n in keep if dist.get(n, 1e9) <= DD and n not in protected
+                 and any(dist.get(nb, 1e9) > DD and nb not in protected for nb in G[n])]
+        groups = group_frontier(front, G, pts, rad)
+    groups = [g for g in groups if rad[g[0]] >= a.r_out]
+    if not a.keep_side_branches:   # secondary vessels: dead ends with no outlet are removed, not closed flat
+        keep = prune_side_branches(G, keep, {g[0] for g in groups}, protected, dist)
+        print(f"   side branches removed: kept {len(keep)} skeleton nodes")
+
     m = trimesh.load(a.stl, force="mesh"); m = max(m.split(only_watertight=False), key=lambda p: len(p.faces))
     asg = assign_vertices(m.vertices, pts, rad)
     km = np.zeros(len(pts), bool); km[list(keep)] = True
@@ -113,17 +332,9 @@ def main():
     Gk = G.subgraph(keep)
 
     cuts = []
-    front = [n for n in keep if dist.get(n, 1e9) <= DD and n not in protected
-             and any(dist.get(nb, 1e9) > DD and nb not in protected for nb in G[n])]
-    groups = []
-    for n in sorted(front, key=lambda n: -rad[n]):
-        for g in groups:
-            if np.linalg.norm(pts[g[0]] - pts[n]) < 4.0: g.append(n); break
-        else: groups.append([n])
     for g in groups:
         n = g[0]
-        if rad[n] < R_OUT: continue
-        best = refine_cut(K, pts, rad, pred[n], n, rad[n])
+        best, back = refine_retry(K, pts, rad, pred[n], n)
         if best is None:
             p = pred[n]; q = p[max(0, len(p) - 10)]; ax = pts[n] - pts[q]; ax /= np.linalg.norm(ax); org = pts[n].copy(); info = "fallback"
         else:
@@ -156,6 +367,18 @@ def main():
     cur = max(cur.split(only_watertight=False), key=lambda p: len(p.faces))
     M, openings, filled = finish(cur, planes)
     print(f"capped: faces {len(M.faces)} watertight {M.is_watertight} openings {len(openings)} holes closed flat {filled}")
+    fm = flat_patch_faces(cur, planes, M)
+    if a.sheet > 0:
+        sh = sheet_faces(M, a.sheet); print(f"   thin sheets (< {a.sheet} mm wall to wall): {int(sh.sum())} faces")
+        fm |= sh
+    # never erase the straight extensions or their caps (the openings must keep their exact area)
+    cc = M.triangles_center; guard = np.zeros(len(M.faces), bool)
+    for op in openings:
+        ax = op["axis"]; r = op["diameter"] / 2; c0 = op["centre_cut"]
+        tt = (cc - c0) @ ax; rr = np.linalg.norm(cc - c0 - np.outer(tt, ax), axis=1)
+        guard |= (tt > -0.5 * r) & (tt < op["ext_len"] + 0.1) & (rr < 1.5 * r)
+    print(f"   faces protected on extensions: {int((fm & guard).sum())} of {int(fm.sum())} marked")
+    M = erase_and_fill(M, fm & ~guard, protect=guard)
 
     # step 7: ring frame
     H = pts[hubs]; ica = sorted([0, 1], key=lambda i: H[i, 0]); o = H.mean(0)
@@ -172,7 +395,12 @@ def main():
         flipped = False
     V2, F2 = remesh(T(M.vertices), M.faces, 0.4)
     S = repair(V2, F2)
+    if a.joint_smooth:
+        S = smooth_joints(S, [(T(op["centre_cut"]), R @ op["axis"], op["diameter"] / 2) for op in openings], a.joint_smooth)
 
+    caps_ = [(T(op["centre_end"]), R @ op["axis"], op["diameter"] / 2) for op in openings]
+    S = final_cleanup(S, caps_)
+    S = fix_self_intersections(S, caps_)
     names, cnt, ops = [], {}, []
     for op in openings:
         c = T(op["centre_end"]); ax = R @ op["axis"]; xx, yy, _ = c
