@@ -14,3 +14,46 @@
 - Centrelines: 10 paths (from both ICAs and the basilar to 4 distal ends); no path to the PCA ends. Along the path from the basilar towards the +x side the inscribed radius stays below 0.5 mm (diameter below 1 mm) over about 38 mm, which looks like the communicating artery even after the reported thickening.
 - Not in the ring frame; no caps, zone names or openings JSON.
 - The prefix topcow_mr suggests the TopCoW dataset, whose subjects come from a stroke centre (docs/06): if so, describe it as "no aneurysm reported", not "healthy". To confirm with the model owner.
+
+## CFD-ready surface, 06/11/2026 (branch `healthy/cfd-ready`, Hugo, scripted)
+Made from `../0_input/H2_segmentation_binary_20261029.stl` with `tools/healthy-surface/make_cfd_surface.py`, the D1/D2 recipe; see its README. The supplied cut candidate and centrelines above are not used.
+- Landmarks: `H2_landmarks_20261106.json` (source frame), found on a 0.3 mm skeleton.
+  - ICA termini at (-15.9, -32.4, 16.2) and (13.5, -33.3, 18.0).
+  - Basilar tip at (-1.5, -20.4, 10.2).
+  - The three inlets are the flat ends of the segmentation at z of about -6 to -8.
+  - The basilar is 22 mm long from its end to the tip; its skeleton radius is at least 1.6 mm.
+- Communicating arteries on the skeleton:
+  - the narrowest skeleton radius on the left ICA-to-basilar path is 0.67 mm, on the right 0.60 mm;
+  - the ring is connected.
+- Result: `H2_surface-remesh_20261106.stl`.
+  - Mesh: 82,374 faces, watertight, one piece, 4.86 mL (source 5.31 mL, uncropped), 5,713 mm², mean edge 0.41 mm.
+  - Triangles: 336 have a minimum angle below 10° (median 50°). `gmsh_mesh.py` cleans these at the next step.
+  - Openings: `H2_openings_20261106.json`, 3 inlets and 8 outlets.
+
+  | Opening | Equivalent D (mm) |
+  |---|---|
+  | inlet_ICA_R | 5.09 |
+  | inlet_ICA_L | 4.57 |
+  | inlet_BA | 3.43 |
+  | outlet_ACA_1 | 2.28 |
+  | outlet_ACA_2 | 2.01 |
+  | outlet_ACA_3 | 1.42 |
+  | outlet_MCA_L_1 | 2.00 |
+  | outlet_MCA_L_2 | 1.38 |
+  | outlet_MCA_R_1 | 1.94 |
+  | outlet_PCA_L_1 | 2.05 |
+  | outlet_PCA_R_1 | 2.47 |
+
+- Holes and repairs:
+  - 31 small holes (pruned twigs and frontier vessels thinner than 1.2 mm) closed flat. H2 is much more branched than D1/D2, which had 5-7.
+  - 1 non-manifold edge after the slices, repaired.
+- Frame: not flipped (the source already has the ACAs at -y and the basilar tip at +y relative to the termini). The JSON was written before the flip option existed, so it has no `x_flipped_...` key; the value is false.
+- Preview: `H2_surface-remesh_preview_20261106.png`.
+- To check by eye before results are used:
+  - **Outlet names** were assigned automatically by nearest hub.
+  - **ACA_3** (1.4 mm, ending below the ring plane) may be a small anterior branch, not an A2.
+  - **Right MCA:** one outlet only (M2 1.9 mm). Its other branches at 45 mm are thinner than 1.2 mm and were closed. A loop of two touching right-MCA branches (merged in the segmentation) was kept.
+  - **Two cuts were too thin and were closed instead:** one right-posterior cut had a section ratio of 0.24, and the other was also below 1.2 mm.
+- Still open from the check above:
+  - healthy-control eligibility (TopCoW, "no aneurysm reported");
+  - how much the communicating arteries were thickened by the model owner.

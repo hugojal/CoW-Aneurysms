@@ -1,0 +1,3 @@
+{"note": "Source frame of H2_segmentation_binary_20261029.stl, mm. Hubs found on the 0.3 mm skeleton as the junction where the paths from each ICA end to the most anterior (ACA) and most lateral (MCA) ends part, and where the paths from the basilar end to both PCA ends part (06/11/2026).",
+ "hubs": [[-15.9, -32.4, 16.2], [13.5, -33.3, 18.0], [-1.5, -20.4, 10.2]],
+ "inlets": {"ICA": [[-29.4, -14.1, -8.1], [28.2, -10.5, -5.4]], "BA": [1.5, -10.2, -6.0]}}
