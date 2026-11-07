@@ -33,8 +33,8 @@ Steps (same words as in the commit messages, [docs/09](../docs/09-repo-workflow.
 | D1_R | – | script fill | **done** | round 4 (3 prism layers, about 0.5 M cells) | round 4 run 01/11 (preliminary) | figures |
 | D2_A | done | – | **done** | round 4 (3 prism layers, about 0.5 M cells) | round 4 run 01/11 (preliminary) | figures |
 | D2_R | – | script fill | **done** | round 4 (3 prism layers, about 0.5 M cells) | round 4 run 01/11 (preliminary) | figures |
-| H1 | todo | – | todo | todo | todo | todo |
-| H2 | candidate; connectivity checks pending | – | candidate; uncapped, unvalidated | todo | todo | todo |
+| H1 | supplied surface not usable (ribbons); new segmentation needed | – | blocked | todo | todo | todo |
+| H2 | done by script | – | **done** (`*_clean_20261106`) | **done** (294k written, quality 0.056) | todo | todo |
 
 Next for the diseased models: **volume-mesh** in Fluent Meshing ([docs/07](../docs/07-meshing-and-fluent-brief.md)).
 

@@ -5,10 +5,22 @@ The model owner replaced the 57-year-old candidate with the 58-year-old case sup
 | Step | Commit message starts with | Status | Files |
 |---|---|---|---|
 | segmentation | H2 segmentation: | binary surface provided; source volume not included | models/H2/0_input/H2_segmentation_binary_20261029.stl |
-| surface-clean | H2 surface-clean: | candidate; communicating-artery thickening and connectivity need checks | models/H2/0_input/ |
-| surface-remesh | H2 surface-remesh: | candidates provided; final CFD-ready surface pending caps, common frame, zones and validation | models/H2/1_surface/ |
-| volume-mesh | H2 volume-mesh: | todo | models/H2/2_volume-mesh/ |
-| fluent-setup | H2 fluent-setup: | todo | models/H2/3_fluent-setup/ |
+| surface-clean | H2 surface-clean: | done by script inside the surface-remesh step (thin sheets, extra loops, side branches removed); thickening of the communicating arteries still to quantify | models/H2/0_input/ |
+| surface-remesh | H2 surface-remesh: | **done 07/11/2026**: `H2_surface-remesh_clean_20261106.stl` + `H2_openings_clean_20261106.json` (3 inlets, 6 outlets, ring frame); see `1_surface/NOTES.md` | models/H2/1_surface/ |
+| volume-mesh | H2 volume-mesh: | **done**: `H2_volume-mesh_fluent-meshing-3layers-clean_20261106.msh.h5` (294k cells written, 429k solved, minimum orthogonal quality 0.056 after polyhedra) | models/H2/2_volume-mesh/ |
+| fluent-setup | H2 fluent-setup: | todo: ready to run (command below) | models/H2/3_fluent-setup/ |
 | results | H2 results: | todo | models/H2/4_results/ |
 
-The model owner reports slightly thickening the communicating arteries to connect two previously separate blocks. This is a geometry modification and must be recorded and checked before interpreting flow. The supplied cut STL is uncapped and is not ready for volume meshing. Scripts are in tools/H2-processing/.
+The model owner reports slightly thickening the communicating arteries to connect two previously separate blocks. This is a geometry modification and must be recorded and checked before interpreting flow. The supplied candidates (`*_candidate_20261029`) are superseded by the `clean` files. They were made with tools/H2-processing/; the current files come from tools/healthy-surface/ (README there).
+
+## Testing the mesh (round-4 set-up, as D1/D2)
+From the repo root, with the Python that has PyFluent (mcp/.venv). One Fluent session at a time (Student licence), and confirm before running.
+
+```bash
+python tools/fluent-setup/setup_steady_cow.py H2 models/H2/2_volume-mesh/H2_volume-mesh_fluent-meshing-3layers-clean_20261106.msh.h5 models/H2/1_surface/H2_openings_clean_20261106.json models/H2/3_fluent-setup --poly --profile parabolic --profile-dir BC/profiles --tag _preliminary-round4_20261107
+```
+
+Things to check in the first run:
+- the mass balance;
+- the outlet split, especially the right MCA, which has a single 1.9 mm outlet;
+- that the six outlets were found by name.

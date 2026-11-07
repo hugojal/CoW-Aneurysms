@@ -15,6 +15,19 @@ What was meshed and simulated, which runs are valid, and every problem found on 
 
 ## Incidents
 
+### I-13 (06-07/11/2026): healthy models, H2 made CFD-ready by script, H1 not usable
+- **H1** (68 y), from the bundle `models/H1/1_surface/cow_meshing_candidate_20261106/`:
+  - **Stub centrelines.** The supplied centreline and cut scripts gave 2 of 9 centrelines, so the cut left the basilar closed and few outlets.
+  - **Ribbons.** Most vessels in the input surface are one-voxel ribbons. With the D1/D2 recipe the crop keeps one outlet only.
+  - **Not usable by script:** it needs a new segmentation or a replacement healthy case.
+- **H2** (58 y): `tools/healthy-surface/make_cfd_surface.py` applies the D1/D2 recipe with landmarks from a JSON file, plus a clean-up that replaces the manual Meshmixer erase-and-fill.
+  - First version: 8 outlets. Its mesh had minimum orthogonal quality 0.0087 after polyhedra: many flat-closed stubs, ribbons, a loop of touching right-MCA branches.
+  - Cleaned version: 6 outlets. Two thin outlets were dropped: MCA_L_2, 1.4 mm, and a PCA_R side branch.
+  - What made the cells degenerate (quality 0.000-0.0013) was vessels pressed against an outlet extension, and thin sheets. A final pass erases and fills walls under 0.6 mm and gaps under 0.3 mm. Changing mesh sizes did not help.
+  - Caps are protected; an earlier version lost 21 % of the PCA_R_1 cap.
+  - **Result: 294k cells written, 429k solved, minimum orthogonal quality 0.056, maximum aspect ratio 66; all caps within 1-4 % of the JSON.**
+- **Not run yet.** Peers can test it with the command in `models/H2/README.md`.
+
 ### I-12 (01/11/2026): round-4 meshing, cell count and script problems
 - **Target (Hugo, 01/11/2026): every model remeshed from an even surface, below 500k cells.** The 0.4 mm isotropic surface (`gmsh_mesh.py`) runs evenly across the joint between each vessel and its straight extension; Fluent Meshing remeshes it again (0.45-1.2 mm). The extensions themselves were not changed (they follow the cut normal, as is standard).
 - **Which count:** Fluent converts the tetrahedra to polyhedra before solving, and with 3 prism layers this *adds* cells (D2_A: 432,785 written, 514,543 solved). Coarser settings write fewer cells but give more polyhedra (D2_A: 311-394k written gave 521-547k solved), so the solved count could not be pushed below 500k for D2 with these settings. The maximum size does not change the count (0.4-1.2, 1.4 and 1.6 mm gave 509-510k for D1_A). Round-4 meshes: written 413,901 / 413,693 / 432,785 / 420,176, solved 496,347 / 495,030 / 514,543 / 506,608 (D1_A / D1_R / D2_A / D2_R). **Decided (Hugo, 01/11/2026): the limit counts the mesh as written**, so all four meet it (docs/05 12a).

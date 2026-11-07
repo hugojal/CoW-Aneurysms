@@ -1,16 +1,16 @@
 # STATUS
 
-Last update: 01/11/2026 (round 4: flow diagnosis, D2's second A2 reopened, parabolic inlet, all four remeshed with 3 prism layers at about 0.5 M cells; results preliminary). Simulation and incident log: [10](10-simulation-log.md). Per-model status table: [models/README.md](../models/README.md).
+Last update: 07/11/2026 (H2 CFD-ready surface and mesh by script; H1 not usable, needs a new segmentation). Earlier: 01/11/2026 (round 4: flow diagnosis, D2's second A2 reopened, parabolic inlet, all four remeshed with 3 prism layers at about 0.5 M cells; results preliminary). Simulation and incident log: [10](10-simulation-log.md). Per-model status table: [models/README.md](../models/README.md).
 
 ## Where we are
 Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; plan in [08](08-model-matrix-and-aneurysm-removal.md)).
 
 | Step | D1_A | D1_R | D2_A | D2_R | H1 | H2 |
 |---|---|---|---|---|---|---|
-| surface-clean | done | – | done | – | todo | 58 y candidate; connectivity checks pending |
+| surface-clean | done | – | done | – | **not usable** (ribbons; needs new segmentation or new case) | done by script (clean-up in `tools/healthy-surface/`) |
 | aneurysm-removal | – | script fill | – | script fill | – | – |
-| surface-remesh (CFD-ready surface) | **done** | **done** | **done** | **done** | todo | 58 y candidates; uncapped and unvalidated |
-| volume-mesh | round 4 (3 prisms, 496k solved) | round 4 (495k, quality 0.100) | round 4 (515k solved) | round 4 (507k solved) | todo | todo |
+| surface-remesh (CFD-ready surface) | **done** | **done** | **done** | **done** | blocked | **done** (07/11, 3 inlets, 6 outlets) |
+| volume-mesh | round 4 (3 prisms, 496k solved) | round 4 (495k, quality 0.100) | round 4 (515k solved) | round 4 (507k solved) | todo | **done** (294k written, 429k solved, quality 0.056) |
 | fluent-setup | **round 4, preliminary** | **round 4, preliminary** | **round 4, preliminary** | **round 4, preliminary** | todo | todo |
 | results | figures, whole-wall and aneurysm-region values | same | same | same | todo | todo |
 
@@ -23,6 +23,13 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 - Git: everyone pushes directly to `main`, one commit per finished step of one model, message `<MODEL> <step>: ...` ([09](09-repo-workflow.md)).
 
 ## History
+- 06-07/11/2026: **H2 made CFD-ready by script** with the D1/D2 recipe plus a clean-up, all in `tools/healthy-surface/`. The recipe is: crop at 45 mm, flat cuts, extensions, ring frame. The clean-up:
+  - breaks loops of touching vessels outside the ring;
+  - removes side branches with no outlet;
+  - erases and fills thin sheets and narrow gaps;
+  - smooths the vessel-to-extension joints.
+
+  The mesh is `models/H2/2_volume-mesh/H2_volume-mesh_fluent-meshing-3layers-clean_20261106.msh.h5` with the openings JSON `models/H2/1_surface/H2_openings_clean_20261106.json`. **Not solved yet: peers can test it with `tools/fluent-setup/setup_steady_cow.py --poly --profile parabolic`.** H1 (68 y): the same recipe gives one outlet, because most of its vessels are one-voxel ribbons. It needs a new segmentation or a replacement healthy case (models/H1/1_surface/NOTES.md). docs/10 I-13.
 - 06/11/2026: bifurcation metrics of the four diseased models (apex ROI, relative WSS, WSS gradient, daughters, rebuilt patch, impingement velocity and pressure, daughter flows): [12](12-bifurcation-results.md). D2's aneurysm site is the hotspot of its model before the aneurysm; D1's is not. Healthy models reviewed: H1 has no files; H2 is a TopCoW-named case (stroke-centre cohort, so maybe not a healthy control), cut with only 2 outlet cuts (distal twigs closed), 319 non-manifold edges, one communicating artery below 1 mm diameter over about 38 mm; not CFD-ready.
 - 01/11/2026 (late): bifurcation angles, diameters and WSS per bifurcation extracted for the four models (docs/10); convergence and inlet-profile diagnostics; preliminary report reorganised by objectives O1-O4.
 - 01/11/2026 (evening): **round 4.** Flow-split diagnosis (docs/10 I-10): D2's second A2 had been closed by the surface pipeline (reopened, `tools/surface-remesh/reopen_branch.py`); D1's basilar inlet is 2.0 mm (cut just below the tip, kept; split by area kept); 0 Pa outlets; the inlet profile does not change the split. Parabolic inlet profile added (`setup_steady_cow.py --profile parabolic`, files in `BC/profiles/`). D1_A's PCA_R_1 cap had been dented by pymeshfix (I-11, fixed with `--local-repair`). All four remeshed with 3 prism layers (I-12) and rerun: D2 split now close to healthy (ACA 21 %), region WSS A → R +15 % (D1) and +21 % (D2) as before. Round-3 result files renamed `*_preliminary-*`. The 500k limit counts the mesh as written (all four 414-433k).
@@ -43,7 +50,7 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 - Hooks in `.githooks/` enforce commit-message format, 50 MB limit and no raw data; each person must run `git config core.hooksPath .githooks` once.
 - H2 source/health eligibility remains open: supplied filenames use topcow_mr_sano2; confirm the dataset and whether it qualifies as a healthy control. Verify the communicating arteries are connected and quantify the owner-reported thickening. The cut mesh needs caps, the common ring frame, named zones and openings JSON.
 - WSS gradient computation (probably the ParaView surface gradient); ROI size rule is 1.5 parent diameters (08 §2).
-- H1 (68 y) still needs its surface files. H2 now uses the provisional 58-year-old case; the previous 57-year-old geometry was withdrawn for disconnected blocks and very thin communicating arteries.
+- H1 (68 y): the supplied surface (06/11) is not usable by script (ribbon vessels, one outlet after cropping). It needs a new segmentation or a new healthy case. H2 uses the provisional 58-year-old case (the 57-year-old geometry was withdrawn) and has a CFD-ready mesh since 07/11; first run and check pending.
 - ICA/BA flow ratio from 2022+ literature (04 §D), optional.
 - First-draft paper (`report/CoW_Group_First_Draft*`, 26/10/2026): done; update the models table and status wording when volume meshes exist. Reference list verified against PubMed 25/10/2026 except IntrA (pages) and Bullitt 2005 (confirm it is the paper the CASILab data page asks to cite).
 - Abstract-only papers (A4–A6, A8) need their full text read before they are cited in the report.
