@@ -1,0 +1,3 @@
+{"note": "Frame of H1_segmentation-mra_20261107.stl = NIfTI world (sform), mm, RAS (+x right, +y anterior, +z superior). Read off the 0.3 mm skeleton, 07/11/2026. ICA stumps 3 mm inside the faint ends at the bottom of the slab (the cut then falls 6 mm in). BA stump on the ascending basilar, above the vertebral junction (-10, 17, -22) and its horizontal bend; the vertebral arteries beyond it are dropped. Hubs: left ICA terminus, right ICA terminus, basilar tip (where the two PCA paths part).",
+ "hubs": [[-16.2, 26.1, 6.3], [15.0, 35.4, 7.8], [-2.1, 14.1, 5.1]],
+ "inlets": {"ICA": [[-24.9, 23.4, -23.4], [23.7, 23.1, -23.1]], "BA": [1.5, 21.0, -15.0]}}

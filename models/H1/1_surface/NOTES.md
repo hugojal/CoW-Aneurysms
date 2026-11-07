@@ -22,3 +22,11 @@ Needed before CFD: open the basilar inlet; crop the branches at 45 mm path lengt
 - The surface came out closed, but with **4 openings (3 inlets, 1 outlet)**: no MCA or PCA outflow.
 - The inlets are small: 2.5-2.7 mm, against 4.6-5.1 mm in H2. In the frame, the "basilar" end sits about 29 mm off the midline, so it may be a vertebral artery.
 - Conclusion: **H1 cannot be made CFD-ready by scripts**. It needs a new segmentation from the image, or a different healthy case (the heavy-repair case the team agreed to replace).
+
+## New segmentation from the MRA, 07/11/2026 (Hugo, scripted)
+- Source: IXI time-of-flight MRA (case IXI072, via the Tsinghua Cerebral-MRA page), kept locally in `data/healthy/` (git-ignored, not in the repo).
+- `tools/healthy-surface/segment_mra.py`: crop box (voxels i 140-380, j 170-390, k 0-100), normalisation (median background 48, 99.95th percentile 264), gamma 1.5, cubic resample to 0.25 mm, Gaussian 0.2 mm, threshold 0.3 (raw ~145), largest piece, marching cubes, Taubin 20. Settings in `H1_segmentation-mra_20261107_info.json`.
+- Result `H1_segmentation-mra_20261107.stl`: one closed piece, 3.4 mL, round vessels, no ribbons. Frame: NIfTI world, RAS mm.
+- Landmarks `H1_landmarks_20261107.json`. The basilar inlet sits above the vertebral junction; `make_cfd_surface.py` now drops what lies beyond a stump placed inside a vessel.
+- **Still to do:** run `make_cfd_surface.py` (over 10 min on this mesh), then the round-4 meshing chain. Check the thin PCAs (r 0.7-0.9 mm) and the right ICA, which runs near the midline at the skull base.
+- The 20261106 landmarks and the candidate bundle are superseded.
