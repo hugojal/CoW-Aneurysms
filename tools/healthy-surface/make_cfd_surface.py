@@ -6,7 +6,8 @@ Usage (project venv, from the repo root):
 landmarks.json (source frame, mm; read off the skeleton with skeleton_graph.py / find_landmarks.py):
   {"hubs": [[ICA terminus], [ICA terminus], [basilar tip]],
    "inlets": {"ICA": [[stump], [stump]], "BA": [stump]}}
-The ICA and BA "stumps" are the flat ends of the segmentation where each inlet vessel enters.
+The ICA and BA "stumps" are the flat ends of the segmentation where each inlet vessel enters, or a point inside the
+vessel (everything beyond it is dropped; H1: on the basilar above the vertebral junction).
 
 Steps (numbers as in tools/surface-remesh/README.md):
  1. skeleton of the surface (voxel pitch 0.3 mm, finer than the 0.4 mm of D1/D2 so thin communicating arteries stay
@@ -306,6 +307,14 @@ def main():
     ica_st = [nn(p) for p in lm["inlets"]["ICA"]]; ba_st = nn(lm["inlets"]["BA"])
     near_hub = lambda st: min(hubs[:2], key=lambda h: np.linalg.norm(pts[h] - pts[st]))
     stumps = [("inlet_ICA", st, near_hub(st)) for st in ica_st] + [("inlet_BA", ba_st, hubs[2])]
+    # a stump may sit inside a vessel (e.g. on the basilar above the vertebral junction): drop what lies beyond it
+    G0 = G0.copy()
+    for _, st, h in stumps:
+        if G0.degree(st) < 2: continue
+        H_ = G0.copy(); H_.remove_node(st)
+        far = [c for c in nx.connected_components(H_) if not (set(hubs) & c)]
+        G0.remove_nodes_from(set().union(*far) if far else set())
+        print(f"   stump {np.round(pts[st], 1)} inside a vessel: {sum(len(c) for c in far)} skeleton nodes beyond it removed")
     G, keep, dist, pred, trunks, protected = crop(pts, rad, G0, hubs, stumps)
     print(f"skeleton {G0.number_of_nodes()} nodes, after pruning {G.number_of_nodes()}, kept {len(keep)}")
 
