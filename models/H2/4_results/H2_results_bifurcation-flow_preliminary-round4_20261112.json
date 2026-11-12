@@ -1,0 +1,65 @@
+{
+  "ICA terminus L": {
+    "impingement_point_mm": [
+      15.46,
+      -5.99,
+      0.76
+    ],
+    "velocity_m_s": 0.1114,
+    "static_pressure_pa": 1057.887,
+    "total_pressure_pa": 1064.4667,
+    "mass_flow_kg_s": {
+      "parent": 0.00331539,
+      "MCA": 0.00146222,
+      "ACA (A1)": 0.00144747
+    },
+    "daughter_share_percent": {
+      "MCA": 50.3,
+      "ACA (A1)": 49.7
+    },
+    "daughters_vs_parent": 0.878,
+    "flow_check_ok": false
+  },
+  "ICA terminus R": {
+    "impingement_point_mm": [
+      -14.04,
+      -5.93,
+      0.28
+    ],
+    "velocity_m_s": 0.2859,
+    "static_pressure_pa": 1112.9603,
+    "total_pressure_pa": 1156.2815,
+    "mass_flow_kg_s": {
+      "parent": 0.00454556,
+      "MCA": 0.00202259,
+      "ACA (A1)": 0.00155261
+    },
+    "daughter_share_percent": {
+      "MCA": 56.6,
+      "ACA (A1)": 43.4
+    },
+    "daughters_vs_parent": 0.787,
+    "flow_check_ok": false
+  },
+  "Basilar tip": {
+    "impingement_point_mm": [
+      -1.89,
+      14.72,
+      -1.87
+    ],
+    "velocity_m_s": 0.0555,
+    "static_pressure_pa": 958.7037,
+    "total_pressure_pa": 960.3336,
+    "mass_flow_kg_s": {
+      "parent": 0.00207994,
+      "PCA L (P1)": -0.0,
+      "PCA R (P1)": 0.00013535
+    },
+    "daughter_share_percent": {
+      "PCA L (P1)": -0.0,
+      "PCA R (P1)": 100.0
+    },
+    "daughters_vs_parent": 0.065,
+    "flow_check_ok": false
+  }
+}
