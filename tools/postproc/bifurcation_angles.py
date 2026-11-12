@@ -119,6 +119,9 @@ for X in ("L", "R"):
     pa_ = min((path(ica, n) for n in aca), key=len)
     nm, r = bifurcation(f"ICA terminus {X}", pm, pa_, ("MCA", "ACA (A1)"))
     out["bifurcations"][nm] = r
+    if len(mca) < 2:   # one MCA outlet: the MCA bifurcation lies outside the model (H2)
+        out.setdefault("not_in_model", []).append(f"MCA bifurcation {X} (one MCA outlet)")
+        continue
     paths = [path(ica, n) for n in mca]
     best = None
     for i in range(len(paths)):

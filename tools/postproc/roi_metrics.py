@@ -1,6 +1,7 @@
 """Wall metrics per bifurcation and at the aneurysm site, as planned in docs/08 section 2.
 
 Usage (project venv): python tools/postproc/roi_metrics.py <tag> <outdir>
+       one model only (no aneurysm site, e.g. H2): ... <tag> <outdir> --model H2 <MODEL_results_bifurcation-angles_*.json>
 Reads, per model: the wall fields (export_wall_fields.py, <tag>) and the bifurcation JSON (bifurcation_angles.py).
 For every bifurcation:
   apex      = wall point closest to the bisector of the two daughter directions, within 1.5 parent diameters of
@@ -87,11 +88,9 @@ def difference(a, b, c0, r=9.0, tol=0.25):
     return np.asarray(sub.connectivity("largest").cell_data["orig"])  # largest connected piece only
 
 
-S = {m: load(m) for m in ("D1_A", "D1_R", "D2_A", "D2_R")}
-out = {}
-for m, s in S.items():
+def bifurcation_rois(s, b):
+    """ROI metrics of every bifurcation in the bifurcation JSON b, on the wall fields s."""
     cc = s.cell_centers().points
-    b = json.loads((REPO / f"models/{m}/4_results/{m}_results_bifurcation-angles_20261101.json").read_text())
     res = {}
     for name, x in b["bifurcations"].items():
         J = np.array(x["point_mm"]); dirs = x["directions"]
@@ -119,7 +118,24 @@ for m, s in S.items():
                          daughter_angles_to_parent_deg=x["daughter_angles_to_parent_deg"],
                          smaller_angle_daughter=x["smaller_angle_daughter"],
                          bifurcation_angle_deg=x["bifurcation_angle_deg"])
-    out[m] = {"bifurcations": res}
+    return res
+
+
+if len(sys.argv) > 3 and sys.argv[3] == "--model":
+    # one model only (e.g. the healthy H2): python roi_metrics.py <tag> <outdir> --model H2 <bifurcation-angles.json>
+    m, bj = sys.argv[4], Path(sys.argv[5])
+    res = bifurcation_rois(load(m), json.loads(bj.read_text()))
+    (outdir / f"roi_metrics_{m}_{tag}.json").write_text(json.dumps({m: {"bifurcations": res}}, indent=2))
+    for k, v in res.items():
+        print(f"{m} {k:20s} WSS mean {v['roi']['wss_mean']:.2f} p99 {v['roi']['wss_p99']:.1f} rel {v['relative_wss']} "
+              f"grad p99 {v['roi']['grad_p99']:.1f} p apex {v['apex_static_pressure_pa']:.0f} daughters {v['daughters_wss_mean']}")
+    sys.exit(0)
+
+S = {m: load(m) for m in ("D1_A", "D1_R", "D2_A", "D2_R")}
+out = {}
+for m, s in S.items():
+    b = json.loads((REPO / f"models/{m}/4_results/{m}_results_bifurcation-angles_20261101.json").read_text())
+    out[m] = {"bifurcations": bifurcation_rois(s, b)}
 # aneurysm site: dome (A) and rebuilt patch (R), relative to the parent of the site bifurcation
 for pat in ("D1", "D2"):
     c0 = np.array(json.loads((REPO / f"models/{pat}_A/1_surface/{pat}_A_openings_20261020.json").read_text())["aneurysm_centre_mm"])
