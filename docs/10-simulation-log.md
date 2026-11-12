@@ -15,6 +15,17 @@ What was meshed and simulated, which runs are valid, and every problem found on 
 
 ## Incidents
 
+### I-14 (12/11/2026): H2 hand edits made CFD-ready, new mesh
+- **What the team's hand edits left:** holes, caps no longer flat, an outlet pinched to 16 % of its area (MCA_R), bitten ends, and a false bridge between the two A2s distal to the AComm.
+- **Scripts that fixed them** (`tools/healthy-surface/`):
+  - `fix_edited_surface.py`: holes, flat caps, pinched outlets.
+  - `smooth_rebuild.py`: implicit rebuild; calibre median-filtered over ±5 mm and held within 0.95-1.15 r; extensions blended in; flat caps.
+  - `cut_bridge.py`: the A2 bridge.
+- **Surface:** `models/H2/1_surface/H2_surface-remesh_cfd_20261112.stl`.
+- **Mesh** (`H2_volume-mesh_fluent-meshing-3layers-cfd_20261112.msh.h5`): 240,649 tetrahedra, minimum orthogonal quality 0.104, maximum aspect ratio 31.
+  - The polyhedra conversion lowers the quality to 0.017 (438,775 cells), so H2 is run on tetrahedra, unlike D1/D2.
+- **Not run yet.**
+
 ### I-13 (06-07/11/2026): healthy models, H2 made CFD-ready by script, H1 not usable
 - **H1** (68 y), from the bundle `models/H1/1_surface/cow_meshing_candidate_20261106/`:
   - **Stub centrelines.** The supplied centreline and cut scripts gave 2 of 9 centrelines, so the cut left the basilar closed and few outlets.
