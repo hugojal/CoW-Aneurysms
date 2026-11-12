@@ -1,6 +1,6 @@
 # STATUS
 
-Last update: 07/11/2026 (H2 CFD-ready surface and mesh by script; H1 not usable, needs a new segmentation). Earlier: 01/11/2026 (round 4: flow diagnosis, D2's second A2 reopened, parabolic inlet, all four remeshed with 3 prism layers at about 0.5 M cells; results preliminary). Simulation and incident log: [10](10-simulation-log.md). Per-model status table: [models/README.md](../models/README.md).
+Last update: 12/11/2026 (H2 hand-edited surface fixed by script, not meshed yet). Earlier: 07/11/2026 (H2 CFD-ready surface and mesh by script; H1 new segmentation from the MRA). Earlier: 01/11/2026 (round 4: flow diagnosis, D2's second A2 reopened, parabolic inlet, all four remeshed with 3 prism layers at about 0.5 M cells; results preliminary). Simulation and incident log: [10](10-simulation-log.md). Per-model status table: [models/README.md](../models/README.md).
 
 ## Where we are
 Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; plan in [08](08-model-matrix-and-aneurysm-removal.md)).
@@ -23,6 +23,7 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 - Git: everyone pushes directly to `main`, one commit per finished step of one model, message `<MODEL> <step>: ...` ([09](09-repo-workflow.md)).
 
 ## History
+- 12/11/2026: **H2 hand edit fixed**. The team's hand edit of the clean H2 surface had 2 holes, 5 caps no longer flat and 3 narrowed outlets (MCA_R pinched to 16 % of its area). `tools/healthy-surface/fix_edited_surface.py` closed the holes, restored those outlet ends from the pre-edit surface, rebuilt the 9 extensions with flat caps and cleaned thin walls and self-intersections while keeping the thin PCom. Result: `models/H2/1_surface/H2_surface-remesh_edited-fixed_20261112.stl` + openings JSON; watertight, edits kept. Not meshed yet (models/H2/1_surface/NOTES.md).
 - 06-07/11/2026: **H2 made CFD-ready by script** with the D1/D2 recipe plus a clean-up, all in `tools/healthy-surface/`. The recipe is: crop at 45 mm, flat cuts, extensions, ring frame. The clean-up:
   - breaks loops of touching vessels outside the ring;
   - removes side branches with no outlet;
