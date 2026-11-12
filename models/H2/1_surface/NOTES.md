@@ -146,3 +146,40 @@ Result: `H2_surface-remesh_edited-smooth_20261112.stl` + `H2_openings_edited-smo
   Inlets are 5 D and outlets 3 D, as in D1/D2; the lumen is 3-8 % wider than before because of the smoothing.
 - **Left as it is:** a smooth bulge on MCA_L (about 1.3 r) and some waviness on PCA_L, from the segmentation and the edit. A stronger `--trim` would flatten them, but it would also cut into junctions.
 - **Not meshed yet.** Next: `gmsh_mesh.py --local-repair`, then the round-4 chain.
+
+## CFD surface from the team's second hand edit, 12/11/2026 (current)
+Input: `H2_surface-remesh_edited-smooth_20261112.stl`, edited by hand and saved over the committed file; the previous version is in git history.
+- The edit: remeshed to 51,670 faces; vessels separated around (-16, 15, 6) mm (gap 0.46 mm); 4 self-intersecting faces left.
+- Closed, one piece, flat caps.
+
+Steps:
+1. **False A2 bridge cut.** `tools/healthy-surface/cut_bridge.py --at 2.0 -24.7 4.3`.
+   - What it was: a 2.4 mm link (radius 0.7 mm) joining the two A2s about 25 mm from the ICA termini.
+   - Why it is false: the AComm is the link at about 14 mm, inside the ring loop, and it is kept.
+   - What the tool does: erases the bridge walls plus 2 rings of faces, closes both A2 walls and smooths the patches.
+2. **Smooth calibre.** `smooth_rebuild.py --sigma 0.2 --fill 0.95 --trim 1.15 --trim-add 0.15 --window 5`.
+   - The wall is held between 0.95 r and 1.15 r + 0.15 mm, where r is the equivalent radius median-filtered over ±5 mm along each vessel. This evens out bulges (the MCA_L one) and narrowings (PCA_L, PCA_R, ACA_1). 132 mm³ filled, 25 mm³ trimmed.
+   - The extension radius enters the same filter, so each vessel blends into its straight extension.
+   - The signed distance is exact near the wall, so the hand separations stay open.
+   - Caps are re-cut flat at the same planes, then a 0.4 mm remesh.
+
+Result: `H2_surface-remesh_cfd_20261112.stl` + `H2_openings_cfd_20261112.json` (+ preview).
+- **Checks:** 71,946 faces, 4.73 mL, watertight, one piece, no self-intersections.
+- **Loops:** only the ring (132 mm) and the left posterior loop through the PCom (51 mm).
+- **Narrowest gaps between vessels:** 0.48 mm at the hand separation, 0.94 mm between the A2s.
+
+| Opening | Area (mm²) |
+|---|---|
+| BA | 9.62 |
+| ICA_L | 17.55 |
+| ICA_R | 20.95 |
+| ACA_1 | 7.00 |
+| ACA_2 | 1.50 |
+| MCA_L | 2.99 |
+| MCA_R | 3.00 |
+| PCA_L | 2.97 |
+| PCA_R | 4.43 |
+
+Extensions are unchanged: 5 D for inlets, 3 D for outlets.
+
+Tried and dropped: rescaling each wall vertex towards a Gaussian-smoothed radius. The per-vertex radius estimate is too noisy, so the gradient barely changed and the volume shrank 2 % per pass.
