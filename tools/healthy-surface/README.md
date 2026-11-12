@@ -67,3 +67,13 @@ These replace the manual Meshmixer erase-and-fill.
 
 - **H2** (58 y): surface, openings and mesh done with this tool; see `models/H2/1_surface/NOTES.md`.
 - **H1** (68 y): **not usable with scripts**. After pruning, only the inlet trunks and one anterior vessel are thicker than 0.6 mm. The rest of the tree is one-voxel ribbons, so the crop gives one outlet. H1 needs a new segmentation or a new healthy case (`models/H1/1_surface/NOTES.md`).
+
+## After a hand edit (added 12/11/2026)
+`fix_edited_surface.py <edited.stl> <openings_before.json> <out.stl> <out_openings.json> --reference <surface_before.stl>`. It:
+- closes holes;
+- restores outlets the edit narrowed by more than 10 % near their root (boolean union with the pre-edit surface there);
+- rebuilds every straight extension and flat cap at the original plane;
+- erases and fills thin walls, gaps and self-intersections without cutting off thin vessels;
+- rewrites the openings JSON.
+
+Used for H2 on 12/11/2026 (models/H2/1_surface/NOTES.md). About 10 min.
