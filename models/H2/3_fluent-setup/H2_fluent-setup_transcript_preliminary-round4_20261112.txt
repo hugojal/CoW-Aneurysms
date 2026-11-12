@@ -1,0 +1,613 @@
+Transcript Start Time:  22:38:03, 12 Nov 2026 Hora estándar romance 
+Current Directory: "C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\models\H2\3_fluent-setup"
+
+Build Time: Feb  2 2026 16:32:00 EST  Build Id: 10262 
+Executable Path: C:/PROGRA~1/ANSYSI~1/ANSYSS~1/v261/fluent/ntbin/win64/fluent.exe
+
+-------------------------------------------------------------------------------
+ID    Hostname    Core  O.S.         PID    CPU Model Name                    
+-------------------------------------------------------------------------------
+n3    HugoLaptop  4/16  Windows-x64  31052  AMD Ryzen AI 7 350 w/ Radeon 860M 
+n2    HugoLaptop  3/16  Windows-x64  33280  AMD Ryzen AI 7 350 w/ Radeon 860M 
+n1    HugoLaptop  2/16  Windows-x64  30176  AMD Ryzen AI 7 350 w/ Radeon 860M 
+n0*   HugoLaptop  1/16  Windows-x64  47076  AMD Ryzen AI 7 350 w/ Radeon 860M 
+host  HugoLaptop        Windows-x64  45864  AMD Ryzen AI 7 350 w/ Radeon 860M 
+
+MPI Option Selected: intel
+Selected system interconnect: default
+-------------------------------------------------------------------------------
+
+Cortex Process ID: 26652 
+License Server Path: () 
+Fast-loading "C:\PROGRA~1\ANSYSI~1\ANSYSS~1\v261\fluent\fluent26.1.0\\addons\afd\lib\hdfio.bin"
+Done.
+
+Reading from HugoLaptop:"C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\models\H2\2_volume-mesh\H2_volume-mesh_fluent-meshing-3layers_20261112.msh.h5" in NODE0 mode ...
+  Reading mesh ...
+      240649 cells,     1 cell zone  ...
+         240649 mixed cells,  zone id: 6018
+      559735 faces,    11 face zones ...
+         519852 mixed interior faces,  zone id: 6025
+          38997 triangular wall faces,  zone id: 11
+            100 mixed pressure-outlet faces,  zone id: 10
+             78 mixed pressure-outlet faces,  zone id: 9
+             78 mixed pressure-outlet faces,  zone id: 8
+             76 mixed pressure-outlet faces,  zone id: 7
+             56 mixed pressure-outlet faces,  zone id: 6
+            108 mixed pressure-outlet faces,  zone id: 5
+            126 mixed velocity-inlet faces,  zone id: 4
+            138 mixed velocity-inlet faces,  zone id: 3
+            126 mixed velocity-inlet faces,  zone id: 2
+       90848 nodes,    12 node zones ...
+
+Building...
+     mesh
+	auto partitioning mesh by Metis (fast),
+	distributing mesh
+		parts....,
+		faces....,
+		nodes....,
+		cells....,
+        bandwidth reduction using Reverse Cuthill-McKee: 60361/559 = 107.98
+  Reading boundary layer flags ...
+  Done.
+
+     materials,
+     interface,
+     domains,
+     zones,
+	Skipping thread 14 of domain 1 (not referenced by grid).
+	Skipping thread 16 of domain 1 (not referenced by grid).
+	Skipping thread 18 of domain 1 (not referenced by grid).
+	Skipping thread 20 of domain 1 (not referenced by grid).
+	Skipping thread 22 of domain 1 (not referenced by grid).
+	Skipping thread 24 of domain 1 (not referenced by grid).
+	Skipping thread 26 of domain 1 (not referenced by grid).
+	Skipping thread 28 of domain 1 (not referenced by grid).
+	Skipping thread 30 of domain 1 (not referenced by grid).
+	Skipping thread 32 of domain 1 (not referenced by grid).
+	Skipping thread 33 of domain 1 (not referenced by grid).
+	interior--wall
+	wall:1
+	outlet_pca_r_1
+	outlet_pca_l_1
+	outlet_mca_r_1
+	outlet_mca_l_1
+	outlet_aca_2
+	outlet_aca_1
+	inlet_ica_r
+	inlet_ica_l
+	inlet_ba
+	wall
+     parallel,
+Done.
+Mesh is now scaled to meters.
+Re-partitioning the mesh as its not evenly distributed.
+/parallel/partition/method metis ,
+>> Dividing domain into 4 partitions using Metis.
+   Time = 0.373 seconds.
+   Done.
+
+>> 4 Stored Partitions:
+   ----------------------------------------------------------------------
+   Collective Partition Statistics:        Minimum   Maximum   Total     
+   ----------------------------------------------------------------------
+   Cell count                              59518     60695     240649    
+   Mean cell count deviation               -1.1%     0.9%      
+   Partition boundary cell count           165       394       1075      
+   Partition boundary cell count ratio     0.3%      0.7%      0.4%      
+
+   Face count                              139411    141159    559735    
+   Mean face count deviation               -0.5%     0.8%      
+   Partition boundary face count           194       441       599       
+   Partition boundary face count ratio     0.1%      0.3%      0.1%      
+
+   Cell weights                            6e+05     6e+05     2e+06     
+   Mean cell weight deviation              -1.1%     0.9%      
+
+   Partition neighbor count                2         3         
+   ----------------------------------------------------------------------
+   Partition Method                        Metis                                
+   Stored Partition Count                  4                                    
+Done.
+
+   Smoothing partition boundaries.../parallel/partition/use-stored
+Migrating partitions to compute-nodes.
+>> 4 Active Partitions:
+    P   Cells I-Cells Cell Ratio   Faces I-Faces Face Ratio Neighbors Load  Ext Cells
+    0   60104     165      0.003  139411     194      0.001         2    1        169
+    1   60695     297      0.005  140269     317      0.002         2    1        279
+    2   59518     219      0.004  139495     246      0.002         3    1        230
+    3   60332     394      0.007  141159     441      0.003         3    1        397
+
+   ----------------------------------------------------------------------
+   Collective Partition Statistics:        Minimum   Maximum   Total     
+   ----------------------------------------------------------------------
+   Cell count                              59518     60695     240649    
+   Mean cell count deviation               -1.1%     0.9%      
+   Partition boundary cell count           165       394       1075      
+   Partition boundary cell count ratio     0.3%      0.7%      0.4%      
+
+   Face count                              139411    141159    559735    
+   Mean face count deviation               -0.5%     0.8%      
+   Partition boundary face count           194       441       599       
+   Partition boundary face count ratio     0.1%      0.3%      0.1%      
+
+   Partition neighbor count                2         3         
+   ----------------------------------------------------------------------
+   Partition Method                        Metis                                
+   Stored Partition Count                  4                                    
+Done.
+
+ Domain Extents:
+   x-coordinate: min (m) = -5.177347e-02, max (m) = 4.499895e-02
+   y-coordinate: min (m) = -3.873848e-02, max (m) = 4.036798e-02
+   z-coordinate: min (m) = -1.847516e-02, max (m) = 2.462240e-02
+ Volume statistics:
+   minimum volume (m3): 3.423092e-13
+   maximum volume (m3): 4.266916e-10
+     total volume (m3): 4.661013e-06
+ Face area statistics:
+   minimum face area (m2): 3.967092e-09
+   maximum face area (m2): 1.201746e-06
+ Checking mesh.........................................
+ Done.
+
+Mesh Quality:
+
+Minimum Orthogonal Quality =  1.04182e-01 cell 54295 on zone 6018 (ID: 60979 on partition: 3) at location ( 1.59220e-02,  2.00525e-02,  1.50432e-02)
+
+
+Maximum Aspect Ratio =  3.14818e+01 cell 10439 on zone 6018 (ID: 71718 on partition: 2) at location (-1.61426e-02,  1.54960e-02,  5.53658e-03)
+
+Reading "C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\BC\profiles\H2_inlet-profile_parabolic_preliminary-round4_20261112.prof"...
+
+
+Reading profile file...
+     126 "prof_inlet_ba" point-profile points, x, y, z, vel.
+     138 "prof_inlet_ica_l" point-profile points, x, y, z, vel.
+     126 "prof_inlet_ica_r" point-profile points, x, y, z, vel.
+
+
+ Green-Gauss Node-Based will be used
+Initialize using the hybrid initialization method.
+
+Checking case topology... 
+-This case has both inlets & outlets 
+-Pressure information is not available at the boundaries.
+ Case will be initialized with constant pressure
+
+	iter		scalar-0
+
+	1		1.000000e+00
+	2		1.531382e-04
+	3		2.346055e-05
+	4		6.365429e-06
+	5		6.974971e-06
+	6		2.586005e-06
+	7		1.804056e-05
+	8		2.984694e-06
+	9		1.206305e-06
+	10		6.460609e-06
+
+Hybrid initialization is done.
+
+Warning: convergence tolerance of 1.000000e-06 not reached
+during Hybrid Initialization.
+
+Writing to HugoLaptop:"C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\models\H2\3_fluent-setup\H2_fluent-setup_steady-carreau_preliminary-round4_20261112.cas.h5" in NODE0 mode and compression level 1 ...
+Grouping cells for Laplace smoothing ...
+  Done.      240649 cells,     1 zone  ...
+      559735 faces,    11 zones ...
+       90848 nodes,     1 zone  ...
+  Done.
+
+  Writing boundary layer flags ...
+  Done.
+  Writing data for "prof_inlet_ica_r" profile.
+  Writing data for "prof_inlet_ica_l" profile.
+  Writing data for "prof_inlet_ba" profile.
+Done.
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+     1  1.0000e+00  2.4552e-02  2.7968e-02  2.4519e-02  0:13:50  799
+     2  1.0000e+00  1.3499e-02  1.4593e-02  1.2771e-02  0:14:49  798
+     3  7.2606e-01  5.1170e-03  5.4571e-03  4.8729e-03  0:15:11  797
+     4  5.8064e-01  2.9658e-03  3.2366e-03  2.8864e-03  0:14:21  796
+     5  4.6895e-01  1.9765e-03  2.2013e-03  1.9877e-03  0:14:11  795
+     6  3.7982e-01  1.4608e-03  1.6587e-03  1.5014e-03  0:14:10  794
+     7  3.1171e-01  1.1493e-03  1.3266e-03  1.1976e-03  0:14:29  793
+     8  2.6008e-01  9.4235e-04  1.0967e-03  9.8749e-04  0:13:50  792
+     9  2.2069e-01  7.8999e-04  9.2099e-04  8.2753e-04  0:12:33  791
+    10  1.8956e-01  6.6522e-04  7.7790e-04  6.9963e-04  0:11:31  790
+    11  1.6453e-01  5.7030e-04  6.6566e-04  6.0178e-04  0:10:48  789
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    12  1.4376e-01  4.9093e-04  5.7093e-04  5.2017e-04  0:10:00  788
+
+ Reversed flow on 1 face (0.3% area) of pressure-outlet 5.
+    13  1.2654e-01  4.3356e-04  4.9824e-04  4.5865e-04  0:09:31  787
+
+ Reversed flow on 3 faces (1.0% area) of pressure-outlet 5.
+    14  1.1183e-01  3.8371e-04  4.3671e-04  4.0754e-04  0:08:58  786
+
+ Reversed flow on 4 faces (1.4% area) of pressure-outlet 5.
+    15  9.9792e-02  3.4395e-04  3.8817e-04  3.6360e-04  0:08:33  785
+
+ Reversed flow on 5 faces (1.8% area) of pressure-outlet 5.
+    16  8.9213e-02  3.0334e-04  3.4456e-04  3.2179e-04  0:09:09  784
+
+ Reversed flow on 7 faces (2.6% area) of pressure-outlet 5.
+    17  8.0008e-02  2.7004e-04  3.0907e-04  2.8626e-04  0:09:57  783
+
+ Reversed flow on 8 faces (2.9% area) of pressure-outlet 5.
+    18  7.1958e-02  2.4071e-04  2.7821e-04  2.5487e-04  0:09:52  782
+
+ Reversed flow on 9 faces (3.3% area) of pressure-outlet 5.
+    19  6.4991e-02  2.1423e-04  2.5001e-04  2.2671e-04  0:09:17  781
+
+ Reversed flow on 11 faces (4.7% area) of pressure-outlet 5.
+    20  5.8805e-02  1.9031e-04  2.2481e-04  2.0199e-04  0:08:51  780
+
+ Reversed flow on 12 faces (5.8% area) of pressure-outlet 5.
+    21  5.3074e-02  1.6783e-04  2.0109e-04  1.7914e-04  0:08:35  779
+
+ Reversed flow on 14 faces (7.5% area) of pressure-outlet 5.
+    22  4.7927e-02  1.4812e-04  1.7912e-04  1.5830e-04  0:08:17  778
+
+ Reversed flow on 13 faces (7.1% area) of pressure-outlet 5.
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    23  4.3143e-02  1.3017e-04  1.5879e-04  1.3942e-04  0:08:13  777
+
+ Reversed flow on 14 faces (8.3% area) of pressure-outlet 5.
+    24  3.8737e-02  1.1443e-04  1.4046e-04  1.2294e-04  0:08:43  776
+
+ Reversed flow on 13 faces (8.0% area) of pressure-outlet 5.
+    25  3.4655e-02  1.0003e-04  1.2333e-04  1.0790e-04  0:08:32  775
+
+ Reversed flow on 13 faces (8.0% area) of pressure-outlet 5.
+    26  3.0964e-02  8.7680e-05  1.0801e-04  9.4616e-05  0:08:13  774
+
+ Reversed flow on 13 faces (8.0% area) of pressure-outlet 5.
+    27  2.7582e-02  7.6773e-05  9.4454e-05  8.2797e-05  0:07:58  773
+
+ Reversed flow on 13 faces (8.0% area) of pressure-outlet 5.
+    28  2.4542e-02  6.7411e-05  8.2691e-05  7.2584e-05  0:07:40  772
+
+ Reversed flow on 13 faces (8.0% area) of pressure-outlet 5.
+    29  2.1807e-02  5.8940e-05  7.2231e-05  6.3320e-05  0:07:29  771
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    30  1.9357e-02  5.1797e-05  6.3320e-05  5.5485e-05  0:08:15  770
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    31  1.7152e-02  4.5523e-05  5.5664e-05  4.8625e-05  0:08:26  769
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    32  1.5215e-02  4.0064e-05  4.9133e-05  4.2645e-05  0:08:35  768
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    33  1.3488e-02  3.5423e-05  4.3480e-05  3.7518e-05  0:08:23  767
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    34  1.1993e-02  3.1347e-05  3.8499e-05  3.3070e-05  0:08:57  766
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    35  1.0695e-02  2.7857e-05  3.4142e-05  2.9235e-05  0:09:09  765
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    36  9.5582e-03  2.4769e-05  3.0283e-05  2.5842e-05  0:09:37  764
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    37  8.5543e-03  2.2076e-05  2.6831e-05  2.2871e-05  0:09:33  763
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    38  7.6644e-03  1.9734e-05  2.3778e-05  2.0253e-05  0:09:06  762
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    39  6.8799e-03  1.7700e-05  2.1092e-05  1.7969e-05  0:09:08  761
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    40  6.1825e-03  1.5944e-05  1.8784e-05  1.6017e-05  0:09:06  760
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    41  5.5715e-03  1.4407e-05  1.6782e-05  1.4359e-05  0:08:39  759
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    42  5.0389e-03  1.3072e-05  1.5075e-05  1.2957e-05  0:08:47  758
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    43  4.5801e-03  1.1906e-05  1.3602e-05  1.1754e-05  0:08:49  757
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    44  4.1783e-03  1.0881e-05  1.2317e-05  1.0706e-05  0:08:56  756
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    45  3.8222e-03  9.9780e-06  1.1200e-05  9.8064e-06  0:08:57  755
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    46  3.5044e-03  9.1655e-06  1.0196e-05  8.9963e-06  0:08:57  754
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    47  3.2235e-03  8.4672e-06  9.3207e-06  8.2737e-06  0:08:54  753
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    48  2.9710e-03  7.8307e-06  8.5128e-06  7.6293e-06  0:09:12  752
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    49  2.7421e-03  7.2471e-06  7.7949e-06  7.0503e-06  0:08:41  751
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    50  2.5322e-03  6.7103e-06  7.1295e-06  6.5124e-06  0:08:36  750
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    51  2.3401e-03  6.2111e-06  6.5253e-06  6.0057e-06  0:08:23  749
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    52  2.1617e-03  5.7409e-06  5.9700e-06  5.5244e-06  0:08:04  748
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    53  1.9959e-03  5.3128e-06  5.4582e-06  5.0808e-06  0:07:46  747
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    54  1.8414e-03  4.9206e-06  4.9828e-06  4.6535e-06  0:07:27  746
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    55  1.6976e-03  4.5478e-06  4.5471e-06  4.2614e-06  0:07:17  745
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    56  1.5640e-03  4.2025e-06  4.1505e-06  3.9030e-06  0:07:18  744
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    57  1.4391e-03  3.8813e-06  3.7943e-06  3.5691e-06  0:07:14  743
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    58  1.3228e-03  3.5729e-06  3.4749e-06  3.2621e-06  0:07:05  742
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    59  1.2147e-03  3.2877e-06  3.1820e-06  2.9824e-06  0:08:48  741
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    60  1.1145e-03  3.0206e-06  2.9142e-06  2.7264e-06  0:08:22  740
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    61  1.0203e-03  2.7702e-06  2.6686e-06  2.4918e-06  0:08:03  739
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    62  9.3337e-04  2.5346e-06  2.4428e-06  2.2762e-06  0:08:12  738
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    63  8.5255e-04  2.3152e-06  2.2358e-06  2.0776e-06  0:07:49  737
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    64  7.7780e-04  2.1104e-06  2.0439e-06  1.8950e-06  0:07:19  736
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    65  7.0865e-04  1.9199e-06  1.8689e-06  1.7279e-06  0:06:57  735
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    66  6.4489e-04  1.7427e-06  1.7073e-06  1.5745e-06  0:06:39  734
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    67  5.8610e-04  1.5806e-06  1.5579e-06  1.4335e-06  0:06:27  733
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    68  5.3189e-04  1.4308e-06  1.4204e-06  1.3031e-06  0:06:18  732
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    69  4.8210e-04  1.2933e-06  1.2941e-06  1.1844e-06  0:06:08  731
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    70  4.3660e-04  1.1675e-06  1.1781e-06  1.0759e-06  0:05:57  730
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    71  3.9484e-04  1.0530e-06  1.0713e-06  9.7648e-07  0:05:48  729
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    72  3.5673e-04  9.4944e-07  9.7308e-07  8.8585e-07  0:05:52  728
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    73  3.2211e-04  8.5547e-07  8.8294e-07  8.0315e-07  0:06:57  727
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    74  2.9065e-04  7.7026e-07  8.0039e-07  7.2794e-07  0:08:07  726
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    75  2.6194e-04  6.9305e-07  7.2517e-07  6.5902e-07  0:08:13  725
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    76  2.3584e-04  6.2345e-07  6.5647e-07  5.9629e-07  0:07:57  724
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    77  2.1226e-04  5.6078e-07  5.9400e-07  5.3955e-07  0:07:25  723
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    78  1.9101e-04  5.0430e-07  5.3722e-07  4.8827e-07  0:07:03  722
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    79  1.7185e-04  4.5356e-07  4.8581e-07  4.4170e-07  0:06:43  721
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    80  1.5460e-04  4.0786e-07  4.3907e-07  3.9933e-07  0:06:27  720
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    81  1.3906e-04  3.6684e-07  3.9667e-07  3.6087e-07  0:06:13  719
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    82  1.2508e-04  3.2997e-07  3.5824e-07  3.2592e-07  0:06:01  718
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    83  1.1252e-04  2.9683e-07  3.2340e-07  2.9421e-07  0:05:53  717
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    84  1.0119e-04  2.6651e-07  2.9178e-07  2.6543e-07  0:05:50  716
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    85  9.0902e-05  2.3879e-07  2.6300e-07  2.3922e-07  0:06:21  715
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    86  8.1590e-05  2.1382e-07  2.3669e-07  2.1534e-07  0:06:30  714
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    87  7.3194e-05  1.9151e-07  2.1279e-07  1.9372e-07  0:06:13  713
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    88  6.5645e-05  1.7149e-07  1.9115e-07  1.7424e-07  0:06:05  712
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    89  5.8855e-05  1.5352e-07  1.7163e-07  1.5660e-07  0:05:55  711
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    90  5.2762e-05  1.3740e-07  1.5402e-07  1.4067e-07  0:05:48  710
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    91  4.7279e-05  1.2294e-07  1.3821e-07  1.2629e-07  0:05:41  709
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    92  4.2352e-05  1.0996e-07  1.2391e-07  1.1333e-07  0:05:36  708
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    93  3.7932e-05  9.8308e-08  1.1098e-07  1.0165e-07  0:05:31  707
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    94  3.3966e-05  8.7873e-08  9.9324e-08  9.1125e-08  0:05:28  706
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    95  3.0417e-05  7.8527e-08  8.8826e-08  8.1661e-08  0:05:26  705
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    96  2.7241e-05  7.0157e-08  7.9391e-08  7.3179e-08  0:05:35  704
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    97  2.4401e-05  6.2672e-08  7.0929e-08  6.5575e-08  0:05:46  703
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    98  2.1866e-05  5.5974e-08  6.3379e-08  5.8777e-08  0:06:00  702
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+    99  1.9597e-05  4.9988e-08  5.6638e-08  5.2710e-08  0:06:07  701
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+   100  1.7573e-05  4.4653e-08  5.0627e-08  4.7296e-08  0:06:09  700
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+   101  1.5767e-05  3.9904e-08  4.5270e-08  4.2465e-08  0:06:31  699
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+   102  1.4156e-05  3.5685e-08  4.0508e-08  3.8166e-08  0:06:18  698
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+   103  1.2704e-05  3.1826e-08  3.6263e-08  3.4344e-08  0:06:03  697
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+   104  1.1395e-05  2.8388e-08  3.2278e-08  3.0946e-08  0:05:54  696
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+   105  1.0224e-05  2.5345e-08  2.8737e-08  2.7904e-08  0:05:53  695
+
+ Reversed flow on 12 faces (6.9% area) of pressure-outlet 5.
+   106  9.1773e-06  2.2653e-08  2.5620e-08  2.5185e-08  0:05:45  694
+!  106 solution is converged
+
+Writing to HugoLaptop:"C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\models\H2\3_fluent-setup\H2_fluent-setup_steady-carreau_preliminary-round4_20261112.cas.h5" in NODE0 mode and compression level 1 ...
+Grouping cells for Laplace smoothing ...
+      240649 cells,     1 zone  ...
+      559735 faces,    11 zones ...
+       90848 nodes,     1 zone  ...
+  Done.
+
+  Writing boundary layer flags ...
+  Done.
+  Writing data for "prof_inlet_ica_r" profile.
+  Writing data for "prof_inlet_ica_l" profile.
+  Writing data for "prof_inlet_ba" profile.
+Done.
+
+Writing to HugoLaptop:"C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\models\H2\3_fluent-setup\H2_fluent-setup_steady-carreau_preliminary-round4_20261112.dat.h5" in NODE0 mode and compression level 1 ...
+  Writing results.
+Done.
+
+                  Mass Flow Rate               [kg/s]
+-------------------------------- --------------------
+                        inlet_ba          0.002099189
+                     inlet_ica_l         0.0038390376
+                     inlet_ica_r         0.0045557601
+                    outlet_aca_1        -0.0025341917
+                    outlet_aca_2       -0.00092044441
+                  outlet_mca_l_1        -0.0014627207
+                  outlet_mca_r_1        -0.0020222381
+                  outlet_pca_l_1        -0.0014346643
+                  outlet_pca_r_1        -0.0021197255
+                ---------------- --------------------
+                             Net         2.023622e-09
+Available surfaces: (wall_surf area_inlet_ica_r area_inlet_ica_l area_inlet_ba inlet_ba inlet_ica_l inlet_ica_r outlet_aca_1 outlet_aca_2 outlet_mca_l_1 outlet_mca_r_1 outlet_pca_l_1 outlet_pca_r_1 wall)
+
+           Area-Weighted Average
+               Wall Shear Stress                 [Pa]
+-------------------------------- --------------------
+                       wall_surf             4.692049
+Available surfaces: (wall_surf area_inlet_ica_r area_inlet_ica_l area_inlet_ba inlet_ba inlet_ica_l inlet_ica_r outlet_aca_1 outlet_aca_2 outlet_mca_l_1 outlet_mca_r_1 outlet_pca_l_1 outlet_pca_r_1 wall)
+
+         Maximum of Facet Values
+               Wall Shear Stress                 [Pa]
+-------------------------------- --------------------
+                       wall_surf            56.320755
+Available surfaces: (wall_surf area_inlet_ica_r area_inlet_ica_l area_inlet_ba inlet_ba inlet_ica_l inlet_ica_r outlet_aca_1 outlet_aca_2 outlet_mca_l_1 outlet_mca_r_1 outlet_pca_l_1 outlet_pca_r_1 wall)
+
+           Area-Weighted Average
+                 Static Pressure                 [Pa]
+-------------------------------- --------------------
+                       wall_surf            989.52847
+Available surfaces: (wall_surf area_inlet_ica_r area_inlet_ica_l area_inlet_ba inlet_ba inlet_ica_l inlet_ica_r outlet_aca_1 outlet_aca_2 outlet_mca_l_1 outlet_mca_r_1 outlet_pca_l_1 outlet_pca_r_1 wall)
+
+         Maximum of Facet Values
+                 Static Pressure                 [Pa]
+-------------------------------- --------------------
+                       wall_surf             1450.111
+
+Mesh Quality:
+
+Minimum Orthogonal Quality =  1.04182e-01 cell 54295 on zone 6018 (ID: 60979 on partition: 3) at location ( 1.59220e-02,  2.00525e-02,  1.50432e-02)
+
+
+Maximum Aspect Ratio =  3.14818e+01 cell 10439 on zone 6018 (ID: 71718 on partition: 2) at location (-1.61426e-02,  1.54960e-02,  5.53658e-03)
+
+Writing to HugoLaptop:"C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\models\H2\3_fluent-setup\H2_fluent-setup_steady-carreau_preliminary-round4_20261112.cas.h5" in NODE0 mode and compression level 1 ...
+Grouping cells for Laplace smoothing ...
+      240649 cells,     1 zone  ...
+      559735 faces,    11 zones ...
+       90848 nodes,     1 zone  ...
+  Done.
+
+  Writing boundary layer flags ...
+  Done.
+  Writing data for "prof_inlet_ica_r" profile.
+  Writing data for "prof_inlet_ica_l" profile.
+  Writing data for "prof_inlet_ba" profile.
+Done.
+
+Writing to HugoLaptop:"C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\models\H2\3_fluent-setup\H2_fluent-setup_steady-carreau_preliminary-round4_20261112.dat.h5" in NODE0 mode and compression level 1 ...
+  Writing results.
+Done.
+Shutting down Server...
+Services Shutdown...Done.
+Server Shutdown...Done.
+Queue Cleared...Done.
+Shutdown Complete.
+Transcript Stop Time:  22:40:16, 12 Nov 2026 Hora estándar romance 
+Total Transcript Time: 2 Minute 12 Second.
