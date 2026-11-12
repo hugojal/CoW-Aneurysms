@@ -116,3 +116,33 @@ Result `H2_surface-remesh_edited-fixed_20261112.stl` + `H2_openings_edited-fixed
 | PCA_R_1 | 2.39 | 2.47 |
 
 Caps are fan-triangulated, as straight out of `stage3.finish`. **Not meshed yet**: next is `gmsh_mesh.py --local-repair` and then the round-4 chain (README of tools/healthy-surface).
+
+## Smooth rebuild of the fixed edit, 12/11/2026 (supersedes `*_edited-fixed_20261112`)
+The fixed edit was closed and had flat caps, but the team found it not CFD-ready on inspection. It had bitten segments and ragged necks just inside some outlet extensions (upper A2, PCA_R), plus rough, faceted walls.
+
+- **Patching the ends one by one did not work.** Re-cutting the outlets further in kept leaving flaps, and the two touching A2s gave wrong cuts. That script was dropped.
+- **Whole-surface rebuild:** `tools/healthy-surface/smooth_rebuild.py --sigma 0.2 --trim 1.3`. It builds a voxel signed distance (0.2 mm, corrected for the voxel offset) and combines it with tubes along the centrelines; each tube's radius is the median-filtered equivalent radius over ±2.5 mm.
+  - **Fill:** material is added where the wall dips inside 0.9 r (bites, necks; also along every straight extension). 12 mm³ filled.
+  - **Trim:** material is removed where the wall sticks out beyond 1.3 r + 0.3 mm (flaps). 11 mm³ trimmed.
+  - **Smooth:** Gaussian smoothing of 0.2 mm.
+  - **Caps:** cut flat at the same planes and re-sliced 0.6 mm below to get a sharp rim, then a 0.4 mm remesh.
+
+Result: `H2_surface-remesh_edited-smooth_20261112.stl` + `H2_openings_edited-smooth_20261112.json` (+ preview).
+- **Checks:** 72,886 faces, watertight, one piece, 4.74 mL, no self-intersections, no walls thinner than 0.6 mm or gaps narrower than 0.3 mm, minimum edge 0.07 mm. Flat caps, with cap faces within 2-6 % of the lumen section.
+- **Openings (D, mm; straight extension, mm):**
+
+| Opening | D | Extension |
+|---|---|---|
+| BA | 3.55 | 16.7 |
+| ICA_L | 4.76 | 22.3 |
+| ICA_R | 5.19 | 25.0 |
+| ACA_1 | 2.96 | 7.9 |
+| ACA_2 | 1.38 | 3.7 |
+| MCA_L | 1.97 | 5.5 |
+| MCA_R | 1.97 | 5.3 |
+| PCA_L | 2.01 | 5.7 |
+| PCA_R | 2.40 | 6.9 |
+
+  Inlets are 5 D and outlets 3 D, as in D1/D2; the lumen is 3-8 % wider than before because of the smoothing.
+- **Left as it is:** a smooth bulge on MCA_L (about 1.3 r) and some waviness on PCA_L, from the segmentation and the edit. A stronger `--trim` would flatten them, but it would also cut into junctions.
+- **Not meshed yet.** Next: `gmsh_mesh.py --local-repair`, then the round-4 chain.
