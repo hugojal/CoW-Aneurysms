@@ -77,3 +77,5 @@ These replace the manual Meshmixer erase-and-fill.
 - rewrites the openings JSON.
 
 Used for H2 on 12/11/2026 (models/H2/1_surface/NOTES.md). About 10 min.
+- `smooth_rebuild.py <in.stl> <openings.json> <out.stl> <out_openings.json> --sigma 0.2 --trim 1.3` rebuilds the whole surface as a smooth implicit surface. It fills bites and necks, trims flaps, keeps flat caps at the same planes, and finishes with a 0.4 mm remesh (H2, 12/11/2026, about 5 min).
+- `fill_dents.py --report-only` lists dents along the vessels (wall closer to the centreline than the vessel's median radius).
