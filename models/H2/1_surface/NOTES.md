@@ -83,3 +83,36 @@ Made from `../0_input/H2_segmentation_binary_20261029.stl` with `tools/healthy-s
   - **left MCA:** one outlet now, not two; the 1.4 mm `MCA_L_2` is below `--r-out 0.7`;
   - **right PCA:** the small side branch beside `PCA_R_1` is lost; its cut overlapped the PCA_R_1 slice.
 - The two A2s are cut separately. At 45 mm they curve forward and down around the corpus callosum, so both extensions point anterior-inferior. ACA_1 (2.8 mm) may include a short stretch where the A2s touch (section ratio 1.27).
+
+## Hand-edited surface, fixed by script, 12/11/2026
+Input: the team's hand edit of `H2_surface-remesh_clean_20261106.stl` (`export_H2_intentado_Arreglar.stl`, 77,871 faces, ASCII; kept locally, not in the repo). Same frame; changes of up to about 1.5 mm in 16 places along the vessels.
+
+Diagnosis:
+- Not watertight: two holes (45 and 66 edges) at about (12, 12, 4) mm.
+- Five caps no longer flat: BA, ACA_1, PCA_L, PCA_R lost 50-70 % of their flat area; MCA_L had none left.
+- Three outlets narrowed near the extension root: MCA_R pinched to 16 % of its area (an artificial stenosis), ACA_1 to 78 %, PCA_R to 89 %.
+- No self-intersections and no folds in the input.
+
+Fix with `tools/healthy-surface/fix_edited_surface.py --reference H2_surface-remesh_clean_20261106.stl`:
+1. Holes closed.
+2. The three narrowed outlets restored from the pre-edit surface: boolean union inside a 2 r cylinder from the cap to 4 mm beyond the root, so material is only added there.
+3. All nine extensions cut 0.5 mm beyond their root and rebuilt straight, with flat caps at the original planes.
+4. Thin walls, gaps and self-intersections erased and filled (caps protected). A round that would cut off a thin vessel is redone without it; the first version dropped the right PCom this way.
+
+Result `H2_surface-remesh_edited-fixed_20261112.stl` + `H2_openings_edited-fixed_20261112.json`:
+- 92,574 faces, watertight, one piece, 4.63 mL.
+- Same vessels as the 06/11 surface (no part more than 1.6 mm away); the edits are kept.
+
+| Opening | D (mm) | Before the edit (mm) |
+|---|---|---|
+| BA | 3.46 | 3.43 |
+| ICA_L | 4.58 | 4.57 |
+| ICA_R | 5.11 | 5.09 |
+| ACA_1 | 2.82 | 2.79 |
+| ACA_2 | 1.38 | 1.42 |
+| MCA_L_1 | 1.93 | 2.00 |
+| MCA_R_1 | 1.93 | 1.94 |
+| PCA_L_1 | 1.96 | 2.05 |
+| PCA_R_1 | 2.39 | 2.47 |
+
+Caps are fan-triangulated, as straight out of `stage3.finish`. **Not meshed yet**: next is `gmsh_mesh.py --local-repair` and then the round-4 chain (README of tools/healthy-surface).
