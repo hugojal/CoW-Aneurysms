@@ -79,3 +79,9 @@ These replace the manual Meshmixer erase-and-fill.
 Used for H2 on 12/11/2026 (models/H2/1_surface/NOTES.md). About 10 min.
 - `smooth_rebuild.py <in.stl> <openings.json> <out.stl> <out_openings.json> --sigma 0.2 --trim 1.3` rebuilds the whole surface as a smooth implicit surface. It fills bites and necks, trims flaps, keeps flat caps at the same planes, and finishes with a 0.4 mm remesh (H2, 12/11/2026, about 5 min).
 - `fill_dents.py --report-only` lists dents along the vessels (wall closer to the centreline than the vessel's median radius).
+- `cut_bridge.py <in.stl> <out.stl> --at X Y Z` cuts a false link between two touching vessels (the skeleton link between two junctions nearest the point) and closes both walls (H2 A2s, 12/11/2026).
+- `smooth_rebuild.py` options added 12/11/2026:
+  - exact wall distance near the wall, so thin gaps stay open;
+  - `--trim-add`.
+
+  H2 CFD surface: `--sigma 0.2 --fill 0.95 --trim 1.15 --trim-add 0.15 --window 5`.

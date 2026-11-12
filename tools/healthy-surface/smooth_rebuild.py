@@ -1,13 +1,14 @@
 """Rebuild a vessel surface as a smooth implicit surface: fills bites and necks, removes flaps, keeps the flat caps.
 
 For a CFD surface damaged by hand editing (H2, 12/11/2026: bitten vessel ends, ragged necks, flaps). Steps:
-1. voxel signed distance of the surface (grid `--h`, default 0.2 mm; exact Euclidean distance transform)
+1. signed distance of the surface on a grid (`--h`, default 0.2 mm): voxel distance transform, exact point-to-triangle
+   distance within 2 h + 0.2 mm of the wall (keeps thin gaps between vessels open)
 2. centrelines: voxel skeleton of the surface; spurs shorter than their junction radius + 1.5 mm removed. Radius per
    node = median distance to the wall vertices assigned to it (an equivalent radius, not the inscribed one), then a
    running median along each vessel (+-`--window` mm) so a bite or a neck does not lower it; coordinates smoothed
    (Gaussian, 1 mm)
 3. two tube fields from the centrelines (union of round cones between centreline points):
-   inner tube = `--fill` x radius (default 0.9), outer tube = `--trim` x radius + 0.3 mm (default 1.5)
+   inner tube = `--fill` x radius (default 0.9), outer tube = `--trim` x radius + `--trim-add` mm (defaults 1.5, 0.3)
    field = max( min(surface, inner tube), outer tube ): material is added where the wall dips inside the inner tube
    (bites, necks) and removed where it sticks out beyond the outer tube (flaps).
 4. each opening: a cylinder of `--fill` x the opening's radius along the whole straight extension (fills notches
@@ -47,7 +48,18 @@ def surface_sdf(M, org, shape, h):
     # real wall: shift the field by the measured excess (occupied volume - mesh volume) / wall area
     shift = (g.sum() * h ** 3 - M.volume) / M.area
     print(f"voxel surface offset corrected: {shift:.3f} mm")
-    return sdf + np.float32(shift)
+    sdf += np.float32(shift)
+    # exact distance near the wall (closest point on the triangles), so gaps of a few tenths of a mm between vessels
+    # separated by hand stay open at this grid size; sign from the closest face's normal
+    band = np.argwhere(np.abs(sdf) < 2 * h + 0.2); X = org + band * h
+    d = np.empty(len(band), np.float32)
+    for s in range(0, len(X), 200000):
+        cp, dist, tri = trimesh.proximity.closest_point(M, X[s:s + 200000])
+        sg = np.sign(np.einsum("ij,ij->i", X[s:s + 200000] - cp, M.face_normals[tri]))
+        sg[sg == 0] = 1; d[s:s + 200000] = sg * dist
+    sdf[tuple(band.T)] = d
+    print(f"exact distance at {len(band)} grid points near the wall")
+    return sdf
 
 
 def centrelines(M, window):
@@ -125,6 +137,7 @@ def main():
     ap.add_argument("--h", type=float, default=0.2); ap.add_argument("--sigma", type=float, default=0.25)
     ap.add_argument("--fill", type=float, default=0.9); ap.add_argument("--trim", type=float, default=1.5)
     ap.add_argument("--window", type=float, default=2.5)
+    ap.add_argument("--trim-add", type=float, default=0.3, help="mm added to the outer tube radius")
     a = ap.parse_args()
     meta = json.load(open(a.openings)); ops = meta["openings"]
     M = trimesh.load(a.stl, force="mesh"); h = a.h
@@ -133,7 +146,7 @@ def main():
     S = surface_sdf(M, org, shape, h)
     paths = centrelines(M, a.window); print(f"centrelines: {len(paths)} vessel segments")
     Tin = tube_field(paths, org, shape, h, a.fill, 0.0, 0.3)
-    Tout = tube_field(paths, org, shape, h, a.trim, 0.3, 1.0)
+    Tout = tube_field(paths, org, shape, h, a.trim, a.trim_add, 1.0)
     added = (Tin < 0) & (S > 0); removed = (S < 0) & (Tout > 0)
     print(f"bites/necks filled: {added.sum() * h ** 3:.1f} mm3; flaps trimmed: {removed.sum() * h ** 3:.1f} mm3")
     F = np.maximum(np.minimum(S, Tin), Tout)
