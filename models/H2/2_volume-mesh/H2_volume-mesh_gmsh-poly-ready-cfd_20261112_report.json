@@ -1,0 +1,13 @@
+{
+  "model": "H2",
+  "input": "H2_surface-remesh_cfd_20261112.stl",
+  "input_volume_mL": 4.731083089179556,
+  "self_intersecting_faces_before_local_repair": 0,
+  "self_intersections_after": 0,
+  "faces": 70950,
+  "watertight": true,
+  "volume_mL": 4.722745202126441,
+  "triangles_quality_below_0_1": 0,
+  "min_triangle_quality": 0.26440835988078637,
+  "tetrahedra": 250306
+}

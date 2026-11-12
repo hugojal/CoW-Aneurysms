@@ -33,3 +33,17 @@ What made the difference, in scratchpad tests of the same chain:
 - **The final thin-wall and gap pass fixed it.**
 
 Superseded: the first-version mesh above (`..._fluent-meshing-3layers_20261106.msh.h5`, quality 0.0087).
+
+# H2 volume-mesh, CFD surface of 12/11/2026 (current)
+Mesh: `H2_volume-mesh_fluent-meshing-3layers-cfd_20261112.msh.h5`, from `../1_surface/H2_surface-remesh_cfd_20261112.stl`.
+
+Chain:
+1. `gmsh_mesh.py --local-repair` gave `H2_volume-mesh_gmsh-poly-ready-cfd_20261112.stl`: no self-intersections, minimum triangle quality 0.26, 4.72 mL.
+2. `make_zoned_stl.py` gave `H2_volume-mesh_zones-cfd_20261112.stl`; caps within 0.1-2.3 % of the JSON.
+3. `watertight_mesh.py --layers 3 --min 0.45 --max 1.2 --curv 24`.
+
+Result:
+- **As tetrahedra:** 240,649 cells, minimum orthogonal quality **0.104**, maximum aspect ratio 31. This is the first H2 mesh that meets the 0.1 criterion.
+- **After the polyhedra conversion:** 438,775 cells, minimum orthogonal quality **0.017**, maximum aspect ratio 84. Worse, so **run it without `--poly`**.
+
+Both are under 500k cells.
