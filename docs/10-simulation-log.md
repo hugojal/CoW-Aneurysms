@@ -21,8 +21,8 @@ What was meshed and simulated, which runs are valid, and every problem found on 
   - `fix_edited_surface.py`: holes, flat caps, pinched outlets.
   - `smooth_rebuild.py`: implicit rebuild; calibre median-filtered over ±5 mm and held within 0.95-1.15 r; extensions blended in; flat caps.
   - `cut_bridge.py`: the A2 bridge.
-- **Surface:** `models/H2/1_surface/H2_surface-remesh_cfd_20261112.stl`.
-- **Mesh** (`H2_volume-mesh_fluent-meshing-3layers-cfd_20261112.msh.h5`): 240,649 tetrahedra, minimum orthogonal quality 0.104, maximum aspect ratio 31.
+- **Surface:** `models/H2/1_surface/H2_surface-remesh_20261112.stl` (renamed from `_cfd_` when the H2 folder was cleaned).
+- **Mesh** (`H2_volume-mesh_fluent-meshing-3layers_20261112.msh.h5`): 240,649 tetrahedra, minimum orthogonal quality 0.104, maximum aspect ratio 31.
   - The polyhedra conversion lowers the quality to 0.017 (438,775 cells), so H2 is run on tetrahedra, unlike D1/D2.
 - **Not run yet.**
 
@@ -121,6 +121,11 @@ D2: the aneurysm MCA split is much wider than the other MCA split and, without t
 | D1_R | 413,693 / 495,030 | **0.1001** | 84 | 5.33 / 79.1 | 10.42 / 31.8 | 25.3 / 62.7 / 12.0 |
 | D2_A | 432,785 / 514,543 | 0.0039 | 81 | 4.19 / 69.9 | 7.00 / 25.1 | **21.0** / 51.7 / 27.3 |
 | D2_R | 420,176 / 506,608 | 0.0032 | 80 | 4.21 / 71.8 | 8.45 / 26.6 | **20.7** / 52.1 / 27.2 |
+| H2 (12/11) | 240,649 tetrahedra (no poly) | **0.104** | 106 | 4.69 / 56.3 | – | 32.9 / **33.2** / 33.9 |
+
+**H2 (run 12/11/2026, same set-up, on tetrahedra):**
+- Inflow split by area: BA 20 %, ICA_L 37 %, ICA_R 43 %. Mass imbalance 2e-9 kg/s.
+- **Outlet split not comparable yet.** The MCA share (33 %) is far below healthy (50-52 %) and the ACA share is high (33 %). H2 has only one MCA outlet per side, about 2 mm each, against 3 mm for ACA_1: the other MCA branches were dropped when the surface was made (thin outlet MCA_L_2, side branches). With 0 Pa outlets, the split follows the outlet sizes. Fix before comparing flows: restore the MCA branches, or prescribe the outlet split.
 
 Compared with round 3: **D2's split is now close to healthy** (ACA 15 → 21 %, MCA 57 → 52 %; healthy about 24-28 / 50-52 / 22-24 %) because the second A2 is open (I-9). D1's split hardly changes; its low PCA share comes from the 2.0 mm basilar inlet (I-10, decisions 5 and 13). Wall-averaged WSS is 5-7 % lower than in round 3 (2 % of that from the parabolic inlet, the rest from the mesh and, for D2, the extra outlet). The aneurysm-region result is unchanged in direction and size: removing the aneurysm raises the region's mean WSS by 15 % (D1) and 21 % (D2), as in round 3 (14 % and 21 %).
 
