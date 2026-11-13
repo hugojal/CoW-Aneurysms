@@ -1,6 +1,6 @@
 # STATUS
 
-Last update: 12/11/2026 (H2 cleaned up and run: converged, first healthy metrics. Its outlet split is not comparable yet because the MCA branches are missing). Earlier: 07/11/2026 (H2 CFD-ready surface and mesh by script; H1 new segmentation from the MRA). Earlier: 01/11/2026 (round 4: flow diagnosis, D2's second A2 reopened, parabolic inlet, all four remeshed with 3 prism layers at about 0.5 M cells; results preliminary). Simulation and incident log: [10](10-simulation-log.md). Per-model status table: [models/README.md](../models/README.md).
+Last update: 13/11/2026 (H2: the second left M2 restored, remeshed and run again. MCA share 33 to 43 %, left MCA bifurcation now in the model). Earlier: 12/11/2026 (H2 cleaned up and run). Earlier: 07/11/2026 (H2 CFD-ready surface and mesh by script; H1 new segmentation from the MRA). Earlier: 01/11/2026 (round 4: flow diagnosis, D2's second A2 reopened, parabolic inlet, all four remeshed with 3 prism layers at about 0.5 M cells; results preliminary). Simulation and incident log: [10](10-simulation-log.md). Per-model status table: [models/README.md](../models/README.md).
 
 ## Where we are
 Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; plan in [08](08-model-matrix-and-aneurysm-removal.md)).
@@ -23,6 +23,13 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 - Git: everyone pushes directly to `main`, one commit per finished step of one model, message `<MODEL> <step>: ...` ([09](09-repo-workflow.md)).
 
 ## History
+- 13/11/2026: **H2 MCA_L_2 restored, remeshed and run again** (docs/10 I-15).
+  - **Surface:** the second left M2 was rebuilt from the segmentation with `tools/healthy-surface/restore_branch.py` and opened as `outlet_MCA_L_2` (D 1.87 mm), giving 7 outlets.
+  - **Mesh:** 234,980 cells, quality 0.113.
+  - **Run:** converged in 104 iterations. **Outlet split ACA / MCA / PCA 27.9 / 42.6 / 29.5 %** (was 33 / 33 / 34 %).
+  - **New bifurcation:** the left MCA bifurcation is now in the model (84 deg, mean WSS 6.5 Pa, 1.46 x parent).
+  - **Still open:** the MCA share is below healthy (about 50 %). The right MCA has no branch of 1.2 mm or more to restore, so this comes from the segmentation. Decide whether to state it as a limitation or prescribe the outlet split.
+  - The 12/11 surface, mesh and results were moved to `archive/superseded/H2/`.
 - 12/11/2026 (evening): **H2 folder cleaned and H2 run.**
   - **Cleanup:** current files renamed `*_20261112` without variant; everything superseded moved to `archive/superseded/H2/`. Provenance and processing history in `models/H2/README.md`.
   - **Run:** round-4 set-up on tetrahedra; converged in 106 iterations; WSS mean / max 4.69 / 56.3 Pa.

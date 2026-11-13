@@ -15,13 +15,28 @@ What was meshed and simulated, which runs are valid, and every problem found on 
 
 ## Incidents
 
+### I-15 (13/11/2026): H2 second left M2 restored, remeshed and run again
+- **Problem:** the 12/11 run sent 33 % of the flow to the MCAs (D1/D2 52-63 %, healthy about 50 %). The second left M2 had been closed when the surface was made, and its distal part was 25 % narrower than in the segmentation.
+- **Fix:**
+  - `tools/healthy-surface/restore_branch.py` rebuilt the branch from the segmentation (centreline, running-median calibre of about 2 mm). It is opened as `outlet_MCA_L_2` (D 1.87 mm, 34 mm from the ICA terminus) with a 3 D extension.
+  - Then the 12/11 `smooth_rebuild.py` pass was run again; opening areas changed by -6.6 to +5.1 %.
+  - The right MCA has no branch of 1.2 mm or more (its side branch is about 1.0 mm).
+- **Surface:** `models/H2/1_surface/H2_surface-remesh_20261113.stl`, 7 outlets.
+- **Mesh:** `H2_volume-mesh_fluent-meshing-3layers_20261113.msh.h5`, 234,980 cells on tetrahedra, minimum orthogonal quality 0.113, maximum aspect ratio 30.
+- **Run:** round-4 set-up, tag `_preliminary-round4_20261113`, converged in 104 iterations. Results in the round-4 table below. The 12/11 surface, mesh and results are in `archive/superseded/H2/`.
+- **Branch-flow sampling:**
+  - The first `sample_bifurcations.py` session hung: the solver exited abnormally a minute after start and Python kept waiting.
+  - The second crashed in Fluent (Scheme garbage-collection error) after three of the four bifurcations.
+  - `sample_bifurcations.py --only` now resumes bifurcation by bifurcation and saves after each one. The basilar tip and the right ICA end were sampled in fresh sessions.
+  - If a session hangs, Fluent's `winkill.exe <pid>` stops the leftover `cx2610.exe` when Task Manager cannot.
+
 ### I-14 (12/11/2026): H2 hand edits made CFD-ready, new mesh
 - **What the team's hand edits left:** holes, caps no longer flat, an outlet pinched to 16 % of its area (MCA_R), bitten ends, and a false bridge between the two A2s distal to the AComm.
 - **Scripts that fixed them** (`tools/healthy-surface/`):
   - `fix_edited_surface.py`: holes, flat caps, pinched outlets.
   - `smooth_rebuild.py`: implicit rebuild; calibre median-filtered over ±5 mm and held within 0.95-1.15 r; extensions blended in; flat caps.
   - `cut_bridge.py`: the A2 bridge.
-- **Surface:** `models/H2/1_surface/H2_surface-remesh_20261112.stl` (renamed from `_cfd_` when the H2 folder was cleaned).
+- **Surface:** `models/H2/1_surface/H2_surface-remesh_20261112.stl` (renamed from `_cfd_` when the H2 folder was cleaned; superseded on 13/11 and moved to `archive/superseded/H2/`, I-15).
 - **Mesh** (`H2_volume-mesh_fluent-meshing-3layers_20261112.msh.h5`): 240,649 tetrahedra, minimum orthogonal quality 0.104, maximum aspect ratio 31.
   - The polyhedra conversion lowers the quality to 0.017 (438,775 cells), so H2 is run on tetrahedra, unlike D1/D2.
 - **Not run yet.**
@@ -121,11 +136,18 @@ D2: the aneurysm MCA split is much wider than the other MCA split and, without t
 | D1_R | 413,693 / 495,030 | **0.1001** | 84 | 5.33 / 79.1 | 10.42 / 31.8 | 25.3 / 62.7 / 12.0 |
 | D2_A | 432,785 / 514,543 | 0.0039 | 81 | 4.19 / 69.9 | 7.00 / 25.1 | **21.0** / 51.7 / 27.3 |
 | D2_R | 420,176 / 506,608 | 0.0032 | 80 | 4.21 / 71.8 | 8.45 / 26.6 | **20.7** / 52.1 / 27.2 |
-| H2 (12/11) | 240,649 tetrahedra (no poly) | **0.104** | 106 | 4.69 / 56.3 | – | 32.9 / **33.2** / 33.9 |
+| H2 (13/11, MCA_L_2 restored) | 234,980 tetrahedra (no poly) | **0.113** | 104 | 4.37 / 35.0 | – | 27.9 / **42.6** / 29.5 |
+| H2 (12/11, superseded) | 240,649 tetrahedra (no poly) | 0.104 | 106 | 4.69 / 56.3 | – | 32.9 / 33.2 / 33.9 |
 
-**H2 (run 12/11/2026, same set-up, on tetrahedra):**
-- Inflow split by area: BA 20 %, ICA_L 37 %, ICA_R 43 %. Mass imbalance 2e-9 kg/s.
-- **Outlet split not comparable yet.** The MCA share (33 %) is far below healthy (50-52 %) and the ACA share is high (33 %). H2 has only one MCA outlet per side, about 2 mm each, against 3 mm for ACA_1: the other MCA branches were dropped when the surface was made (thin outlet MCA_L_2, side branches). With 0 Pa outlets, the split follows the outlet sizes. Fix before comparing flows: restore the MCA branches, or prescribe the outlet split.
+**H2 (run 13/11/2026, same set-up, on tetrahedra, MCA_L_2 restored, I-15):**
+- Inflow split by area: BA 20 %, ICA_L 37 %, ICA_R 44 %. Mass imbalance 5e-10 kg/s. Mean wall pressure 743 Pa (990 Pa on 12/11, one more outlet at 0 Pa).
+- **Outlet split ACA / MCA / PCA 27.9 / 42.6 / 29.5 %.**
+  - Per outlet (%): ACA_1 20.4, ACA_2 7.5, MCA_L_1 9.7, MCA_L_2 14.3, MCA_R_1 18.6, PCA_L 11.9, PCA_R 17.6.
+  - The MCA share rose from 33 % to 43 %, and the ACA share is now in the healthy range (24-28 %).
+  - The MCA share is still below healthy (50-52 %) and D2 (52 %), and the PCA share is above (healthy 22-24 %).
+  - **What is left is the segmentation, not the cutting:** the right MCA has a single 1.9 mm outlet and no branch of 1.2 mm or more within 45 mm, and the MCA trunks taper from 3 mm to 2 mm.
+  - So the flow comparison with D1/D2 holds for ACA and MCA within about 10 points; state this in the report. Prescribing the outlet split remains the option if a closer match is needed (decision for the team).
+- The 12/11 run (6 outlets, MCA 33 %) is superseded; its files are in `archive/superseded/H2/`.
 
 Compared with round 3: **D2's split is now close to healthy** (ACA 15 → 21 %, MCA 57 → 52 %; healthy about 24-28 / 50-52 / 22-24 %) because the second A2 is open (I-9). D1's split hardly changes; its low PCA share comes from the 2.0 mm basilar inlet (I-10, decisions 5 and 13). Wall-averaged WSS is 5-7 % lower than in round 3 (2 % of that from the parabolic inlet, the rest from the mesh and, for D2, the extra outlet). The aneurysm-region result is unchanged in direction and size: removing the aneurysm raises the region's mean WSS by 15 % (D1) and 21 % (D2), as in round 3 (14 % and 21 %).
 
