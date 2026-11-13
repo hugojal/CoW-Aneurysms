@@ -183,3 +183,25 @@ Result: `H2_surface-remesh_cfd_20261112.stl` + `H2_openings_cfd_20261112.json` (
 Extensions are unchanged: 5 D for inlets, 3 D for outlets.
 
 Tried and dropped: rescaling each wall vertex towards a Gaussian-smoothed radius. The per-vertex radius estimate is too noisy, so the gradient barely changed and the volume shrank 2 % per pass.
+
+## Surface of 12/11/2026 (superseded 13/11/2026: MCA_L_2 restored)
+`H2_surface-remesh_20261112.stl` + `H2_openings_20261112.json`, made as in models/H2/README.md steps 1-5.
+
+**Checks (12/11/2026):**
+- 71,946 faces, 4.73 mL, watertight, one piece, no self-intersections, no wall thinner than 0.6 mm.
+- Narrowest gap between vessels 0.48 mm.
+- Only two loops: the ring (132 mm) and the left PCom loop (51 mm).
+
+| Opening | Area (mm²) | Straight extension (mm) |
+|---|---|---|
+| BA | 9.62 | 16.7 |
+| ICA_L | 17.55 | 22.3 |
+| ICA_R | 20.95 | 25.0 |
+| ACA_1 | 7.00 | 7.9 |
+| ACA_2 | 1.50 | 3.7 |
+| MCA_L_1 | 2.99 | 5.5 |
+| MCA_R_1 | 3.00 | 5.3 |
+| PCA_L_1 | 2.97 | 5.7 |
+| PCA_R_1 | 4.43 | 6.9 |
+
+`H2_landmarks_20261106.json`: ring hubs and inlet ends in the source frame (input of `make_cfd_surface.py`).
