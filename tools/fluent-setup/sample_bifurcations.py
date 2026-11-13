@@ -1,6 +1,6 @@
 """Sample the solved flow at every bifurcation (velocity and pressure in front of the apex, flow in each branch).
 
-Usage (Python with ansys-fluent-core): python tools/fluent-setup/sample_bifurcations.py <MODEL> <case.cas.h5> <bif.json> <roi.json> <out.json>
+Usage (Python with ansys-fluent-core): python tools/fluent-setup/sample_bifurcations.py <MODEL> <case.cas.h5> <bif.json> <roi.json> <out.json> [--only "Name,Name"]
   bif.json = <MODEL>_results_bifurcation-angles_*.json (junction, directions, diameters)
   roi.json = results/comparison/roi_metrics_<tag>.json (apex points)
 Reads case and data only (nothing is solved or saved). For each bifurcation:
@@ -16,6 +16,9 @@ import numpy as np
 import ansys.fluent.core as pf
 
 model, case, bif_json, roi_json, out_json = sys.argv[1:6]
+# --only "Name A,Name B": sample only these bifurcations and merge into an existing out_json (a Fluent session that
+# crashes part-way, H2 13/11/2026, can be resumed bifurcation by bifurcation; results are written after each one)
+ONLY = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
 B = json.load(open(bif_json))["bifurcations"]
 ROI = json.load(open(roi_json))[model]["bifurcations"]
 RHO = 1060.0
@@ -69,8 +72,10 @@ def plane_flow(name, p_mm, n, radius_mm):
     return float(sgn * flux.sum()), int(keep.sum())
 
 
-out = {}
+import os
+out = json.load(open(out_json)) if ONLY and os.path.exists(out_json) else {}
 for k, (name, x) in enumerate(B.items()):
+    if ONLY and name not in ONLY: continue
     J = np.array(x["point_mm"]); d = x["directions"]; dm = x["diameters_mm"]
     labels = [q for q in d if q != "parent_back"]
     d1, d2, back = np.array(d[labels[0]]), np.array(d[labels[1]]), np.array(d["parent_back"])
@@ -100,5 +105,6 @@ for k, (name, x) in enumerate(B.items()):
     rec["flow_check_ok"] = bool(qp and abs(tot / qp - 1) <= 0.1 and min(flows[labels[0]], flows[labels[1]]) > 0)
     out[name] = rec
     print(model, name, json.dumps(rec))
+    json.dump(out, open(out_json, "w"), indent=2)
 json.dump(out, open(out_json, "w"), indent=2)
 s.exit()

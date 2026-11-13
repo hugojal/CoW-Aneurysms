@@ -80,6 +80,7 @@ Used for H2 on 12/11/2026 (models/H2/1_surface/NOTES.md). About 10 min.
 - `smooth_rebuild.py <in.stl> <openings.json> <out.stl> <out_openings.json> --sigma 0.2 --trim 1.3` rebuilds the whole surface as a smooth implicit surface. It fills bites and necks, trims flaps, keeps flat caps at the same planes, and finishes with a 0.4 mm remesh (H2, 12/11/2026, about 5 min).
 - `fill_dents.py --report-only` lists dents along the vessels (wall closer to the centreline than the vessel's median radius).
 - `cut_bridge.py <in.stl> <out.stl> --at X Y Z` cuts a false link between two touching vessels (the skeleton link between two junctions nearest the point) and closes both walls (H2 A2s, 12/11/2026).
+- `restore_branch.py <in.stl> <openings.json> <segmentation.stl> <out.stl> <out_openings.json> --name outlet_X --start X Y Z --cut X Y Z [--clear R]` rebuilds a closed, thinned or dropped branch from the segmentation (skeleton centreline, running-median section diameter) and opens it as a new outlet with a 3 D extension. Run `smooth_rebuild.py` on the result to blend the joint and cut the caps flat (H2 MCA_L_2, 13/11/2026).
 - `smooth_rebuild.py` options added 12/11/2026:
   - exact wall distance near the wall, so thin gaps stay open;
   - `--trim-add`.
