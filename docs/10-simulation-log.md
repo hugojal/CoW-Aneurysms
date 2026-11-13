@@ -146,7 +146,7 @@ D2: the aneurysm MCA split is much wider than the other MCA split and, without t
   - The MCA share rose from 33 % to 43 %, and the ACA share is now in the healthy range (24-28 %).
   - The MCA share is still below healthy (50-52 %) and D2 (52 %), and the PCA share is above (healthy 22-24 %).
   - **What is left is the segmentation, not the cutting:** the right MCA has a single 1.9 mm outlet and no branch of 1.2 mm or more within 45 mm, and the MCA trunks taper from 3 mm to 2 mm.
-  - So the flow comparison with D1/D2 holds for ACA and MCA within about 10 points; state this in the report. Prescribing the outlet split remains the option if a closer match is needed (decision for the team).
+  - **Decided 13/11/2026 (Hugo): reported as a limitation**, with 0 Pa outlets kept (docs/05 decision 15 and limitations list).
 - The 12/11 run (6 outlets, MCA 33 %) is superseded; its files are in `archive/superseded/H2/`.
 
 Compared with round 3: **D2's split is now close to healthy** (ACA 15 → 21 %, MCA 57 → 52 %; healthy about 24-28 / 50-52 / 22-24 %) because the second A2 is open (I-9). D1's split hardly changes; its low PCA share comes from the 2.0 mm basilar inlet (I-10, decisions 5 and 13). Wall-averaged WSS is 5-7 % lower than in round 3 (2 % of that from the parabolic inlet, the rest from the mesh and, for D2, the extra outlet). The aneurysm-region result is unchanged in direction and size: removing the aneurysm raises the region's mean WSS by 15 % (D1) and 21 % (D2), as in round 3 (14 % and 21 %).

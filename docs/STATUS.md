@@ -28,7 +28,7 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
   - **Mesh:** 234,980 cells, quality 0.113.
   - **Run:** converged in 104 iterations. **Outlet split ACA / MCA / PCA 27.9 / 42.6 / 29.5 %** (was 33 / 33 / 34 %).
   - **New bifurcation:** the left MCA bifurcation is now in the model (84 deg, mean WSS 6.5 Pa, 1.46 x parent).
-  - **Still open:** the MCA share is below healthy (about 50 %). The right MCA has no branch of 1.2 mm or more to restore, so this comes from the segmentation. Decide whether to state it as a limitation or prescribe the outlet split.
+  - **Decided (Hugo, 13/11):** the low MCA share (about 50 % healthy) is reported as a limitation, with 0 Pa outlets kept (docs/05 decision 15). It comes from the segmentation: the right MCA has no branch of 1.2 mm or more to restore.
   - The 12/11 surface, mesh and results were moved to `archive/superseded/H2/`.
 - 12/11/2026 (evening): **H2 folder cleaned and H2 run.**
   - **Cleanup:** current files renamed `*_20261112` without variant; everything superseded moved to `archive/superseded/H2/`. Provenance and processing history in `models/H2/README.md`.

@@ -76,7 +76,7 @@ The model is steady, laminar, Carreau, rigid wall. The inflow is 9.9 mL/s split 
   - Per outlet (%): ACA_1 20.4, ACA_2 7.5, MCA_L_1 9.7, MCA_L_2 14.3, MCA_R_1 18.6, PCA_L 11.9, PCA_R 17.6.
   - ACA is in the healthy range (24-28 %).
   - MCA is still below healthy (about 50 %) and D1/D2 (52-63 %). The right MCA has a single 1.9 mm outlet with no branch of 1.2 mm or more to restore, and both MCA trunks taper from 3 to 2 mm in the segmentation.
-  - State this in the report, or prescribe the outlet split if the team decides so (docs/10 I-15).
+  - **Decided 13/11/2026: reported as a limitation**, with 0 Pa outlets kept and no prescribed split (docs/05 decision 15).
 
 **Bifurcations** (same tools as D1/D2; the right MCA bifurcation is outside the model):
 - angles: `4_results/H2_results_bifurcation-angles_20261113.json`, figure `results/comparison/fig_centrelines_H2_20261113.png`;

@@ -21,6 +21,7 @@ Defaults are set so the project can start. Change only if the team decides other
 | 12a | Mesh settings, round 4 | **01/11/2026 (Hugo): every model remeshed from an even surface, below 500k cells.** Used for all four: 3 prism layers, 0.45-1.2 mm, curvature 24°. **DECIDED 01/11/2026 (Hugo): the 500k limit counts the mesh as written by Fluent Meshing** (all four below: 414-433k). The solved count after Fluent's polyhedra conversion is recorded too (495-515k). | [10](10-simulation-log.md) I-12 |
 | 13 | D1 basilar inlet cut | **DECIDED 01/11/2026 (Hugo): keep the current cut** (2.0 mm, just below the basilar tip). The original IntrA surface tapers to about 2.1 mm there; further down, above the vertebral junction, the trunk is about 3.0-3.4 mm (oblique slices, may be slightly high). The straight extension copies the cut and is not the cause. | [10](10-simulation-log.md) I-10 |
 | 14 | Closed branches | **Reopen a main branch that the surface pipeline closed** (D2's second A2, 01/11/2026, `tools/surface-remesh/reopen_branch.py`). Twigs below 1.2 mm stay closed. | [10](10-simulation-log.md) I-9 |
+| 15 | H2's low MCA share | **DECIDED 13/11/2026 (Hugo): report it as a limitation; keep 0 Pa outlets** (no prescribed split, same boundary conditions as D1/D2). After MCA_L_2 was restored, H2's split is ACA / MCA / PCA 28 / 43 / 30 %. The right MCA has no branch of 1.2 mm or more left to restore. | [10](10-simulation-log.md) I-15 |
 
 ## Known limitations of the decisions above (state them in the report)
 - **Steady flow:** the steady WSS approximates the time-averaged WSS (A4) but is not equal to it (Carreau is nonlinear). We get **no OSI, relative residence time or systolic peaks**. That matters little for the initiation question (high WSS, WSS gradient, apex pressure, all available steady) and more for the descriptive A models, where flow in the sac is oscillatory. Transient initiation indices (aneurysm formation index, gradient oscillatory number) cannot be tested.
@@ -29,4 +30,7 @@ Defaults are set so the project can start. Change only if the team decides other
 - **Different sources:** IntrA (modality, resolution and ages unknown) versus MRA of healthy volunteers.
 - **Labels and frames:** L/R names and outlet names (ACA, MCA, PCA) are assigned by position, not by an expert; the L/R assumption is unverified.
 - **Inlet split by area**, not measured; **rigid wall**; **two patients per group**, so no population-wide claim.
+- **H2's MCA territory is under-perfused** (43 % of the outflow vs about 50 % healthy and 52-63 % in D1/D2; PCA 30 % vs 22-24 %). The MRA segmentation keeps few MCA branches: the right MCA ends in a single 1.9 mm outlet and both trunks taper from 3 to 2 mm within 45 mm. With 0 Pa outlets the split follows these sizes (decision 15).
+  - Compare H2's flow-dependent quantities (branch flows, absolute WSS in the MCA territory) with D1/D2 with this in mind; relative measures (WSS / parent, ranking of bifurcations within a model) are less affected.
+  - The right MCA bifurcation is outside the H2 model.
 - **Removed aneurysm** is an estimate of the pre-aneurysm artery; the parent vessel may have remodelled.
