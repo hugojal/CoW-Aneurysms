@@ -1,0 +1,30 @@
+{
+  "model": "H2",
+  "case": "H2_fluent-setup_steady-carreau_preliminary-round4_20261113.cas.h5",
+  "mass_flow_kg_s": {
+    "inlet_ba": 0.0020748235,
+    "inlet_ica_l": 0.0038460902,
+    "inlet_ica_r": 0.0045730708,
+    "outlet_aca_1": -0.0021458856,
+    "outlet_aca_2": -0.00078624871,
+    "outlet_mca_l_1": -0.001019352,
+    "outlet_mca_l_2": -0.0015021646,
+    "outlet_mca_r_1": -0.0019469826,
+    "outlet_pca_l_1": -0.0012511331,
+    "outlet_pca_r_1": -0.0018422174
+  },
+  "net_mass_imbalance_kg_s": 4.7517936e-10,
+  "wall_shear_stress_pa": {
+    "area_avg": 4.3711799,
+    "facet_max": 34.951046
+  },
+  "wall_static_pressure_pa": {
+    "area_avg": 742.50748,
+    "facet_max": 1220.1733
+  },
+  "mesh_quality": {
+    "min_orthogonal_quality": 0.113024,
+    "max_aspect_ratio": 30.0723,
+    "max_cell_skewness": null
+  }
+}
