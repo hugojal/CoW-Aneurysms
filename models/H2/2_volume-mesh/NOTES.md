@@ -1,4 +1,12 @@
-# H2 volume mesh — current: `H2_volume-mesh_fluent-meshing-3layers_20261113.msh.h5`
+# H2 volume mesh — current: `H2_volume-mesh_fluent-meshing-3layers_20261114.msh.h5`
+
+**14/11/2026**, from `../1_surface/H2_surface-remesh_20261114.stl` (A2s split), same chain:
+- Gmsh: no self-intersections; minimum triangle quality 0.32.
+- Caps within 0.2-1.7 % of the JSON.
+- **Fluent Meshing:** 226,073 cells, minimum orthogonal quality 0.11. Run on tetrahedra.
+- The 13/11 mesh is in `archive/superseded/H2/2_volume-mesh/`.
+
+## 13/11/2026 mesh (superseded)
 
 From `../1_surface/H2_surface-remesh_20261113.stl` (with MCA_L_2 restored), same chain and settings as on 12/11:
 1. `tools/volume-mesh/gmsh_mesh.py H2 <surface> <out> --local-repair` gave `H2_volume-mesh_gmsh-poly-ready_20261113.stl`.
