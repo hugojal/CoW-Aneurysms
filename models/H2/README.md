@@ -4,18 +4,18 @@
 | Step | File | What it is |
 |---|---|---|
 | segmentation | `0_input/H2_segmentation_binary_20261029.stl` | the binary segmentation surface as supplied (not modified) |
-| surface-remesh | `1_surface/H2_surface-remesh_20261114.stl` + `H2_openings_20261114.json` (+ `_preview_` png) | CFD surface (details below) |
+| surface-remesh | `1_surface/H2_surface-remesh_sca-removed_20261114.stl` + `H2_openings_sca-removed_20261114.json` (+ `_preview_` png) | CFD surface (details below) |
 | | `1_surface/H2_landmarks_20261106.json` | ring hubs and inlet ends, source frame (used by `make_cfd_surface.py`) |
-| volume-mesh | `2_volume-mesh/H2_volume-mesh_fluent-meshing-3layers_20261114.msh.h5` | Fluent mesh used for CFD |
-| | `2_volume-mesh/H2_volume-mesh_gmsh-poly-ready_20261114.stl` (+ report), `H2_volume-mesh_zones_20261114.stl` | intermediate surfaces of the meshing chain |
-| fluent-setup | `3_fluent-setup/` | round-4 steady run of 14/11 (see below) |
+| volume-mesh | `2_volume-mesh/H2_volume-mesh_fluent-meshing-3layers_sca-removed_20261114.msh.h5` | Fluent mesh used for CFD |
+| | `2_volume-mesh/H2_volume-mesh_gmsh-poly-ready_sca-removed_20261114.stl` (+ report), `H2_volume-mesh_zones_sca-removed_20261114.stl` | intermediate surfaces of the meshing chain |
+| fluent-setup | `3_fluent-setup/` | round-4 steady run of 14/11 (superior cerebellar arteries removed) (see below) |
 | results | `4_results/` | |
 
-**The CFD surface.** One closed piece, 70,570 faces, 4.67 mL. It is in the ring frame: origin at the centroid of the two ICA termini and the basilar tip, ring in the x-y plane, +z superior. The JSON gives the transform from the source frame.
+**The CFD surface.** One closed piece, 68,090 faces, 4.59 mL. It is in the ring frame: origin at the centroid of the two ICA termini and the basilar tip, ring in the x-y plane, +z superior. The JSON gives the transform from the source frame.
 - **Openings:** 3 inlets (ICA_L, ICA_R, BA) and 7 outlets (ACA_1 and ACA_2 = the two A2s, MCA_L_1, MCA_L_2, MCA_R_1, PCA_L_1, PCA_R_1), with flat caps and straight extensions (5 D for inlets, 3 D for outlets, as D1/D2).
-- **Loops:** only the circle itself and the left posterior loop through the PCom.
+- **Loops:** only the circle itself (both PComs, the AComm, both P1s); no other vessel touches it.
 
-**The mesh.** 226,073 cells with 3 prism layers (0.45-1.2 mm). Minimum orthogonal quality 0.11.
+**The mesh.** 213,497 cells with 3 prism layers (0.45-1.2 mm). Minimum orthogonal quality 0.11.
 - **Run it on tetrahedra, without `--poly`.** On the 12/11 mesh the polyhedra conversion lowered the quality to 0.017. This is the one set-up difference from D1/D2.
 
 Older versions are in `archive/superseded/H2/`, with the full notes of every step (`NOTES_history.md`). They are kept for traceability only; do not use them.
@@ -58,6 +58,12 @@ Older versions are in `archive/superseded/H2/`, with the full notes of every ste
    - **New outlets:** ACA_1 3.09 mm² (D 1.98) and ACA_2 3.05 mm² (D 1.97). The thin branch is dropped. The A2 outlets are about 30 mm along the path from the ICA termini, shorter than the 45 mm recipe.
    - Other openings changed by 0-5 %.
 
+9. **Thin vessels at the basilar tip removed** (14/11, to approach the standard CoW anatomy).
+   - On both sides a vessel of about 1.4 mm leaves the basilar tip beside the P1 and runs behind it to the P2. It is probably the superior cerebellar artery, which is not part of the CoW.
+   - On the right it was fused to the P2 (as in the segmentation), opening a second basilar-to-PCA channel. On the left the team had separated it into a closed stub.
+   - `cut_bridge.py --allow-end` erased both vessels and a dead-end twig on the right. Then `smooth_rebuild.py` was run again (opening areas -0.4 to -6 %) and the model remeshed.
+   - **Result:** basilar, two P1s, PComs at the P1/P2 junctions and P2s to the outlets, nothing else.
+
 **Geometry changes to state in the report:**
 - crop and extensions as in D1/D2;
 - the owner's thickening of the communicating arteries;
@@ -65,40 +71,40 @@ Older versions are in `archive/superseded/H2/`, with the full notes of every ste
 - the A2 bridge removed;
 - the calibre smoothed (lumen within -5 / +15 % of the local median radius);
 - MCA_L_2 rebuilt from the segmentation (13/11);
-- the A2s cut 25 mm anterior of the ring centre, before they fuse in the segmentation, each with its own outlet; the thin anterior-inferior branch dropped (14/11).
+- the A2s cut 25 mm anterior of the ring centre, before they fuse in the segmentation, each with its own outlet; the thin anterior-inferior branch dropped (14/11);
+- the thin vessels beside the P1s (probably the superior cerebellar arteries) removed (14/11).
 
 ## Fluent set-up (round 4, same as D1/D2 except no polyhedra)
 From the repo root, with the Python that has PyFluent (mcp/.venv). One Fluent session at a time (Student licence).
 
 ```bash
-python tools/fluent-setup/setup_steady_cow.py H2 models/H2/2_volume-mesh/H2_volume-mesh_fluent-meshing-3layers_20261114.msh.h5 models/H2/1_surface/H2_openings_20261114.json models/H2/3_fluent-setup --profile parabolic --profile-dir BC/profiles --tag _preliminary-round4_20261114
+python tools/fluent-setup/setup_steady_cow.py H2 models/H2/2_volume-mesh/H2_volume-mesh_fluent-meshing-3layers_sca-removed_20261114.msh.h5 models/H2/1_surface/H2_openings_sca-removed_20261114.json models/H2/3_fluent-setup --profile parabolic --profile-dir BC/profiles --tag _preliminary-round4_sca-removed_20261114
 ```
 
 The model is steady, laminar, Carreau, rigid wall. The inflow is 9.9 mL/s split by inlet area, with parabolic profiles; outlets are at 0 Pa.
 
-## Run (14/11/2026, preliminary)
-`3_fluent-setup/H2_fluent-setup_summary_preliminary-round4_20261114.json` (+ transcript; case and data are not in git, regenerate with the command above).
-- **Run:** converged in 107 iterations, mass imbalance 3e-10 kg/s.
-- **Inflow split by area:** BA 20 %, ICA_L 37 %, ICA_R 44 %.
-- **Wall:** WSS mean / maximum 4.21 / 41.6 Pa; mean static pressure 674 Pa.
-- **Outlet split ACA / MCA / PCA: 31.5 / 40.4 / 28.1 %** (13/11: 27.9 / 42.6 / 29.5 %; 12/11: 32.9 / 33.2 / 33.9 %).
-  - Per outlet (%): ACA_1 15.8, ACA_2 15.7, MCA_L_1 9.5, MCA_L_2 13.3, MCA_R_1 17.6, PCA_L 11.6, PCA_R 16.5.
-  - The two A2s now share the anterior flow equally. The ACA share rose to 31.5 % (healthy 24-28 %), because the two 2 mm A2 outlets are closer to the ring than the 45 mm recipe and offer less resistance.
-  - MCA is still below healthy (reported as a limitation, docs/05 decision 15).
+## Run (14/11/2026, preliminary; SCAs removed)
+`3_fluent-setup/H2_fluent-setup_summary_preliminary-round4_sca-removed_20261114.json` (+ transcript; case and data are not in git, regenerate with the command above).
+- **Run:** converged in 104 iterations, mass imbalance 2e-10 kg/s.
+- **Inflow split by area:** BA 19 %, ICA_L 37 %, ICA_R 44 %.
+- **Wall:** WSS mean / maximum 4.29 / 40.7 Pa; mean static pressure 670 Pa.
+- **Outlet split ACA / MCA / PCA: 31.3 / 40.7 / 28.0 %.**
+  - Per outlet (%): ACA_1 15.9, ACA_2 15.4, MCA_L_1 9.6, MCA_L_2 13.5, MCA_R_1 17.6, PCA_L 12.1, PCA_R 15.9.
+  - ACA is a little above healthy (24-28 %), because the A2 outlets are closer to the ring than the 45 mm recipe. MCA is below healthy (limitation, docs/05 decision 15).
 
 **Bifurcations** (same tools as D1/D2; the right MCA bifurcation is outside the model):
-- angles: `4_results/H2_results_bifurcation-angles_20261114.json`, figure `results/comparison/fig_centrelines_H2_20261114.png`;
-- wall metrics: `results/comparison/roi_metrics_H2_preliminary-round4_20261114.json`;
-- flows: `4_results/H2_results_bifurcation-flow_preliminary-round4_20261114.json`. Only the left MCA split passes the 10 % flow check (39 / 61 % to MCA_L_1 / MCA_L_2);
-- wall fields: `4_results/H2_results_wall-fields_preliminary-round4_20261114.npz`.
+- angles: `4_results/H2_results_bifurcation-angles_sca-removed_20261114.json`, figure `results/comparison/fig_centrelines_H2_sca-removed_20261114.png`;
+- wall metrics: `results/comparison/roi_metrics_H2_preliminary-round4_sca-removed_20261114.json`;
+- flows: `4_results/H2_results_bifurcation-flow_preliminary-round4_sca-removed_20261114.json`;
+- wall fields: `4_results/H2_results_wall-fields_preliminary-round4_sca-removed_20261114.npz`.
 
-| Bifurcation | Angle (deg) | Mean WSS (Pa) | p99 | WSS / parent |
-|---|---|---|---|---|
-| ICA end L | 143 | 5.45 | 12.4 | 1.16 |
-| ICA end R | 147 | 7.28 | 20.0 | 1.14 |
-| MCA split L | 87 | 5.81 | 13.8 | 1.27 |
-| basilar tip | 155 | 2.44 | 3.3 | 0.93 |
+| Bifurcation | Angle (deg) | Mean WSS (Pa) | p99 | WSS / parent | Branch flow (check) |
+|---|---|---|---|---|---|
+| ICA end L | 139 | 5.34 | 13.2 | 1.16 | MCA 65 / A1 35 % (passes) |
+| ICA end R | 150 | 7.25 | 19.3 | 1.10 | MCA 51 / A1 49 % (fails: PCom) |
+| MCA split L | 91 | 5.54 | 14.3 | 1.17 | 37 / 63 % (passes) |
+| basilar tip | 127 | 3.91 | 10.7 | 1.30 | P1 L 56 / R 44 % (passes) |
 
-The ICA-end angles grew by 9-16 deg from 13/11 (A1 directions changed with the new anterior geometry and smoothing); the WSS values changed by less than 1 Pa except at the MCA split (6.5 to 5.8 Pa).
+**The basilar tip changed most.** It is now a real P1 split: angle 127 deg (was 155), P1s 2.6 and 2.9 mm (were 3.6 and 1.9: the fused vessel had been taken for a P1), mean WSS 3.9 Pa (was 2.4), 1.3 x the basilar. Its branch flow now passes the check. The other bifurcations changed by less than 0.3 Pa.
 
-**Earlier runs** (12/11: 6 outlets, MCA 33 %; 13/11: fused A2 outlet) are superseded; their files are in `archive/superseded/H2/`.
+**Earlier runs** (12/11: 6 outlets; 13/11: fused A2 outlet; 14/11 before the SCA removal) are superseded; their files are in `archive/superseded/H2/`.

@@ -29,29 +29,29 @@ The single-cell maximum WSS is not used (mesh dependent); "peak" = 99th percenti
 1. **Is the aneurysm site a hotspot before the aneurysm (R models)?**
    - **D2 (MCA bifurcation): yes.** The rebuilt patch has the highest mean WSS, the highest 99th-percentile WSS, the highest WSS relative to its parent artery and the highest WSS gradient of all six regions of the model, and its bifurcation is more loaded than the same bifurcation on the other side (also higher total pressure and velocity in front of the apex). The bifurcation is also much wider than the opposite one (132 vs 50 deg).
    - **D1 (ICA terminus): no.** The rebuilt patch is a low-WSS spot (0.32 x its parent artery), and the aneurysm-side ICA end is not different from the opposite one. Only the total pressure in front of the apex is higher on the aneurysm side, which follows from the left ICA carrying more of the inflow (52 % vs 40 %). The aneurysm sits beside the junction, on the wall of the terminal ICA, which behaves more like a sidewall aneurysm. 08 states that a non-hotspot is not a failure (A12: hotspots are neither necessary nor sufficient).
-2. **Healthy models:** H2 numbers from the 14/11/2026 run (tetrahedra, same round-4 set-up, second left M2 restored and A2s split, docs/10 I-15, I-16).
-   - **Outlet split** ACA / MCA / PCA 31.5 / 40.4 / 28.1 %. ACA is a little above the healthy range; MCA is still about 8-10 points below healthy and D2. This is reported as a limitation (docs/05 decision 15), so compare flow-dependent numbers in the MCA territory with care.
+2. **Healthy models:** H2 numbers from the last 14/11/2026 run (tetrahedra, same round-4 set-up, second left M2 restored, A2s split, superior cerebellar arteries removed; docs/10 I-15 to I-17).
+   - **Outlet split** ACA / MCA / PCA 31.3 / 40.7 / 28.0 %. ACA is a little above the healthy range; MCA is still about 8-10 points below healthy and D2. This is reported as a limitation (docs/05 decision 15), so compare flow-dependent numbers in the MCA territory with care.
    - **What is in the model:** the left MCA bifurcation, but not the right one (one MCA outlet on that side).
    - The 12/11 numbers (6 outlets) are superseded; they are in `archive/superseded/H2/`.
 
    | H2 region | Angle (deg) | Mean WSS (Pa) | p99 | WSS / parent | Gradient p99 (Pa/mm) | Static pressure at the apex (Pa) | Velocity in front of the apex (m/s) |
    |---|---|---|---|---|---|---|---|
-   | ICA end L | 143 | 5.45 | 12.4 | 1.16 | 7.3 | 630 | 0.05 |
-   | ICA end R | 147 | 7.28 | 20.0 | 1.14 | 12.9 | 801 | 0.30 |
-   | MCA split L | 87 | 5.81 | 13.8 | 1.27 | 9.9 | 590 | 0.25 |
-   | basilar tip | 155 | 2.44 | 3.3 | 0.93 | 1.5 | 690 | 0.06 |
+   | ICA end L | 139 | 5.34 | 13.2 | 1.16 | 8.2 | 624 | 0.09 |
+   | ICA end R | 150 | 7.25 | 19.3 | 1.10 | 13.5 | 791 | 0.30 |
+   | MCA split L | 91 | 5.54 | 14.3 | 1.17 | 11.2 | 592 | 0.29 |
+   | basilar tip | 127 | 3.91 | 10.7 | 1.30 | 5.3 | 738 | 0.26 |
 
    - **ICA ends:** in the range of the diseased models' non-aneurysm ICA ends (6.0-10.5 Pa mean). The WSS relative to the parent is higher (1.1-1.2 vs 0.6-0.9).
    - **Left MCA split:**
-     - Mean WSS 5.8 Pa, close to D2's non-aneurysm MCA split (6.7 Pa) and below D1's (12-13 Pa). Its WSS relative to the parent (1.27) is the highest of H2's regions.
-     - Its branch flow passes the 10 % check: 39 % to MCA_L_1 and 61 % to MCA_L_2.
-   - **Other branch-flow checks fail:** at the ICA ends the PComs carry flow between the planes; at the basilar tip almost none goes through the P1s. Not used.
+     - Mean WSS 5.5 Pa, close to D2's non-aneurysm MCA split (6.7 Pa) and below D1's (12-13 Pa). Relative to the parent it is 1.17.
+     - Its branch flow passes the 10 % check: 37 % to MCA_L_1 and 63 % to MCA_L_2.
+   - **Branch-flow checks:** the left ICA end (MCA 65 / A1 35 %) and the basilar tip (P1 L 56 / R 44 %) now pass too; the right ICA end fails (its PCom carries flow between the planes).
    - **Angles vs 12/11:** the ICA-end and basilar-tip angles moved by 2-6 deg after the second smoothing pass.
    - **Not comparable:** wall pressures are lower than on 12/11 (one more outlet at 0 Pa), so compare them only within H2.
    - H1 has a new segmentation (07/11/2026) but no surface yet.
    - **Files:**
-     - `results/comparison/roi_metrics_H2_preliminary-round4_20261114.json`, `results/comparison/fig_centrelines_H2_20261114.png`;
-     - `models/H2/4_results/*_20261114*`.
+     - `results/comparison/roi_metrics_H2_preliminary-round4_sca-removed_20261114.json`, `results/comparison/fig_centrelines_H2_sca-removed_20261114.png`;
+     - `models/H2/4_results/*_sca-removed_20261114*`.
 3. **With vs without the aneurysm (A vs R at the site):** the dome is a low-stress pocket in both patients (mean WSS 0.85 Pa in D1, 3.9 Pa in D2; 0.05 and 0.49 x the parent artery), against 5.4 and 11.8 Pa on the rebuilt patch. The flow away from the site hardly changes (outlet split, other bifurcations within a few %). Same direction as A1/A17.
 4. **Does the smaller-angle daughter carry the higher WSS?** Yes at 9 of the 10 bifurcations of the R models (exception: D1 MCA split L). At the ICA ends this is the MCA, which also takes about 70 % of the flow, so it partly reflects flow, not only angle. Where the flow split passed its check (7 bifurcations), the smaller-angle daughter also took the larger share of the flow at all 7.
    - Aneurysm direction: in both patients the aneurysm points towards the larger-angle daughter (docs/10), unlike A1's majority. Two cases only.

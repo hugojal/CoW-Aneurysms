@@ -15,6 +15,15 @@ What was meshed and simulated, which runs are valid, and every problem found on 
 
 ## Incidents
 
+### I-17 (14/11/2026): H2's superior cerebellar arteries (probably) removed, remeshed and run again
+- **Problem:** on both sides a thin vessel (about 1.4 mm) leaves the basilar tip beside the P1 and runs to the P2.
+  - On the right it was fused to the P2, as in the segmentation, opening a second basilar-to-PCA channel. On the left the team had separated it into a closed stub.
+  - `bifurcation_angles.py` took the fused vessel for a P1 (P1s 3.6 / 1.9 mm, angle 155 deg), and almost no flow went through the "P1s".
+- **Fix:** removed on both sides to approach the standard CoW (`cut_bridge.py --allow-end`), then `smooth_rebuild.py` and a remesh: 213,497 cells, quality 0.11.
+- **Run:** converged in 104 iterations. ACA / MCA / PCA 31.3 / 40.7 / 28.0 %.
+- **Basilar tip:** now a P1 split of 127 deg (P1s 2.6 / 2.9 mm), 56 / 44 % of the basilar flow, check passed, mean WSS 3.9 Pa (was 2.4). The left ICA end now passes the flow check too.
+- The earlier 14/11 files were moved to `archive/superseded/H2/`.
+
 ### I-16 (14/11/2026): H2's two A2s fused into one outlet, split, remeshed and run again
 - **Found with the 2D CoW map** (no separate AComm in H2) and checked against the segmentation (`models/H2/1_surface/H2_anterior-check_20261114.png`):
   - Since the clean-up of 06/11, one A2 had drained into a thin anterior-inferior branch (ACA_2, 1.4 mm).
@@ -145,7 +154,8 @@ D2: the aneurysm MCA split is much wider than the other MCA split and, without t
 | D1_R | 413,693 / 495,030 | **0.1001** | 84 | 5.33 / 79.1 | 10.42 / 31.8 | 25.3 / 62.7 / 12.0 |
 | D2_A | 432,785 / 514,543 | 0.0039 | 81 | 4.19 / 69.9 | 7.00 / 25.1 | **21.0** / 51.7 / 27.3 |
 | D2_R | 420,176 / 506,608 | 0.0032 | 80 | 4.21 / 71.8 | 8.45 / 26.6 | **20.7** / 52.1 / 27.2 |
-| H2 (14/11, A2s split) | 226,073 tetrahedra (no poly) | **0.11** | 107 | 4.21 / 41.6 | – | 31.5 / **40.4** / 28.1 |
+| H2 (14/11, A2s split, SCAs removed) | 213,497 tetrahedra (no poly) | **0.11** | 104 | 4.29 / 40.7 | – | 31.3 / **40.7** / 28.0 |
+| H2 (14/11, A2s split, superseded) | 226,073 tetrahedra (no poly) | 0.11 | 107 | 4.21 / 41.6 | – | 31.5 / 40.4 / 28.1 |
 | H2 (13/11, superseded) | 234,980 tetrahedra (no poly) | 0.113 | 104 | 4.37 / 35.0 | – | 27.9 / 42.6 / 29.5 |
 | H2 (12/11, superseded) | 240,649 tetrahedra (no poly) | 0.104 | 106 | 4.69 / 56.3 | – | 32.9 / 33.2 / 33.9 |
 
