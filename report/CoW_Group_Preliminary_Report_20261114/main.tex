@@ -81,10 +81,10 @@ Section~\ref{sec:methods} says how we worked and Section~\ref{sec:results} answe
 
 \textbf{Patients.} Both come from the public IntrA dataset \citep{Yang2020intra}: patient~1 (D1, case AN208), aneurysm at the end of the internal carotid artery (ICA); patient~2 (D2, case AN213), aneurysm at the middle cerebral artery (MCA) bifurcation. Each has an ``A'' model (with the aneurysm) and an ``R'' model (aneurysm removed; the dome is deleted and the hole closed with a smooth patch). Figure~\ref{fig:location} shows where the aneurysms are: patient~1's aneurysm points sideways and down under the other vessels and is hidden in views from above, so every model is shown from the side where the aneurysm is most visible.
 
-\begin{figure}[t]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_aneurysm_location.png}
-\caption{Where the aneurysms are: red = aneurysm (A models), orange = rebuilt wall after removal (R models). Each model is turned so the aneurysm faces the viewer.}
+\caption{Where the aneurysms are: red = aneurysm (A models), orange = rebuilt wall after removal (R models). Each model is turned so the aneurysm faces the viewer. \textbf{Read:} A and R of the same patient differ only at the red/orange patch; everything else is identical.}
 \label{fig:location}
 \end{figure}
 
@@ -96,10 +96,10 @@ Section~\ref{sec:methods} says how we worked and Section~\ref{sec:results} answe
 \end{itemize}
 H2 has 3 inlets and 7 outlets.
 
-\begin{figure}[t]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\columnwidth]{figures/H2_surface-remesh_preview_sca-removed_20261114.png}
-\caption{H2 surface ready for CFD, seen from three sides, with its inlets (red labels) and outlets (blue).}
+\caption{H2 surface ready for CFD, seen from three sides, with its inlets (red labels) and outlets (blue). \textbf{Read:} the back of the ring is now the standard shape: basilar tip, two P1s, communicating arteries, P2s.}
 \label{fig:h2}
 \end{figure}
 
@@ -117,35 +117,31 @@ with $\mu_0=0.056$~Pa\,s, $\mu_\infty=0.0035$~Pa\,s, $\lambda=3.313$~s, $n=0.356
 
 \section{Results, objective by objective}
 \label{sec:results}
+\noindent\fbox{\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule}{\small\textbf{How to read the results.}
+\begin{itemize}
+  \item \textbf{WSS} (Pa) is the friction of the blood on the wall. Very high or rising WSS at an apex is linked to aneurysm start; very low WSS is typical inside an existing aneurysm.
+  \item \textbf{Relative WSS} divides by a reference (the parent artery, or the model's mean). It removes differences in total flow between people, so it is the fairer measure between models.
+  \item \textbf{D1 / D2} = patients; \textbf{A} = with aneurysm, \textbf{R} = aneurysm removed (the wall before the aneurysm, our best guess); \textbf{H2} = healthy.
+  \item Every caption ends with \textbf{What to see}: the one message of that figure.
+\end{itemize}}}
+
 
 \subsection*{O1. Six models}
 Five of the six are simulated: the four diseased models (Fig.~\ref{fig:location}) and the healthy H2 (Fig.~\ref{fig:h2}). H1 has a new segmentation from its MRA and is being turned into a surface by part of the group.
 
 \subsection*{O2. Simulations with the same settings}
-All four models use the same script and settings. \textbf{Convergence:} every run settles in 80--85 iterations (H2: 104), with all residuals below the target (Fig.~\ref{fig:conv}), and the blood that enters equals the blood that leaves.
+All four models use the same script and settings. \textbf{Convergence:} every run settles in 80--85 iterations (H2: 104), with all residuals below the target (appendix, Fig.~\ref{fig:conv}), and the blood that enters equals the blood that leaves.
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_convergence.png}
-\caption{Residual history of the four runs. The dashed line is the convergence target ($10^{-5}$).}
-\label{fig:conv}
-\end{figure*}
 
-\textbf{Did we run the parabolic profile?} Yes, in all four runs. Figure~\ref{fig:profile} plots the velocity Fluent actually received at each inlet face against the distance from the centre: it follows the ideal parabola, twice the mean velocity in the centre and zero at the wall. Points beyond 1 come from inlets that are not perfectly round; the profile still goes to zero at their rim. The mean velocity, and therefore the flow per inlet, is the same as with the old uniform profile. We also ran patient~1 with both profiles on the same mesh: the flow sharing did not change at all and the average WSS dropped only slightly.
+\textbf{Did we run the parabolic profile?} Yes, in all four runs. Figure~\ref{fig:profile} (appendix) plots the velocity Fluent actually received at each inlet face against the distance from the centre: it follows the ideal parabola, twice the mean velocity in the centre and zero at the wall. Points beyond 1 come from inlets that are not perfectly round; the profile still goes to zero at their rim. The mean velocity, and therefore the flow per inlet, is the same as with the old uniform profile. We also ran patient~1 with both profiles on the same mesh: the flow sharing did not change at all and the average WSS dropped only slightly.
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_inlet_profiles.png}
-\caption{Inlet velocity used in each run (one dot per inlet face, divided by the mean velocity) against the ideal parabola (black) and the uniform profile of earlier runs (dotted).}
-\label{fig:profile}
-\end{figure*}
 
 \textbf{Where the blood goes.} Patient~2 shares the blood between the front, side and back of the brain close to healthy measurements (Fig.~\ref{fig:split}). Patient~1 sends too little to the back: its basilar artery is only about 2~mm wide where we cut it, and since the inflow is shared by inlet size it receives a small part. Removing the aneurysm does not change the sharing. H2 sends 31\,\% to the front (healthy 24--28\,\%), 41\,\% to the side (healthy about 50\,\%) and 28\,\% to the back (healthy 22--24\,\%); the two A2s take 16 and 15\,\%. Its MRA segmentation keeps few MCA branches (the right MCA ends in a single 1.9~mm outlet), and with 0~Pa outlets the flow follows the outlet sizes. We report this as a limitation rather than forcing the split.
 
-\begin{figure}[t]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_flow_split_all_sca-removed_20261114.png}
-\caption{Share of the blood going to the front (ACA), side (MCA) and back (PCA) of the brain, five models (H2 hatched). Shaded band = healthy range \citep{Luo2025}.}
+\caption{Share of the blood going to the front (ACA), side (MCA) and back (PCA) of the brain, five models (H2 hatched). Shaded band = healthy range \citep{Luo2025}. \textbf{How to read:} a bar inside the band means that territory gets a realistic share. \textbf{What to see:} D2 is closest to healthy; D1 sends too little to the back; H2 too little to the MCAs. A and R bars are equal: removing the aneurysm does not move blood elsewhere.}
 \label{fig:split}
 \end{figure}
 
@@ -155,7 +151,7 @@ All four models use the same script and settings. \textbf{Convergence:} every ru
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_wss_ring_compare_sca-removed_20261114.png}
-\caption{Wall shear stress on the ring, seen from above, for the two patients with the aneurysm removed and the healthy H2 (same colour scale; yellow = high). The long inlet tubes are cut off.}
+\caption{Wall shear stress on the ring, seen from above, for the two patients with the aneurysm removed and the healthy H2 (same colour scale; yellow = high). The long inlet tubes are cut off. \textbf{How to read:} yellow = blood rubbing hard on the wall, dark = slow flow near the wall. \textbf{What to see:} bright MCAs and junctions, dark carotids and basilar tip in all three; D1 is the brightest overall.}
 \label{fig:wss}
 \end{figure*}
 
@@ -164,7 +160,7 @@ All four models use the same script and settings. \textbf{Convergence:} every ru
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_bifurcation_compare_sca-removed_20261114.png}
-\caption{The five main bifurcations of the patients without their aneurysm (D1\_R, D2\_R) and of the healthy H2: angle, mean WSS on the apex region, and that WSS divided by the WSS of the parent artery (dashed line = same as parent). $*$ = where the aneurysm grew.}
+\caption{The five main bifurcations of the patients without their aneurysm (D1\_R, D2\_R) and of the healthy H2: angle, mean WSS on the apex region, and that WSS divided by the WSS of the parent artery (dashed line = same as parent). $*$ = where the aneurysm grew. \textbf{How to read:} in the right panel, a bar above the dashed line means the apex is more loaded than the artery feeding it, a possible hot spot. \textbf{What to see:} D2's aneurysm site is wide and above the line; D1's site is the lowest bar.}
 \label{fig:bif}
 \end{figure*}
 
@@ -198,14 +194,14 @@ Basilar tip & 75 & 4.9 (1.52) & 73 & 2.4 (0.75) & 127 & 3.9 (1.30) \\
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig_cow_map_wssnorm_20261114.png}
-\caption{The five models on the standard flat map of the Circle of Willis (template top left; the patient's left is drawn on the right, as seen from above). Each vessel is a strip: along it, the vessel from start to end; across it, the way round the vessel. Colour = WSS relative to the model's mean wall WSS. Red circle = aneurysm site; dotted grey = segment absent in that model (D2 has no left PCom in its source data; H2 has no right M2 in the model). The aneurysm dome itself is not a vessel and is not on the map.}
+\caption{The five models on the standard flat map of the Circle of Willis (template top left; the patient's left is drawn on the right, as seen from above). Each vessel is a strip: along it, the vessel from start to end; across it, the way round the vessel. Colour = WSS relative to the model's mean wall WSS. Red circle = aneurysm site; dotted grey = segment absent in that model (D2 has no left PCom in its source data; H2 has no right M2 in the model). The aneurysm dome itself is not a vessel and is not on the map. \textbf{How to read:} find a vessel on the template, then look at the same place in each model; red = more loaded than that model's average, blue = less. The middle line of each strip is the wall facing the inside of the ring. \textbf{What to see:} red MCAs in the patients, paler MCAs in H2; D1's circle lies at the PCom origin, not at the carotid split.}
 \label{fig:map}
 \end{figure*}
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.8\textwidth]{figures/fig_cow_map_diff_20261114.png}
-\caption{Differences on the flat map, in units of each model's mean WSS. Top: patients with the aneurysm removed minus healthy H2 (red = the patient is more loaded there). Bottom: with minus without the aneurysm in the same patient.}
+\caption{Differences on the flat map, in units of each model's mean WSS. Top: patients with the aneurysm removed minus healthy H2 (red = the patient is more loaded there). Bottom: with minus without the aneurysm in the same patient. \textbf{How to read:} white = no difference. \textbf{What to see:} top row red on the MCAs (patients more loaded than H2); bottom row almost white except next to the aneurysm, so the aneurysm only acts locally.}
 \label{fig:diff}
 \end{figure*}
 
@@ -214,17 +210,17 @@ Basilar tip & 75 & 4.9 (1.52) & 73 & 2.4 (0.75) & 127 & 3.9 (1.30) \\
 \subsection*{O4. The aneurysm site compared}
 \textbf{With and without the aneurysm} (Fig.~\ref{fig:closeup}, Fig.~\ref{fig:regionbar}). In both patients the inside of the aneurysm is dark: the blood moves slowly there and barely rubs on the wall. Once the aneurysm is removed, the rebuilt wall at the same spot is bright: the blood now hits it directly. The wall around the aneurysm site carries more stress without the aneurysm than with it, in both patients. This is the direction reported by Guo et al.\ \citep{Guo2023,Gao2022}; our effect is smaller, partly because our ``region'' also includes the nearby arteries.
 
-\begin{figure}[t]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_aneurysm_closeup.png}
-\caption{Wall shear stress around each aneurysm, same camera with (A) and without (R) the aneurysm. Red line = aneurysm neck; orange line = rebuilt wall. Top: patient~1 (seen from below); bottom: patient~2.}
+\caption{Wall shear stress around each aneurysm, same camera with (A) and without (R) the aneurysm. Red line = aneurysm neck; orange line = rebuilt wall. Top: patient~1 (seen from below); bottom: patient~2. \textbf{What to see:} dark dome with the aneurysm, bright patch at the same spot once it is removed.}
 \label{fig:closeup}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.8\columnwidth]{figures/fig_region_wss_simple.png}
-\caption{Average WSS on the wall within 6~mm of the aneurysm, with the aneurysm (red) and with it removed (blue).}
+\caption{Average WSS on the wall within 6~mm of the aneurysm, with the aneurysm (red) and with it removed (blue). \textbf{What to see:} blue is higher in both patients: the site is more loaded before the aneurysm forms.}
 \label{fig:regionbar}
 \end{figure}
 
@@ -237,15 +233,16 @@ Basilar tip & 75 & 4.9 (1.52) & 73 & 2.4 (0.75) & 127 & 3.9 (1.30) \\
   \item \textbf{Basilar tip:} with the extra vessels removed, H2's basilar tip is a normal split into the two P1s (56 and 44\,\% of the basilar flow). It is wider than the patients' (127$^\circ$ vs about 75$^\circ$) and, relative to its parent, loaded between them (1.30, against 1.52 and 0.75). No aneurysm grew there in our patients, so it is only a reference.
 \end{itemize}
 
-\begin{figure}[t]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_bifurcation_scatter_20261114.png}
-\caption{Every main bifurcation of every model: angle against WSS on the apex region relative to the parent artery. Filled = R models and H2; hollow = A models; large markers = aneurysm sites.}
+\caption{Every main bifurcation of every model: angle against WSS on the apex region relative to the parent artery. Filled = R models and H2; hollow = A models; large markers = aneurysm sites. \textbf{How to read:} right = wider split; up = apex more loaded than its parent (dashed line = equal). A ``hot spot'' would be top right. \textbf{What to see:} D2's site is top right; D1's site is bottom right, so wide does not mean loaded.}
 \label{fig:scatter}
 \end{figure}
 
 \textbf{Shape against load} (Fig.~\ref{fig:scatter}). Wide bifurcations are not automatically loaded: the points do not line up. Patient~2's aneurysm site is one of the widest and above 1, while patient~1's is equally wide but the lowest of all. With one healthy model these are observations, not a test. H1 will give a second healthy reference.
 
+\FloatBarrier
 \section{Issues and limitations}
 \label{sec:issues}
 \subsection*{Found and fixed}
@@ -310,6 +307,19 @@ Healthy & & & & 3.8~\citep{Abdelmohsen2026} & & 24--28 / 50--52 / 22--24 \\
 \bottomrule
 \end{tabular}}
 \end{table}
+
+\begin{figure*}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_convergence.png}
+\caption{Residual history of the four runs. The dashed line is the convergence target ($10^{-5}$).}
+\label{fig:conv}
+\end{figure*}
+\begin{figure*}[!htb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_inlet_profiles.png}
+\caption{Inlet velocity used in each run (one dot per inlet face, divided by the mean velocity) against the ideal parabola (black) and the uniform profile of earlier runs (dotted).}
+\label{fig:profile}
+\end{figure*}
 
 \FloatBarrier
 \bibliography{references}
