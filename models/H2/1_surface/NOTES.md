@@ -1,4 +1,13 @@
-# H2 surface — current: `H2_surface-remesh_20261113.stl` + `H2_openings_20261113.json`
+# H2 surface — current: `H2_surface-remesh_20261114.stl` + `H2_openings_20261114.json`
+
+**14/11/2026: the two A2s split into their own outlets** (see the anterior check at the end of this file).
+- `recut_region.py --box -6 12 -60 -25 -12 25 --outlet outlet_ACA_1 3.2 -25 5.5 0.161 -0.966 0.258 2.05 --outlet outlet_ACA_2 1.0 -25 3.1 0.033 -0.917 0.397 2.05`, then `smooth_rebuild.py` (same options as before).
+- **Checks:** 70,570 faces, 4.67 mL, watertight, one piece, no self-intersections. The narrowest gaps are 0.59 mm (left PCom twig) and 0.83 mm (between the A2s).
+- **Loops** at 0.2 mm skeleton pitch: the ring and the left PCom loop only. At 0.3 mm, one-voxel bridges across those gaps show up as extra loops.
+- **Openings (mm²):** BA 9.13, ICA_L 17.04, ICA_R 20.46, ACA_1 3.09, ACA_2 3.05, MCA_L_1 2.78, MCA_L_2 2.68, MCA_R_1 2.91, PCA_L 2.76, PCA_R 4.13.
+- The 13/11 surface (fused A2 outlet) is in `archive/superseded/H2/1_surface/`.
+
+## 13/11/2026 version (superseded)
 
 How it was made and the provenance: `../README.md`. Full notes of every earlier version and of each tool run: `archive/superseded/H2/1_surface/NOTES_history.md` (the 12/11 surface is the last one there).
 
