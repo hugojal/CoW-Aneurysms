@@ -1,0 +1,317 @@
+\documentclass[10pt,twocolumn,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1.9cm,columnsep=0.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.3em}
+\setlength{\parskip}{3pt}
+\bibliographystyle{unsrtnat}
+\setlength{\bibsep}{1pt}
+\newcommand{\issue}[1]{\textbf{\textcolor{red!60!black}{#1}}}
+
+\title{\vspace{-0.6cm}\textbf{Haemodynamic Analysis of Circle of Willis Bifurcations\\ and Their Relationship with Intracranial Aneurysm Formation}\\[2pt]
+\large Preliminary report: where we are with each objective}
+\author{Jinane Hammouchi, Hugo Jal, Iker Mateos, Gemma Otero, Natalia P\'erez and David R\'ios\\[2pt]
+\small Modelling of Organs and Systems, Universitat Pompeu Fabra}
+\date{\small 14/11/2026 \quad (internal document for the group and the supervisor; replaces the version of 13/11/2026; results are preliminary)}
+
+\begin{document}
+
+\twocolumn[
+\maketitle
+\begin{abstract}
+\noindent We simulated blood flow in the arteries at the base of the brain (the Circle of Willis) for two patients with an aneurysm, each with the aneurysm and with the aneurysm digitally removed, and now also for one healthy person (H2). This report goes through our objectives and says, for each one, what is done and what we see. All five simulations converge. In both patients the inside of the aneurysm is a low-stress pocket, and once the aneurysm is removed the wall where it grew carries more stress. The healthy model lets us ask whether the aneurysm sites already looked different from healthy anatomy. In patient~2 the aneurysm site is a much wider split than the same healthy bifurcation (132$^\circ$ vs 91$^\circ$) and carries more stress, although, relative to its parent artery, the healthy MCA split is loaded about as much. In patient~1 the aneurysm site carries less stress, relative to its parent artery, than the healthy ICA ends. To compare different anatomies at a glance we unroll every model onto one standard flat map of the Circle of Willis. The map shows that the aneurysm changes the wall only around itself, that both patients load their middle cerebral arteries more than the healthy model, and that patient~1's aneurysm sits at the origin of a communicating artery rather than at the centre of the carotid split. Checking the healthy model on this map also showed two errors in its geometry, now fixed. The healthy model still sends less blood to the middle cerebral arteries than a typical healthy brain, which we report as a limitation.
+\end{abstract}
+\vspace{4pt}
+]
+
+\section{Introduction}
+The Circle of Willis (CoW) is a ring of arteries at the base of the brain. Where an artery splits in two (a bifurcation), the blood hits the wall and changes direction, and this is where aneurysms (bulges of the wall that can rupture) usually form. We study the \emph{wall shear stress} (WSS), the friction of the blood on the wall, with computational fluid dynamics (CFD).
+
+Guo et al.\ compared 80 patients with aneurysms and 80 without \citep{Guo2023}: after removing the aneurysm digitally, the spot where it had grown had much higher WSS than the aneurysm dome \citep{Guo2023,Gao2022}, and bifurcations with an aneurysm were wider than those without. Others used the same approach \citep{Csippa2025,Zheng2023,Yang2023paraclinoid}; high WSS also appears where no aneurysm forms, so it is not the only cause \citep{Yang2023paraclinoid}. Modelling choices matter: full ring \citep{Yang2024CoW}, steady average flow as a fair shortcut \citep{Li2022,Bruneau2024}, the blood model \citep{Lyu2025,Boniforti2024}, and a mesh check \citep{Weiss2023}. There is no agreed WSS value that ``causes'' an aneurysm, so we compare places and models with each other.
+
+\section{Objectives}
+\label{sec:obj}
+\textbf{Main objective.} Compare the flow at CoW bifurcations and see whether it relates to where aneurysms form.
+
+\textbf{Specific objectives.}
+\begin{enumerate}[label=\textbf{O\arabic*},leftmargin=2em]
+  \item Prepare six models: two healthy, two with an aneurysm, and the same two with the aneurysm removed.
+  \item Simulate them in ANSYS Fluent with the same settings.
+  \item Measure WSS, pressure, flow, bifurcation angle and diameter.
+  \item Compare the aneurysm site with the same place after removal, with the other bifurcations and with healthy models.
+\end{enumerate}
+Section~\ref{sec:methods} says how we worked and Section~\ref{sec:results} answers O1--O4 one by one.
+
+\section{How we worked}
+\label{sec:methods}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=0.25cm,
+  box/.style={draw,rounded corners=2pt,align=center,font=\scriptsize,minimum height=1.2cm,text width=1.95cm,inner sep=3pt,fill=blue!6},
+  arr/.style={-{Stealth[length=2mm]},thick}]
+  \node[box] (a) {Artery surface from IntrA, repaired, cut and extended};
+  \node[box,right=of a,fill=orange!12] (b) {Aneurysm removed (R models)};
+  \node[box,right=of b] (c) {Even surface mesh (0.4~mm triangles)};
+  \node[box,right=of c] (d) {Fluent Meshing: 3 wall layers + volume cells};
+  \node[box,right=of d] (e) {Fluent: steady flow, Carreau blood, parabolic inlet};
+  \node[box,right=of e] (f) {Wall stress, flows, centrelines, angles};
+  \node[box,right=of f,fill=green!10] (g) {Comparison (O1--O4)};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g} \draw[arr] (\x)--(\y);
+\end{tikzpicture}
+\caption{Workflow (healthy model: MRA segmentation instead of IntrA, no removal step). Every step after the surfaces is a Python script in the repository, so all models are treated the same way and can be redone.}
+\label{fig:workflow}
+\end{figure*}
+
+\textbf{Patients.} Both come from the public IntrA dataset \citep{Yang2020intra}: patient~1 (D1, case AN208), aneurysm at the end of the internal carotid artery (ICA); patient~2 (D2, case AN213), aneurysm at the middle cerebral artery (MCA) bifurcation. Each has an ``A'' model (with the aneurysm) and an ``R'' model (aneurysm removed; the dome is deleted and the hole closed with a smooth patch). Figure~\ref{fig:location} shows where the aneurysms are: patient~1's aneurysm points sideways and down under the other vessels and is hidden in views from above, so every model is shown from the side where the aneurysm is most visible.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_aneurysm_location.png}
+\caption{Where the aneurysms are: red = aneurysm (A models), orange = rebuilt wall after removal (R models). Each model is turned so the aneurysm faces the viewer.}
+\label{fig:location}
+\end{figure}
+
+\textbf{Healthy model.} H2 is a 58-year-old person, from a time-of-flight MRA segmentation supplied by a group member (dataset, licence and citation still being confirmed). Its surface went through the same recipe as the patients: cut 45~mm from the ring, flat outlets with straight extensions, even 0.4~mm triangles. On top of that, the team edited it by hand to separate vessels that touched in the segmentation, and scripts repaired the edit and smoothed the vessel calibre (Fig.~\ref{fig:h2}). Three errors of that preparation were found and corrected against the segmentation:
+\begin{itemize}
+  \item a second branch of the left MCA had been closed by mistake; it was rebuilt from the segmentation;
+  \item the two anterior cerebral arteries (A2s) had been merged into one outlet; each now has its own (found with the flat map, Section~\ref{sec:results});
+  \item a thin vessel beside each first PCA segment (probably the superior cerebellar artery, not part of the Circle) was fused to the PCA on one side and made a second channel from the basilar artery; both were removed, so the back of the ring is the standard basilar tip, two P1s, the communicating arteries and the P2s.
+\end{itemize}
+H2 has 3 inlets and 7 outlets.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/H2_surface-remesh_preview_sca-removed_20261114.png}
+\caption{H2 surface ready for CFD, seen from three sides, with its inlets (red labels) and outlets (blue).}
+\label{fig:h2}
+\end{figure}
+
+\textbf{Mesh.} Three thin layers of cells along the wall (where the WSS is decided) and tetrahedra inside, made by script in Fluent Meshing, all under 500{,}000 cells (counted as written by Fluent Meshing). Fluent converts the patients' meshes to polyhedra before solving; H2 is solved on tetrahedra (213{,}497 cells, minimum quality 0.11), because the conversion made its mesh worse.
+
+\textbf{Settings.} Steady flow (the average over a heartbeat), rigid walls, laminar flow, and Carreau blood (thinner when it flows faster),
+\begin{equation}
+\mu(\dot\gamma)=\mu_\infty+(\mu_0-\mu_\infty)\,[1+(\lambda\dot\gamma)^2]^{(n-1)/2},
+\end{equation}
+with $\mu_0=0.056$~Pa\,s, $\mu_\infty=0.0035$~Pa\,s, $\lambda=3.313$~s, $n=0.3568$, density 1060~kg/m$^3$ \citep{Boniforti2024}. 9.9~mL/s enter the brain \citep{Vikstrom2024}, shared between the three inlets by their size, with a \textbf{parabolic profile} (the shape of a developed flow in a tube: fastest in the centre, zero at the wall). Every outlet is at 0~Pa \citep{Guo2023,Yang2024CoW}.
+
+\textbf{Measurements.} WSS on the wall, flow through every outlet, and centrelines (the middle line of each vessel). Five main bifurcations are found automatically on the centrelines: both ICA ends, both MCA splits, and the basilar tip. At each one we measure the angle between the two daughter branches, their diameters, and the average WSS on the wall within 4~mm.
+
+\textbf{A standard flat map of the Circle of Willis.} The 3D models differ in shape and size, so the same artery sits in a different place in every picture. We therefore draw every model on one fixed template (top view, front up). Each vessel segment (ICA, M1, M2, A, AComm, PCom, basilar, PCA) is found on the centrelines between fixed landmarks. Its wall is cut open along one side and unrolled into a strip: along the strip is the vessel from start to end, across it is the way round the vessel, and the middle of the strip is the wall facing the centre of the ring. Every model then has the same picture, and two models can be subtracted segment by segment. Segments missing in a model are drawn as dotted grey lines.
+
+\section{Results, objective by objective}
+\label{sec:results}
+
+\subsection*{O1. Six models}
+Five of the six are simulated: the four diseased models (Fig.~\ref{fig:location}) and the healthy H2 (Fig.~\ref{fig:h2}). H1 has a new segmentation from its MRA and is being turned into a surface by part of the group.
+
+\subsection*{O2. Simulations with the same settings}
+All four models use the same script and settings. \textbf{Convergence:} every run settles in 80--85 iterations (H2: 104), with all residuals below the target (Fig.~\ref{fig:conv}), and the blood that enters equals the blood that leaves.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_convergence.png}
+\caption{Residual history of the four runs. The dashed line is the convergence target ($10^{-5}$).}
+\label{fig:conv}
+\end{figure*}
+
+\textbf{Did we run the parabolic profile?} Yes, in all four runs. Figure~\ref{fig:profile} plots the velocity Fluent actually received at each inlet face against the distance from the centre: it follows the ideal parabola, twice the mean velocity in the centre and zero at the wall. Points beyond 1 come from inlets that are not perfectly round; the profile still goes to zero at their rim. The mean velocity, and therefore the flow per inlet, is the same as with the old uniform profile. We also ran patient~1 with both profiles on the same mesh: the flow sharing did not change at all and the average WSS dropped only slightly.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_inlet_profiles.png}
+\caption{Inlet velocity used in each run (one dot per inlet face, divided by the mean velocity) against the ideal parabola (black) and the uniform profile of earlier runs (dotted).}
+\label{fig:profile}
+\end{figure*}
+
+\textbf{Where the blood goes.} Patient~2 shares the blood between the front, side and back of the brain close to healthy measurements (Fig.~\ref{fig:split}). Patient~1 sends too little to the back: its basilar artery is only about 2~mm wide where we cut it, and since the inflow is shared by inlet size it receives a small part. Removing the aneurysm does not change the sharing. H2 sends 31\,\% to the front (healthy 24--28\,\%), 41\,\% to the side (healthy about 50\,\%) and 28\,\% to the back (healthy 22--24\,\%); the two A2s take 16 and 15\,\%. Its MRA segmentation keeps few MCA branches (the right MCA ends in a single 1.9~mm outlet), and with 0~Pa outlets the flow follows the outlet sizes. We report this as a limitation rather than forcing the split.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_flow_split_all_sca-removed_20261114.png}
+\caption{Share of the blood going to the front (ACA), side (MCA) and back (PCA) of the brain, five models (H2 hatched). Shaded band = healthy range \citep{Luo2025}.}
+\label{fig:split}
+\end{figure}
+
+\subsection*{O3. Measurements}
+\textbf{WSS on the whole ring} (Fig.~\ref{fig:wss}). The stress is highest along the MCAs and at the junctions of the ring and lowest in the wide carotids and at the basilar tip, in all three anatomies. Patient~1 is the most loaded overall; patient~2 and H2 are similar (average wall WSS 4.2 and 4.3~Pa). The level is close to a recent study of healthy people \citep{Abdelmohsen2026}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_wss_ring_compare_sca-removed_20261114.png}
+\caption{Wall shear stress on the ring, seen from above, for the two patients with the aneurysm removed and the healthy H2 (same colour scale; yellow = high). The long inlet tubes are cut off.}
+\label{fig:wss}
+\end{figure*}
+
+\textbf{Bifurcations} (Fig.~\ref{fig:bif}, Table~\ref{tab:bif}). We use the same five bifurcations in every model. For each one we measure the angle between the daughters (3~mm past the junction) and, on the \emph{apex region} (the wall within 1.5 parent diameters of the point where the flow hits), the mean WSS and that WSS relative to the parent artery upstream. In H2 the right MCA split is outside the model (one outlet only on that side). The angles move by up to about 20$^\circ$ with the measuring distance, so only clear differences matter.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_bifurcation_compare_sca-removed_20261114.png}
+\caption{The five main bifurcations of the patients without their aneurysm (D1\_R, D2\_R) and of the healthy H2: angle, mean WSS on the apex region, and that WSS divided by the WSS of the parent artery (dashed line = same as parent). $*$ = where the aneurysm grew.}
+\label{fig:bif}
+\end{figure*}
+
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\caption{Main bifurcations of the R models (the anatomy before the aneurysm) and of the healthy H2: angle ($^\circ$), mean WSS on the apex region (Pa) and, in brackets, relative to the parent artery. $\star$ = aneurysm site; -- = outside the model.}
+\label{tab:bif}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{D1\_R} & \multicolumn{2}{c}{D2\_R} & \multicolumn{2}{c}{H2 (healthy)} \\
+Bifurcation & angle & WSS (rel.) & angle & WSS (rel.) & angle & WSS (rel.) \\
+\midrule
+ICA end L & 142$^\star$ & 10.2 (0.60)$^\star$ & 113 & 6.0 (0.74) & 139 & 5.3 (1.16) \\
+ICA end R & 137 & 10.5 (0.67) & 136 & 7.2 (0.94) & 150 & 7.3 (1.10) \\
+MCA split L & 102 & 12.7 (1.17) & 50 & 6.7 (0.95) & 91 & 5.5 (1.17) \\
+MCA split R & 133 & 11.9 (0.96) & 132$^\star$ & \textbf{9.2 (1.12)}$^\star$ & -- & -- \\
+Basilar tip & 75 & 4.9 (1.52) & 73 & 2.4 (0.75) & 127 & 3.9 (1.30) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{The flat map} (Fig.~\ref{fig:map}). To compare models with different overall flow, each map shows the WSS divided by that model's own mean wall WSS (red = above the model's average).
+\begin{itemize}
+  \item \textbf{Same pattern in every model:} the carotids and the basilar artery are below the average (wide vessels), and the MCAs, the A segments and the PCAs are above it.
+  \item \textbf{The patients load their MCAs more than H2.} Averaged over each segment, the M1s and M2s carry 1.4--2.1 times the model mean in the patients and 0.9--1.4 times in H2.
+  \item \textbf{Patient~1's aneurysm} maps onto the carotid at the origin of the left posterior communicating artery, not onto the centre of the carotid split. This supports reading it as a side-wall aneurysm.
+  \item \textbf{H2's left PCom carries little shear} (0.3 times the mean), because its P1 now feeds the left PCA directly.
+\end{itemize}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_cow_map_wssnorm_20261114.png}
+\caption{The five models on the standard flat map of the Circle of Willis (template top left; the patient's left is drawn on the right, as seen from above). Each vessel is a strip: along it, the vessel from start to end; across it, the way round the vessel. Colour = WSS relative to the model's mean wall WSS. Red circle = aneurysm site; dotted grey = segment absent in that model (D2 has no left PCom in its source data; H2 has no right M2 in the model). The aneurysm dome itself is not a vessel and is not on the map.}
+\label{fig:map}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig_cow_map_diff_20261114.png}
+\caption{Differences on the flat map, in units of each model's mean WSS. Top: patients with the aneurysm removed minus healthy H2 (red = the patient is more loaded there). Bottom: with minus without the aneurysm in the same patient.}
+\label{fig:diff}
+\end{figure*}
+
+\textbf{Differences on the map} (Fig.~\ref{fig:diff}). Subtracting H2 from the patients (top row) shows the same thing as above: red along the MCAs and near the carotid ends, especially on the aneurysm side. Subtracting the model without the aneurysm from the model with it (bottom row) leaves the map almost white: the aneurysm changes the wall WSS only in the vessels right next to it. In patient~2 the M2 branches beside the aneurysm change most. Point-to-point differences between two different people are noisy, because the strips only roughly line up around the vessel; we read them at the scale of a whole segment.
+
+\subsection*{O4. The aneurysm site compared}
+\textbf{With and without the aneurysm} (Fig.~\ref{fig:closeup}, Fig.~\ref{fig:regionbar}). In both patients the inside of the aneurysm is dark: the blood moves slowly there and barely rubs on the wall. Once the aneurysm is removed, the rebuilt wall at the same spot is bright: the blood now hits it directly. The wall around the aneurysm site carries more stress without the aneurysm than with it, in both patients. This is the direction reported by Guo et al.\ \citep{Guo2023,Gao2022}; our effect is smaller, partly because our ``region'' also includes the nearby arteries.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_aneurysm_closeup.png}
+\caption{Wall shear stress around each aneurysm, same camera with (A) and without (R) the aneurysm. Red line = aneurysm neck; orange line = rebuilt wall. Top: patient~1 (seen from below); bottom: patient~2.}
+\label{fig:closeup}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\columnwidth]{figures/fig_region_wss_simple.png}
+\caption{Average WSS on the wall within 6~mm of the aneurysm, with the aneurysm (red) and with it removed (blue).}
+\label{fig:regionbar}
+\end{figure}
+
+\textbf{Against the other bifurcations of the same patient} (Table~\ref{tab:bif}). In patient~2 the aneurysm site, once the aneurysm is removed, is the most loaded of the five main bifurcations, and it is also much wider than the same split on the other side. Both agree with Guo et al., who found wider bifurcations and higher stress where aneurysms form \citep{Guo2023}. In patient~1 the aneurysm site does not stand out: all its ICA and MCA bifurcations carry similar, fairly high stress, and its aneurysm sits beside the junction rather than at its centre. Guo et al.\ also found that aneurysms usually lean towards the daughter branch with the smaller angle; in our two patients the aneurysm points the other way, towards the branch with the larger angle. With two patients and angles that move with the measuring distance, we cannot say more.
+
+\textbf{Against the healthy model} (Fig.~\ref{fig:bif}, Table~\ref{tab:bif}, Fig.~\ref{fig:scatter}). Absolute WSS depends on how much blood each vessel carries, which differs between people and between our flow splits, so we look mostly at the WSS relative to the parent artery and at the angle.
+\begin{itemize}
+  \item \textbf{Patient~2 (MCA split):} the aneurysm site is much wider than H2's left MCA split (132$^\circ$ vs 91$^\circ$) and carries more WSS (9.2 vs 5.5~Pa). Relative to the parent artery both are loaded above 1 (1.12 and 1.17), so on that measure the healthy split is loaded about as much. The wide angle stands out more than the stress, in line with the wider bifurcations at aneurysm sites reported by Guo et al.\ \citep{Guo2023}.
+  \item \textbf{Patient~1 (ICA end):} the aneurysm site does not look like a hot spot next to H2. Its WSS is higher in absolute terms (10.2 vs 5.3~Pa; patient~1 is loaded everywhere), but relative to the parent artery it is lower (0.60 vs 1.16), and the angles are similar (142$^\circ$ vs 139$^\circ$). In Fig.~\ref{fig:scatter} it is the least loaded carotid end of all models. This fits the flat map: the aneurysm sits beside the junction, at the origin of the communicating artery, more like a side-wall aneurysm.
+  \item \textbf{Basilar tip:} with the extra vessels removed, H2's basilar tip is a normal split into the two P1s (56 and 44\,\% of the basilar flow). It is wider than the patients' (127$^\circ$ vs about 75$^\circ$) and, relative to its parent, loaded between them (1.30, against 1.52 and 0.75). No aneurysm grew there in our patients, so it is only a reference.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_bifurcation_scatter_20261114.png}
+\caption{Every main bifurcation of every model: angle against WSS on the apex region relative to the parent artery. Filled = R models and H2; hollow = A models; large markers = aneurysm sites.}
+\label{fig:scatter}
+\end{figure}
+
+\textbf{Shape against load} (Fig.~\ref{fig:scatter}). Wide bifurcations are not automatically loaded: the points do not line up. Patient~2's aneurysm site is one of the widest and above 1, while patient~1's is equally wide but the lowest of all. With one healthy model these are observations, not a test. H1 will give a second healthy reference.
+
+\section{Issues and limitations}
+\label{sec:issues}
+\subsection*{Found and fixed}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Bad first meshes} from tiny, flat triangles and crossing faces in our own surfaces; we now clean and evenly remesh every surface first.
+  \item \textbf{No wall layers at first}; Fluent Meshing now adds three by script.
+  \item \textbf{A missing artery in patient~2}: our cutting script had closed one of the two arteries to the front of the brain. Reopened; patient~2's blood sharing is now realistic.
+  \item \textbf{A dented outlet in patient~1} caused by the automatic repair of crossing faces; we now repair only the faulty faces.
+  \item \textbf{Inlet profile}: changed from uniform to parabolic (Fig.~\ref{fig:profile}).
+  \item \textbf{Healthy model geometry:} a closed MCA branch, the two A2s merged into one outlet (seen on the flat map, where H2 had no separate anterior communicating artery), and a thin vessel fused to the PCA that the angle script took for a P1. All three were checked against the segmentation, corrected, remeshed and run again.
+  \item \textbf{Scripts:} wrong zone types, a lost run, a slightly low inflow, old log files not overwritten, two jobs fighting over the single licence. All corrected before keeping results.
+\end{enumerate}
+
+\subsection*{Still open}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \issue{Mesh quality:} only one mesh (D1\_R) reaches our target; the worst cells are where vessels almost touch.
+  \item \issue{No mesh test yet:} until we check that a finer mesh gives the same answer, only comparisons between models meshed the same way are fair.
+  \item \issue{Patient~1's small basilar artery:} too little blood to the back of the brain; we kept the cut and the sharing by inlet size on purpose.
+  \item \issue{0~Pa at every outlet:} kept for now; the sharing between brain regions is only approximate \citep{Vikstrom2024}.
+  \item \issue{Angles depend on the measuring distance} (up to about 20$^\circ$), and the aneurysm ``region'' is a sphere that also includes nearby arteries.
+  \item \issue{Steady flow and rigid walls;} the removed aneurysm is a guess; outlet names and left/right are given by position.
+  \item \issue{One healthy model so far,} and H2's middle cerebral arteries get 41\,\% of the blood instead of about 50\,\% (few MCA branches in its MRA segmentation); its right MCA split is outside the model. Two patients are not enough for a general conclusion.
+  \item \issue{Flat map:} the strips of two people line up only roughly around the vessel, so differences are read per segment; D2 has no left PCom and H2 no right M2s, so those segments cannot be compared.
+  \item \issue{Different sources and processing:} the patients come from IntrA, H2 from MRA, and H2 needed hand edits and calibre smoothing that the patients did not; smoothing and cut positions can look like a healthy-versus-diseased difference.
+\end{enumerate}
+
+\section{Questions for the supervisor}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Mesh quality:} only one mesh reaches 0.1 under 500k cells. Is a lower value acceptable if the worst cells are few and away from the aneurysm?
+  \item \textbf{Mesh test:} is a three-level refinement of one model enough for the course?
+  \item \textbf{Inflow sharing:} should we keep sharing by inlet size (patient~1 gets little blood at the back) or use fixed shares from healthy measurements?
+  \item \textbf{Angles:} is our centreline angle (2--4~mm past the junction) a reasonable definition, or should we follow a specific paper's method?
+  \item \textbf{Healthy controls:} H2's segmentation has few MCA branches, so its MCAs get less blood than expected. Is reporting this as a limitation enough, or should we prescribe the outlet flow split in all models?
+\end{enumerate}
+
+\section{Next steps}
+\begin{enumerate}[leftmargin=1.5em]
+  \item Mesh test on one model.
+  \item WSS at the exact aneurysm spot (the rebuilt patch) instead of a sphere.
+  \item Finish and simulate H1, measure the same five bifurcations and add it to the flat map.
+  \item Streamlines at the two aneurysm sites, with and without the aneurysm, to show how the jet hits the wall.
+\end{enumerate}
+
+\appendix
+\section{The numbers}
+\begin{table}[h]
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\caption{Values of the current runs (patients 01/11/2026, H2 14/11/2026). Cells as written by Fluent Meshing; quality = minimum orthogonal quality after conversion to polyhedra (target 0.1); WSS in Pa; region = wall within 6~mm of the aneurysm; $^\dagger$ tetrahedra, not converted.}
+\label{tab:numbers}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Model & Cells & Quality & Iter. & WSS mean & Region WSS & Front / side / back (\%) \\
+\midrule
+D1\_A & 413\,901 & 0.022 & 85 & 5.3 & 9.1 & 25 / 63 / 12 \\
+D1\_R & 413\,693 & 0.100 & 84 & 5.3 & 10.4 & 25 / 63 / 12 \\
+D2\_A & 432\,785 & 0.004 & 81 & 4.2 & 7.0 & 21 / 52 / 27 \\
+D2\_R & 420\,176 & 0.003 & 80 & 4.2 & 8.5 & 21 / 52 / 27 \\
+H2 & 213\,497 & 0.11$^\dagger$ & 104 & 4.3 & & 31 / 41 / 28 \\
+\midrule
+Healthy & & & & 3.8~\citep{Abdelmohsen2026} & & 24--28 / 50--52 / 22--24 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\FloatBarrier
+\bibliography{references}
+
+\end{document}
