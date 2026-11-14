@@ -30,3 +30,9 @@ Needed before CFD: open the basilar inlet; crop the branches at 45 mm path lengt
 - Landmarks `H1_landmarks_20261107.json`. The basilar inlet sits above the vertebral junction; `make_cfd_surface.py` now drops what lies beyond a stump placed inside a vessel.
 - **Still to do:** run `make_cfd_surface.py` (over 10 min on this mesh), then the round-4 meshing chain. Check the thin PCAs (r 0.7-0.9 mm) and the right ICA, which runs near the midline at the skull base.
 - The 20261106 landmarks and the candidate bundle are superseded.
+
+## Attempted CFD surface generation, 14/11/2026
+- Ran `make_cfd_surface.py` on the MRA STL with the 07/11 landmarks. The graph stage found the three inlets and only **two outlet candidates** after pruning/cropping; this is not enough evidence for a representative CoW simulation.
+- The script proceeded to surface cleanup, but on this machine the ray-cast/final cleanup exceeded 2,200 CPU seconds without writing the final STL or openings JSON. It was stopped. No CFD-ready surface or volume mesh was produced.
+- `make_cfd_surface.py` now uses 1,000-face ray batches to limit peak memory. This reduced observed memory use compared with the first attempt, but did not make the full cleanup finish in a practical time here.
+- Next: inspect the two-outlet result against the MRA and landmarks, then adjust the segmentation/cleanup or use a compute environment that can finish the full validation. Do not start Fluent from the incomplete output.

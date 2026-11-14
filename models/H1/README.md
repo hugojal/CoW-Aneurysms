@@ -4,13 +4,13 @@ healthy volunteer 1 (MRA, 68 y), CASILab/UNC. State **H** (H healthy, A with ane
 
 | Step | Commit message starts with | Status | Files |
 |---|---|---|---|
-| segmentation | `H1 segmentation:` | todo | `0_input/` |
-| surface-clean | `H1 surface-clean:` | candidate source mesh received; provenance/geometry review pending | `1_surface/cow_meshing_candidate_20261106/CoW_patient_68years.stl` |
-| surface-remesh | `H1 surface-remesh:` | candidate cut and intermediates received; **not CFD-ready** (open caps, common frame, named zones and validation pending) | `1_surface/cow_meshing_candidate_20261106/` |
+| segmentation | `H1 segmentation:` | MRA segmentation generated 07/11; surface generation/validation pending | `data/healthy/` (git-ignored), settings in `H1_segmentation-mra_20261107_info.json` |
+| surface-clean | `H1 surface-clean:` | 06/11 supplied candidate bundle superseded; MRA segmentation is the active source | `1_surface/` |
+| surface-remesh | `H1 surface-remesh:` | pending; 06/11 candidate bundle is not CFD-ready and is superseded | `1_surface/` |
 | volume-mesh | `H1 volume-mesh:` | todo | `2_volume-mesh/` |
 | fluent-setup | `H1 fluent-setup:` | todo | `3_fluent-setup/` |
 | results | `H1 results:` | todo | `4_results/` |
 
-The supplied H1 processing bundle is kept together in `1_surface/cow_meshing_candidate_20261106/`, as received. It contains the source STL, centerlines, remeshed and cut surfaces, and the four scripts. The candidate is not a validated surface-remesh step: the cut-generation script explicitly leaves openings uncapped. See the bundle README before continuing.
+The 06/11 processing bundle and its diagnostics are kept together in `1_surface/cow_meshing_candidate_20261106/`; this bundle is superseded by the MRA segmentation generated on 07/11. Its centerlines and cut/remesh fail validation, and the attempted MeshFix repair was rejected because it removes substantial geometry. An attempt to generate the active MRA surface on 14/11 found only two outlet candidates and did not finish final cleanup after more than 2,200 CPU seconds. No validated surface, volume mesh, or H1 simulation is ready yet. See `1_surface/NOTES.md` and the bundle README.
 
 File names for accepted pipeline outputs are `<MODEL>_<step>_<variant>_<date>.<ext>`; the step in the name is the last step applied. Rules: [docs/09](../../docs/09-repo-workflow.md).

@@ -1,0 +1,108 @@
+{
+  "model": "H1",
+  "date": "20261114",
+  "source_surface": {
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "points": 15153,
+    "triangles": 30346,
+    "volume_mm3": 2434.171736501855,
+    "components": 1
+  },
+  "remeshed_candidate": {
+    "boundary_edges": 0,
+    "nonmanifold_edges": 40,
+    "points": 33535,
+    "triangles": 67110,
+    "volume_mm3": 2350.8074968146493,
+    "components": 1
+  },
+  "cut_open_candidate": {
+    "boundary_edges": 218,
+    "nonmanifold_edges": 34,
+    "points": 32901,
+    "triangles": 65634,
+    "volume_mm3": 2260.52210484244,
+    "components": 1
+  },
+  "meshfix_test_from": "2_remeshed.vtp",
+  "meshfix_test_topology": {
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "points": 31103,
+    "triangles": 62230,
+    "volume_mm3": 2360.5466442849083,
+    "components": 1
+  },
+  "meshfix_test_vs_source_volume_change_percent": -3.025,
+  "meshfix_source_to_output_deviation_mm": {
+    "p95": 10.588,
+    "p99": 27.256,
+    "maximum": 30.612,
+    "source_points_over_0_5mm": 2421
+  },
+  "meshfix_output_to_source_deviation_mm": {
+    "p95": 0.0,
+    "p99": 0.0,
+    "maximum": 0.0
+  },
+  "centerline_path_count": 9,
+  "degenerate_centerline_paths_lt_5mm": 7,
+  "centerline_paths": [
+    {
+      "points": 4,
+      "length_mm": 0.5331,
+      "end_distance_mm": 0.4389,
+      "degenerate_lt_5mm": true
+    },
+    {
+      "points": 726,
+      "length_mm": 139.0698,
+      "end_distance_mm": 34.4668,
+      "degenerate_lt_5mm": false
+    },
+    {
+      "points": 688,
+      "length_mm": 141.6218,
+      "end_distance_mm": 75.9267,
+      "degenerate_lt_5mm": false
+    },
+    {
+      "points": 3,
+      "length_mm": 0.1796,
+      "end_distance_mm": 0.1774,
+      "degenerate_lt_5mm": true
+    },
+    {
+      "points": 3,
+      "length_mm": 0.1796,
+      "end_distance_mm": 0.1774,
+      "degenerate_lt_5mm": true
+    },
+    {
+      "points": 4,
+      "length_mm": 0.2534,
+      "end_distance_mm": 0.1972,
+      "degenerate_lt_5mm": true
+    },
+    {
+      "points": 4,
+      "length_mm": 0.2534,
+      "end_distance_mm": 0.1972,
+      "degenerate_lt_5mm": true
+    },
+    {
+      "points": 2,
+      "length_mm": 0.1046,
+      "end_distance_mm": 0.1046,
+      "degenerate_lt_5mm": true
+    },
+    {
+      "points": 4,
+      "length_mm": 0.2534,
+      "end_distance_mm": 0.1972,
+      "degenerate_lt_5mm": true
+    }
+  ],
+  "status": "MeshFix test rejected: although topology closes, it removes substantial geometry; do not use the MeshFix STL"
+}

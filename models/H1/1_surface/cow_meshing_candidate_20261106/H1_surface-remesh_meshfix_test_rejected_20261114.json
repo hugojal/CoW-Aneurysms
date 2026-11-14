@@ -1,0 +1,24 @@
+{
+  "input": "2_remeshed.vtp",
+  "output": "H1_surface-remesh_meshfix_test_rejected_20261114.stl",
+  "topology_after_meshfix": {
+    "components": 1,
+    "triangles": 62230,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "volume_mm3": 2360.5466
+  },
+  "source_to_output_surface_deviation_mm": {
+    "p95": 10.588,
+    "p99": 27.256,
+    "maximum": 30.612,
+    "source_points_over_0_5mm": 2421
+  },
+  "output_to_source_surface_deviation_mm": {
+    "p95": 0.0,
+    "p99": 0.0,
+    "maximum": 0.0
+  },
+  "decision": "REJECTED",
+  "reason": "MeshFix closes topology by deleting substantial geometry; this is not an acceptable CFD surface."
+}

@@ -128,8 +128,11 @@ def sheet_faces(M, tmin, min_faces=6):
     from each face, below tmin mm. Isolated thin faces (fewer than min_faces connected) are ignored."""
     o = M.triangles_center - 1e-3 * M.face_normals
     th = np.full(len(M.faces), np.inf)
-    for s in range(0, len(o), 20000):
-        sl = slice(s, s + 20000)
+    # Keep ray batches small: trimesh's Rtree broad phase can allocate a very
+    # large candidate array for dense vascular surfaces on Windows.
+    batch = 1000
+    for s in range(0, len(o), batch):
+        sl = slice(s, s + batch)
         loc, ri, _ = M.ray.intersects_location(o[sl], -M.face_normals[sl], multiple_hits=False)
         th[s + ri] = np.linalg.norm(loc - o[sl][ri], axis=1)
     thin = th < tmin
@@ -228,8 +231,9 @@ def thin_or_gap_faces(M, tmin=0.6, gmin=0.3):
     out = np.zeros(len(M.faces), bool)
     for sgn, lim in ((-1.0, tmin), (1.0, gmin)):
         o = M.triangles_center + sgn * 1e-3 * M.face_normals; d = sgn * M.face_normals
-        for s in range(0, len(o), 20000):
-            sl = slice(s, s + 20000)
+        batch = 1000
+        for s in range(0, len(o), batch):
+            sl = slice(s, s + batch)
             loc, ri, _ = M.ray.intersects_location(o[sl], d[sl], multiple_hits=False)
             out[s + ri[np.linalg.norm(loc - o[sl][ri], axis=1) < lim]] = True
     return out
