@@ -6,6 +6,6 @@
 - the supplied candidates of 29/10;
 - the first and the cleaned scripted surfaces of 06/11 and their meshes;
 - the team's two hand edits of 12/11 and the fixed and smoothed versions.
-- the 12/11 CFD surface (6 outlets), its mesh and its run (summary, transcript, results; `3_fluent-setup/`, `4_results/`, `results-comparison/`), superseded on 13/11 when MCA_L_2 was restored.
+- the 12/11 CFD surface (6 outlets), its mesh and its run (summary, transcript, results; `3_fluent-setup/`, `4_results/`, `results-comparison/`), superseded on 13/11 when MCA_L_2 was restored; and the 13/11 surface, mesh and run (fused A2 outlet), superseded on 14/11.
 
 The current files are in `models/H2/` (README there). Do not use these for CFD.

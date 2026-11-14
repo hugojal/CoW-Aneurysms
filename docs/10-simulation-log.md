@@ -15,6 +15,15 @@ What was meshed and simulated, which runs are valid, and every problem found on 
 
 ## Incidents
 
+### I-16 (14/11/2026): H2's two A2s fused into one outlet, split, remeshed and run again
+- **Found with the 2D CoW map** (no separate AComm in H2) and checked against the segmentation (`models/H2/1_surface/H2_anterior-check_20261114.png`):
+  - Since the clean-up of 06/11, one A2 had drained into a thin anterior-inferior branch (ACA_2, 1.4 mm).
+  - The other A2 ended in a 3.0 mm outlet (ACA_1) that also held the fused continuation of the first.
+- **Fix:** `tools/healthy-surface/recut_region.py` cut both A2s 25 mm anterior of the ring centre, where they are still apart, each with its own 3 D extension. Then `smooth_rebuild.py` was run and the model remeshed: 226,073 cells, quality 0.11.
+- **Run:** converged in 107 iterations. Outlet split ACA / MCA / PCA 31.5 / 40.4 / 28.1 %; the two A2s take 15.8 and 15.7 %.
+- **Effect:** the ICA-end angles changed by 9-16 deg; the WSS at the bifurcations changed by less than 1 Pa.
+- The 13/11 files were moved to `archive/superseded/H2/`.
+
 ### I-15 (13/11/2026): H2 second left M2 restored, remeshed and run again
 - **Problem:** the 12/11 run sent 33 % of the flow to the MCAs (D1/D2 52-63 %, healthy about 50 %). The second left M2 had been closed when the surface was made, and its distal part was 25 % narrower than in the segmentation.
 - **Fix:**
@@ -136,7 +145,8 @@ D2: the aneurysm MCA split is much wider than the other MCA split and, without t
 | D1_R | 413,693 / 495,030 | **0.1001** | 84 | 5.33 / 79.1 | 10.42 / 31.8 | 25.3 / 62.7 / 12.0 |
 | D2_A | 432,785 / 514,543 | 0.0039 | 81 | 4.19 / 69.9 | 7.00 / 25.1 | **21.0** / 51.7 / 27.3 |
 | D2_R | 420,176 / 506,608 | 0.0032 | 80 | 4.21 / 71.8 | 8.45 / 26.6 | **20.7** / 52.1 / 27.2 |
-| H2 (13/11, MCA_L_2 restored) | 234,980 tetrahedra (no poly) | **0.113** | 104 | 4.37 / 35.0 | – | 27.9 / **42.6** / 29.5 |
+| H2 (14/11, A2s split) | 226,073 tetrahedra (no poly) | **0.11** | 107 | 4.21 / 41.6 | – | 31.5 / **40.4** / 28.1 |
+| H2 (13/11, superseded) | 234,980 tetrahedra (no poly) | 0.113 | 104 | 4.37 / 35.0 | – | 27.9 / 42.6 / 29.5 |
 | H2 (12/11, superseded) | 240,649 tetrahedra (no poly) | 0.104 | 106 | 4.69 / 56.3 | – | 32.9 / 33.2 / 33.9 |
 
 **H2 (run 13/11/2026, same set-up, on tetrahedra, MCA_L_2 restored, I-15):**

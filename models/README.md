@@ -34,7 +34,7 @@ Steps (same words as in the commit messages, [docs/09](../docs/09-repo-workflow.
 | D2_A | done | – | **done** | round 4 (3 prism layers, about 0.5 M cells) | round 4 run 01/11 (preliminary) | figures |
 | D2_R | – | script fill | **done** | round 4 (3 prism layers, about 0.5 M cells) | round 4 run 01/11 (preliminary) | figures |
 | H1 | supplied surface not usable (ribbons); new segmentation needed | – | blocked | todo | todo | todo |
-| H2 | done by script | – | **done** (`*_20261113`, hand edits + smooth rebuild + MCA_L_2 restored) | **done** (235k tetrahedra, quality 0.113, no poly) | run 13/11 (preliminary; MCA 43 %) | metrics (ICA ends, left MCA bifurcation, basilar tip) |
+| H2 | done by script | – | **done** (`*_20261114`, hand edits + smooth rebuild + MCA_L_2 restored + A2s split) | **done** (226k tetrahedra, quality 0.11, no poly) | run 14/11 (preliminary; MCA 40 %) | metrics (ICA ends, left MCA bifurcation, basilar tip) |
 
 Next for the diseased models: **volume-mesh** in Fluent Meshing ([docs/07](../docs/07-meshing-and-fluent-brief.md)).
 
