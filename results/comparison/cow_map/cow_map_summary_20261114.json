@@ -294,27 +294,27 @@
     "mean_d_mm": 4.87
    },
    "ICA_R": {
-    "length_mm": 71.6,
-    "mean_d_mm": 4.87
+    "length_mm": 71.3,
+    "mean_d_mm": 4.84
    },
    "BA": {
-    "length_mm": 25.6,
-    "mean_d_mm": 3.5
+    "length_mm": 26.8,
+    "mean_d_mm": 3.45
    },
    "M1_L": {
-    "length_mm": 11.4,
-    "mean_d_mm": 3.23
+    "length_mm": 11.3,
+    "mean_d_mm": 3.06
    },
    "M2_L_1": {
-    "length_mm": 32.4,
+    "length_mm": 32.1,
     "mean_d_mm": 2.24
    },
    "M2_L_2": {
     "length_mm": 19.5,
-    "mean_d_mm": 2.24
+    "mean_d_mm": 2.4
    },
    "M1_R": {
-    "length_mm": 36.9,
+    "length_mm": 36.5,
     "mean_d_mm": 2.94
    },
    "A_L": {
@@ -323,31 +323,31 @@
    },
    "A_R": {
     "length_mm": 32.2,
-    "mean_d_mm": 2.55
+    "mean_d_mm": 2.62
    },
    "P_L": {
-    "length_mm": 36.0,
-    "mean_d_mm": 2.16
+    "length_mm": 35.6,
+    "mean_d_mm": 2.4
    },
    "P_R": {
-    "length_mm": 33.4,
-    "mean_d_mm": 1.9
+    "length_mm": 35.3,
+    "mean_d_mm": 2.47
    },
    "AComm": {
-    "length_mm": 0.5,
-    "mean_d_mm": 3.34
+    "length_mm": 0.6,
+    "mean_d_mm": 3.26
    },
    "PCom_L": {
-    "length_mm": 15.0,
+    "length_mm": 10.0,
     "mean_d_mm": 1.8
    },
    "PCom_R": {
-    "length_mm": 23.0,
-    "mean_d_mm": 2.4
+    "length_mm": 10.0,
+    "mean_d_mm": 1.9
    }
   },
-  "mean_wss": 5.379128456115723,
+  "mean_wss": 5.576754570007324,
   "site": null,
-  "frac_mapped": 0.9613214490146373
+  "frac_mapped": 0.9688318491356731
  }
 }
