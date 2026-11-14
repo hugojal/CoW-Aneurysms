@@ -1,0 +1,13 @@
+{
+  "model": "H2",
+  "input": "H2_surface-remesh_sca-removed_20261114.stl",
+  "input_volume_mL": 4.594014691187555,
+  "self_intersecting_faces_before_local_repair": 0,
+  "self_intersections_after": 0,
+  "faces": 67596,
+  "watertight": true,
+  "volume_mL": 4.587661726603662,
+  "triangles_quality_below_0_1": 0,
+  "min_triangle_quality": 0.5716847668094216,
+  "tetrahedra": 240792
+}

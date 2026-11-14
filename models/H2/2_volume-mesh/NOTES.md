@@ -1,4 +1,10 @@
-# H2 volume mesh — current: `H2_volume-mesh_fluent-meshing-3layers_20261114.msh.h5`
+# H2 volume mesh — current: `H2_volume-mesh_fluent-meshing-3layers_sca-removed_20261114.msh.h5`
+
+**14/11/2026 (later)**, from `../1_surface/H2_surface-remesh_sca-removed_20261114.stl`, same chain:
+- Caps within 0.1-1.8 % of the JSON.
+- **Fluent Meshing:** 213,497 cells, minimum orthogonal quality 0.11. Run on tetrahedra.
+
+## 14/11/2026, A2s split (superseded the same day)
 
 **14/11/2026**, from `../1_surface/H2_surface-remesh_20261114.stl` (A2s split), same chain:
 - Gmsh: no self-intersections; minimum triangle quality 0.32.
