@@ -5,7 +5,8 @@ skeleton nodes, plus `--rings` rings around them, are deleted. Each of the holes
 closed (pymeshlab, refined to 0.4 mm), the new vertices are faired, and the patch and 1 mm around it get a light
 Taubin smoothing.
 
-    python cut_bridge.py <in.stl> <out.stl> --at X Y Z [--at X Y Z ...] [--rings 2]
+    python cut_bridge.py <in.stl> <out.stl> --at X Y Z [--at X Y Z ...] [--rings 2] [--allow-end]
+--allow-end: the link may also end free (a dead-end vessel, e.g. a non-CoW branch to remove; H2 SCAs, 14/11/2026).
 Check afterwards that the link is gone (skeleton loops) and that no other vessel was touched.
 """
 import argparse, sys
@@ -26,6 +27,7 @@ def main():
     ap.add_argument("stl"); ap.add_argument("out")
     ap.add_argument("--at", type=float, nargs=3, action="append", required=True)
     ap.add_argument("--rings", type=int, default=2)
+    ap.add_argument("--allow-end", action="store_true", help="also links with a free end (remove a dead-end vessel)")
     a = ap.parse_args()
     M = trimesh.load(a.stl, force="mesh")
     pts, rad, G = skeleton_mesh(M, 0.25)
@@ -35,11 +37,11 @@ def main():
         p = np.array(p)
         best = None
         for u, v, e in reduced(G).edges(data=True):
-            if G.degree(u) < 3 or G.degree(v) < 3: continue        # a bridge joins two junctions
+            if not a.allow_end and (G.degree(u) < 3 or G.degree(v) < 3): continue   # a bridge joins two junctions
             d = np.linalg.norm(pts[e["path"]] - p, axis=1).min()
             if best is None or d < best[0]: best = (d, u, v, e)
         d, u, v, e = best
-        inner = [n for n in e["path"] if n not in (u, v)]
+        inner = [n for n in e["path"] if n not in (u, v) or G.degree(n) == 1]
         print(f"bridge near {p}: {pts[u].round(1)} - {pts[v].round(1)}, length {e['L']:.1f} mm, mean radius "
               f"{rad[e['path']].mean():.2f} mm, {d:.1f} mm from the given point")
         nm = np.zeros(len(pts), bool); nm[inner] = True

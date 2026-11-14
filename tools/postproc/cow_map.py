@@ -44,7 +44,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools/healthy-surface")); sys.path.insert(0, str(REPO / "tools/surface-remesh"))
 from fill_dents import skeleton_mesh  # noqa: E402
 
-DT, HT = "preliminary-round4_20261101", "preliminary-round4_20261114"
+DT, HT = "preliminary-round4_20261101", "preliminary-round4_sca-removed_20261114"
 MODELS = {
     "D1_A": dict(stl="models/D1_A/1_surface/D1_A_surface-remesh_20261020.stl", op="models/D1_A/1_surface/D1_A_openings_20261020.json",
                  bif="models/D1_A/4_results/D1_A_results_bifurcation-angles_20261101.json", tag=DT, roi="results/comparison/roi_metrics_" + DT + ".json"),
@@ -54,8 +54,8 @@ MODELS = {
                  bif="models/D2_A/4_results/D2_A_results_bifurcation-angles_20261101.json", tag=DT, roi="results/comparison/roi_metrics_" + DT + ".json"),
     "D2_R": dict(stl="models/D2_R/1_surface/D2_R_surface-remesh_script-fill_aca2-open_20261101.stl", op="models/D2_R/1_surface/D2_R_openings_aca2-open_20261101.json",
                  bif="models/D2_R/4_results/D2_R_results_bifurcation-angles_20261101.json", tag=DT, roi="results/comparison/roi_metrics_" + DT + ".json"),
-    "H2": dict(stl="models/H2/1_surface/H2_surface-remesh_20261114.stl", op="models/H2/1_surface/H2_openings_20261114.json",
-               bif="models/H2/4_results/H2_results_bifurcation-angles_20261114.json", tag=HT, roi="results/comparison/roi_metrics_H2_" + HT + ".json"),
+    "H2": dict(stl="models/H2/1_surface/H2_surface-remesh_sca-removed_20261114.stl", op="models/H2/1_surface/H2_openings_sca-removed_20261114.json",
+               bif="models/H2/4_results/H2_results_bifurcation-angles_sca-removed_20261114.json", tag=HT, roi="results/comparison/roi_metrics_H2_" + HT + ".json"),
 }
 SITE = {"D1": ("models/D1_A/1_surface/D1_A_openings_20261020.json", "ICA terminus L"),
         "D2": ("models/D2_A/1_surface/D2_A_openings_aca2-open_20261101.json", "MCA bifurcation R")}
