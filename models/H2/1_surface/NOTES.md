@@ -1,4 +1,12 @@
-# H2 surface — current: `H2_surface-remesh_20261114.stl` + `H2_openings_20261114.json`
+# H2 surface — current: `H2_surface-remesh_sca-removed_20261114.stl` + `H2_openings_sca-removed_20261114.json`
+
+**14/11/2026 (later): thin vessels beside the P1s removed** (probably the superior cerebellar arteries; not part of the standard CoW). On the right the vessel was fused to the P2; on the left it was the closed stub separated by the team.
+- `cut_bridge.py --allow-end --at -9.5 12.5 -1.25 --at -17.0 17.75 6.25 --at 6.25 10.75 -0.5` (right vessel, right dead-end twig, left stub), then `smooth_rebuild.py` (same options).
+- **Checks:** 68,090 faces, 4.59 mL, watertight, one piece, no self-intersections. The narrowest gap is 0.84 mm (between the A2s); the posterior gaps of 0.59-0.65 mm are gone. The posterior is basilar, two P1s, the PComs and the P2s only.
+- **Openings (mm²):** BA 8.88, ICA_L 16.84, ICA_R 20.18, ACA_1 3.04, ACA_2 2.87, MCA_L_1 2.61, MCA_L_2 2.63, MCA_R_1 2.86, PCA_L 2.74, PCA_R 3.98.
+- The A2-split surface of earlier on 14/11 is in `archive/superseded/H2/1_surface/` (same date, no variant).
+
+## 14/11/2026, A2s split (superseded the same day)
 
 **14/11/2026: the two A2s split into their own outlets** (see the anterior check at the end of this file).
 - `recut_region.py --box -6 12 -60 -25 -12 25 --outlet outlet_ACA_1 3.2 -25 5.5 0.161 -0.966 0.258 2.05 --outlet outlet_ACA_2 1.0 -25 3.1 0.033 -0.917 0.397 2.05`, then `smooth_rebuild.py` (same options as before).

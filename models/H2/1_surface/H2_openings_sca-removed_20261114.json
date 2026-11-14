@@ -1,0 +1,314 @@
+{
+  "case": "H2",
+  "source": "models/H2/0_input/H2_segmentation_binary_20261029.stl",
+  "units": "mm",
+  "frame": "ring frame: origin = centroid of both ICA termini and basilar tip; ring plane = x-y; +x towards the ICA terminus with larger source x; +z superior (inlets below); +y = z cross x (posterior, basilar tip at +y). Right-handed. L/R labels assume +x = patient left (unverified, as for D1/D2).",
+  "faces": 68090,
+  "vertices": 34045,
+  "watertight": true,
+  "volume_mL": 4.594,
+  "surface_area_mm2": 5011.2,
+  "mean_edge_mm": 0.416,
+  "small_holes_closed_flat": 36,
+  "openings": [
+    {
+      "name": "inlet_BA",
+      "type": "inlet",
+      "centre_mm": [
+        2.264,
+        38.487,
+        -16.965
+      ],
+      "outward_normal": [
+        0.0879,
+        0.8574,
+        -0.5071
+      ],
+      "equivalent_diameter_mm": 3.362,
+      "area_mm2": 8.876,
+      "straight_extension_mm": 16.7,
+      "cap_faces": 63,
+      "cap_area_check_mm2": 9.377
+    },
+    {
+      "name": "inlet_ICA_L",
+      "type": "inlet",
+      "centre_mm": [
+        43.322,
+        38.442,
+        -4.087
+      ],
+      "outward_normal": [
+        0.7618,
+        0.5809,
+        0.2868
+      ],
+      "equivalent_diameter_mm": 4.631,
+      "area_mm2": 16.843,
+      "straight_extension_mm": 22.3,
+      "cap_faces": 87,
+      "cap_area_check_mm2": 16.445
+    },
+    {
+      "name": "inlet_ICA_R",
+      "type": "inlet",
+      "centre_mm": [
+        -50.646,
+        29.322,
+        -5.255
+      ],
+      "outward_normal": [
+        -0.897,
+        0.334,
+        0.2896
+      ],
+      "equivalent_diameter_mm": 5.068,
+      "area_mm2": 20.176,
+      "straight_extension_mm": 25.0,
+      "cap_faces": 90,
+      "cap_area_check_mm2": 20.496
+    },
+    {
+      "name": "outlet_MCA_L_1",
+      "type": "outlet",
+      "centre_mm": [
+        41.879,
+        7.228,
+        11.957
+      ],
+      "outward_normal": [
+        0.3986,
+        0.6461,
+        0.6509
+      ],
+      "equivalent_diameter_mm": 1.825,
+      "area_mm2": 2.615,
+      "straight_extension_mm": 5.5,
+      "cap_faces": 38,
+      "cap_area_check_mm2": 2.921
+    },
+    {
+      "name": "outlet_MCA_R_1",
+      "type": "outlet",
+      "centre_mm": [
+        -39.366,
+        -7.44,
+        9.116
+      ],
+      "outward_normal": [
+        -0.2828,
+        0.276,
+        0.9186
+      ],
+      "equivalent_diameter_mm": 1.909,
+      "area_mm2": 2.862,
+      "straight_extension_mm": 5.3,
+      "cap_faces": 42,
+      "cap_area_check_mm2": 2.934
+    },
+    {
+      "name": "outlet_PCA_L_1",
+      "type": "outlet",
+      "centre_mm": [
+        15.87,
+        24.025,
+        23.623
+      ],
+      "outward_normal": [
+        -0.0585,
+        0.3631,
+        0.9299
+      ],
+      "equivalent_diameter_mm": 1.868,
+      "area_mm2": 2.742,
+      "straight_extension_mm": 5.7,
+      "cap_faces": 41,
+      "cap_area_check_mm2": 3.022
+    },
+    {
+      "name": "outlet_PCA_R_1",
+      "type": "outlet",
+      "centre_mm": [
+        -17.695,
+        20.097,
+        24.402
+      ],
+      "outward_normal": [
+        0.0609,
+        0.1775,
+        0.9822
+      ],
+      "equivalent_diameter_mm": 2.252,
+      "area_mm2": 3.984,
+      "straight_extension_mm": 6.9,
+      "cap_faces": 47,
+      "cap_area_check_mm2": 4.502
+    },
+    {
+      "name": "outlet_MCA_L_2",
+      "type": "outlet",
+      "centre_mm": [
+        47.416,
+        -13.109,
+        3.385
+      ],
+      "outward_normal": [
+        0.9496,
+        -0.3123,
+        0.0267
+      ],
+      "equivalent_diameter_mm": 1.831,
+      "area_mm2": 2.633,
+      "straight_extension_mm": 5.7,
+      "restored_from_segmentation": {
+        "start": [
+          30.0,
+          -9.3,
+          -1.8
+        ],
+        "cut": [
+          42.4,
+          -11.3,
+          3.4
+        ],
+        "centreline_mm": 13.8
+      }
+    },
+    {
+      "name": "outlet_ACA_1",
+      "type": "outlet",
+      "centre_mm": [
+        4.178,
+        -30.866,
+        7.067
+      ],
+      "outward_normal": [
+        0.159,
+        -0.9538,
+        0.2548
+      ],
+      "equivalent_diameter_mm": 1.969,
+      "area_mm2": 3.044,
+      "straight_extension_mm": 6.1,
+      "recut": {
+        "axis_point_at_cut": [
+          3.2,
+          -25.0,
+          5.5
+        ],
+        "box": [
+          -6.0,
+          12.0,
+          -60.0,
+          -25.0,
+          -12.0,
+          25.0
+        ]
+      }
+    },
+    {
+      "name": "outlet_ACA_2",
+      "type": "outlet",
+      "centre_mm": [
+        1.203,
+        -30.641,
+        5.542
+      ],
+      "outward_normal": [
+        0.033,
+        -0.9172,
+        0.3971
+      ],
+      "equivalent_diameter_mm": 1.913,
+      "area_mm2": 2.874,
+      "straight_extension_mm": 6.1,
+      "recut": {
+        "axis_point_at_cut": [
+          1.0,
+          -25.0,
+          3.1
+        ],
+        "box": [
+          -6.0,
+          12.0,
+          -60.0,
+          -25.0,
+          -12.0,
+          25.0
+        ]
+      }
+    }
+  ],
+  "transform_from_source_frame": {
+    "origin_mm": [
+      -1.3,
+      -28.7,
+      14.8
+    ],
+    "rotation_rows": [
+      [
+        0.997665,
+        -0.030541,
+        0.061082
+      ],
+      [
+        0.056248,
+        0.874717,
+        -0.481358
+      ],
+      [
+        -0.038728,
+        0.48367,
+        0.874393
+      ]
+    ],
+    "note": "p_aligned = (p_source - origin) @ R.T"
+  },
+  "landmarks_source_frame": {
+    "note": "Source frame of H2_segmentation_binary_20261029.stl, mm. Hubs found on the 0.3 mm skeleton as the junction where the paths from each ICA end to the most anterior (ACA) and most lateral (MCA) ends part, and where the paths from the basilar end to both PCA ends part (06/11/2026).",
+    "hubs": [
+      [
+        -15.9,
+        -32.4,
+        16.2
+      ],
+      [
+        13.5,
+        -33.3,
+        18.0
+      ],
+      [
+        -1.5,
+        -20.4,
+        10.2
+      ]
+    ],
+    "inlets": {
+      "ICA": [
+        [
+          -29.4,
+          -14.1,
+          -8.1
+        ],
+        [
+          28.2,
+          -10.5,
+          -5.4
+        ]
+      ],
+      "BA": [
+        1.5,
+        -10.2,
+        -6.0
+      ]
+    }
+  },
+  "x_flipped_to_put_basilar_posterior": false,
+  "recipe": "tools/healthy-surface/make_cfd_surface.py (D1/D2 recipe, pitch 0.30 mm)",
+  "fixed_from": "models/H2/1_surface/H2_surface-remesh_20261114.stl",
+  "fix_recipe": "tools/healthy-surface/fix_edited_surface.py",
+  "rebuilt_with": "tools/healthy-surface/smooth_rebuild.py (h 0.2, sigma 0.2, fill 0.95, trim 1.15)",
+  "restored_branch": "outlet_MCA_L_2 restored from the segmentation with tools/healthy-surface/restore_branch.py (--start 30 -9.3 -1.8 --cut 42.4 -11.3 3.4 --clear 2.4), then smooth_rebuild.py --sigma 0.2 --fill 0.95 --trim 1.15 --trim-add 0.15 --window 5 (13/11/2026)",
+  "a2_split": "14/11/2026: both A2s cut 25 mm anterior of the ring centre, where they are still apart, each with its own outlet (tools/healthy-surface/recut_region.py --box -6 12 -60 -25 -12 25), then smooth_rebuild.py --sigma 0.2 --fill 0.95 --trim 1.15 --trim-add 0.15 --window 5. Dropped: the fused distal A2 part (old ACA_1, D 3.0) and the thin anterior-inferior branch (old ACA_2, D 1.4).",
+  "sca_removed": "14/11/2026: the thin vessel leaving the basilar tip beside each P1 and running to the P2 (probably the superior cerebellar artery; fused to the right P2, a closed stub on the left) and a dead-end twig on the right removed to approach the standard CoW (tools/healthy-surface/cut_bridge.py --allow-end --at -9.5 12.5 -1.25 --at -17.0 17.75 6.25 --at 6.25 10.75 -0.5), then smooth_rebuild.py (same options)."
+}
