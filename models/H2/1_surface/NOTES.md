@@ -33,3 +33,11 @@ How it was made and the provenance: `../README.md`. Full notes of every earlier 
 | PCA_R_1 | 4.28 | 2.33 | 6.9 |
 
 `H2_landmarks_20261106.json`: ring hubs and inlet ends in the source frame (input of `make_cfd_surface.py`).
+
+**Anterior check (14/11/2026)**, figure `H2_anterior-check_20261114.png` (segmentation, first scripted surface, current surface; top and side views):
+- **Segmentation:** a short, thick AComm (about 2 mm) at the A1 junction. Two A2s then run side by side and touch (webbing and small bridges between them) for about 18 mm before they turn up as the pericallosal arteries. A thin branch goes anterior-inferior from the A2 pair.
+- **First scripted surface (06/11):** both A2s cut at 45 mm with their own outlets (ACA_1 2.28 mm and ACA_2 2.01 mm, touching), plus the thin branch (ACA_3 1.42 mm).
+- **Current surface:** the clean-up of 06/11 broke the "loop" of the two touching A2 ends. Since then the two A2s converge into **one outlet (ACA_1, D 3.0 mm, about the area of two 2.1 mm A2s)**, and ACA_2 (1.4 mm) is the thin branch, not an A2.
+  - The A2s run separately until shortly before the outlet; the team's edit and the bridge cut separated them.
+  - So the anterior has an artificial merge of the two A2s (flow joining, not splitting). The AComm is there; the 2D map does not show it because the A2s are fused.
+- **Fix to decide:** give each A2 its own outlet again, cut where the two are still apart, with diverging extensions. Then remesh and rerun (I-16).
