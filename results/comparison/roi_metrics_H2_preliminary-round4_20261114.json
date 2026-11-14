@@ -1,0 +1,130 @@
+{
+  "H2": {
+    "bifurcations": {
+      "ICA terminus L": {
+        "apex_mm": [
+          15.59,
+          -6.8,
+          1.36
+        ],
+        "roi": {
+          "area_mm2": 152.3,
+          "wss_mean": 5.45,
+          "wss_p99": 12.41,
+          "grad_p99": 7.3
+        },
+        "parent": {
+          "area_mm2": 79.7,
+          "wss_mean": 4.7,
+          "wss_p99": 8.81,
+          "grad_p99": 4.8
+        },
+        "relative_wss": 1.16,
+        "apex_static_pressure_pa": 630.3,
+        "daughters_wss_mean": {
+          "MCA": 4.8,
+          "ACA (A1)": 5.98
+        },
+        "daughter_angles_to_parent_deg": {
+          "MCA": 40.3,
+          "ACA (A1)": 108.2
+        },
+        "smaller_angle_daughter": "MCA",
+        "bifurcation_angle_deg": 143.3
+      },
+      "MCA bifurcation L": {
+        "apex_mm": [
+          27.79,
+          -9.07,
+          -4.64
+        ],
+        "roi": {
+          "area_mm2": 114.2,
+          "wss_mean": 5.81,
+          "wss_p99": 13.83,
+          "grad_p99": 9.9
+        },
+        "parent": {
+          "area_mm2": 41.8,
+          "wss_mean": 4.56,
+          "wss_p99": 7.42,
+          "grad_p99": 3.3
+        },
+        "relative_wss": 1.27,
+        "apex_static_pressure_pa": 590.3,
+        "daughters_wss_mean": {
+          "M2 to MCA_L_1": 5.71,
+          "M2 to MCA_L_2": 8.26
+        },
+        "daughter_angles_to_parent_deg": {
+          "M2 to MCA_L_1": 44.7,
+          "M2 to MCA_L_2": 42.2
+        },
+        "smaller_angle_daughter": "M2 to MCA_L_2",
+        "bifurcation_angle_deg": 86.7
+      },
+      "ICA terminus R": {
+        "apex_mm": [
+          -14.14,
+          -6.63,
+          -0.16
+        ],
+        "roi": {
+          "area_mm2": 151.0,
+          "wss_mean": 7.28,
+          "wss_p99": 20.03,
+          "grad_p99": 12.9
+        },
+        "parent": {
+          "area_mm2": 41.5,
+          "wss_mean": 6.36,
+          "wss_p99": 14.12,
+          "grad_p99": 10.3
+        },
+        "relative_wss": 1.14,
+        "apex_static_pressure_pa": 801.0,
+        "daughters_wss_mean": {
+          "MCA": 3.51,
+          "ACA (A1)": 10.86
+        },
+        "daughter_angles_to_parent_deg": {
+          "MCA": 52.9,
+          "ACA (A1)": 134.8
+        },
+        "smaller_angle_daughter": "MCA",
+        "bifurcation_angle_deg": 147.3
+      },
+      "Basilar tip": {
+        "apex_mm": [
+          0.01,
+          13.95,
+          -4.25
+        ],
+        "roi": {
+          "area_mm2": 96.0,
+          "wss_mean": 2.44,
+          "wss_p99": 3.33,
+          "grad_p99": 1.5
+        },
+        "parent": {
+          "area_mm2": 53.0,
+          "wss_mean": 2.62,
+          "wss_p99": 3.37,
+          "grad_p99": 1.0
+        },
+        "relative_wss": 0.93,
+        "apex_static_pressure_pa": 690.4,
+        "daughters_wss_mean": {
+          "PCA L (P1)": 1.07,
+          "PCA R (P1)": 2.27
+        },
+        "daughter_angles_to_parent_deg": {
+          "PCA L (P1)": 94.7,
+          "PCA R (P1)": 110.6
+        },
+        "smaller_angle_daughter": "PCA L (P1)",
+        "bifurcation_angle_deg": 154.7
+      }
+    }
+  }
+}
