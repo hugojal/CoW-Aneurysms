@@ -61,3 +61,23 @@ The single-cell maximum WSS is not used (mesh dependent); "peak" = 99th percenti
 - Healthy models (question 2).
 - Sensitivity of the answers to the definitions: ROI size, angle reach (2-4 mm changes angles by up to 20 deg), patch definition.
 - Optional: second fill for one R model (08 §4), fixed inflow shares for D1 (decision 5).
+
+## Standard 2D map of the Circle of Willis (14/11/2026)
+`tools/postproc/cow_map.py` draws every model on one template (top view, anterior up, labelled left on the right). Each vessel segment (ICA, M1, M2, A, AComm, PCom, BA, P) is found on the centreline network between fixed landmarks. Its wall is unrolled into a strip: along the vessel, and around it (the strip's centre line is the wall facing the ring centre).
+
+The figures are in `results/comparison/cow_map/`, together with the per-model grids and the segment lengths and diameters:
+- `fig_cow_map_wss_*`, `fig_cow_map_wssnorm_*`, `fig_cow_map_pressure_*`: WSS, WSS relative to the model's mean, and wall pressure, for the five models;
+- `fig_cow_map_diff_*`: D1_R − H2 and D2_R − H2 (relative WSS), and the effect of the aneurysm (A − R);
+- `fig_cow_paths_*`: WSS along ICA → M1 → M2 and BA → P1/P2;
+- `fig_bifurcation_scatter_*`: angle against WSS relative to the parent, at all bifurcations of all models.
+
+**First reading:**
+- The aneurysm changes the wall only around itself (A − R is white elsewhere).
+- **D1:** the aneurysm sits at the origin of the left PCom on the ICA. It maps there, not at the ICA–MCA–ACA split, which supports the side-wall reading.
+- **Against H2, both patients load their MCAs and the wall near the ICA termini more,** relative to their own mean.
+- **H2's left P1 carries almost no shear** (the PComs feed its PCAs).
+- **Scatter:** both MCA-type aneurysm sites (D2) sit with the wide, loaded bifurcations; D1's site is the least loaded ICA end of all models.
+
+**Caveats:**
+- Point-to-point differences between different anatomies are noisy (the circumferential reference only roughly aligns), so read them at segment scale.
+- Segments missing in a model (no AComm in D2 and H2 as a separate piece; H2 has no right M2s) are drawn as dotted grey lines.
