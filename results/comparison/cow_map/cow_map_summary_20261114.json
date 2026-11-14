@@ -201,6 +201,10 @@
     "length_mm": 38.2,
     "mean_d_mm": 2.24
    },
+   "AComm": {
+    "length_mm": 0.8,
+    "mean_d_mm": 2.16
+   },
    "PCom_R": {
     "length_mm": 13.4,
     "mean_d_mm": 1.9
@@ -266,6 +270,10 @@
    "P_R": {
     "length_mm": 38.1,
     "mean_d_mm": 2.24
+   },
+   "AComm": {
+    "length_mm": 0.8,
+    "mean_d_mm": 2.16
    },
    "PCom_R": {
     "length_mm": 13.3,

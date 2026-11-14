@@ -19,7 +19,7 @@ Method
 2. segments: shortest skeleton paths between fixed landmarks: inlet ends (inside the straight extensions), the
    bifurcation points of bifurcation_angles.py (ICA termini, MCA bifurcations, basilar tip) and the outlet ends.
    ICA = inlet -> ICA terminus; M1 = terminus -> MCA bifurcation; M2 = MCA bifurcation -> each MCA outlet (two first);
-   A = terminus -> nearest ACA outlet; P = basilar tip -> PCA outlet; AComm = terminus L -> terminus R;
+   A = terminus -> nearest ACA outlet without crossing the midline (x beyond 1.5 mm on the other side); P = basilar tip -> PCA outlet; AComm = terminus L -> terminus R;
    PCom = terminus -> PCA outlet of the same side. Segments are taken in that order and each keeps only the skeleton
    nodes not used by an earlier one (largest connected piece, at least 2 mm), so shared parts are counted once.
 3. wall faces go to the nearest segment point (dropped if farther than 2.5 x the local radius + 1 mm: side branches
@@ -122,7 +122,14 @@ def segments(model):
     aca = [k for k in out if k.startswith("outlet_ACA")]
     for X in "LR":
         if aca:
-            ps = [sp(hub[f"ICA terminus {X}"], out[k]) for k in aca]
+            # stay on this side of the midline (x > -1.5 mm for L), so the AComm is not taken into an A segment
+            sgn = 1.0 if X == "L" else -1.0
+            H = G.subgraph([n for n in G if sgn * pts[n][0] > -1.5])
+            ps = []
+            for k in aca:
+                try: ps.append(nx.shortest_path(H, hub[f"ICA terminus {X}"], out[k], weight="w"))
+                except (nx.NetworkXNoPath, nx.NodeNotFound): pass
+            if not ps: ps = [sp(hub[f"ICA terminus {X}"], out[k]) for k in aca]
             want.append((f"A_{X}", min(ps, key=plen)))
     for X in "LR":
         pca = sorted(k for k in out if k.startswith(f"outlet_PCA_{X}"))
@@ -142,7 +149,7 @@ def segments(model):
             if idx[b] == idx[a] + 1: cur.append(b)
             else: runs.append(cur); cur = [b]
         runs.append(cur); run = max(runs, key=len)
-        if plen(run) < 2.0: continue
+        if plen(run) < (0.6 if name == "AComm" else 2.0): continue   # a short AComm (A1s almost meeting) is kept
         if name.startswith("PCom") and plen(p) > 75: continue          # no PCom: the path went round the ring
         segs[name] = run; used.update(run)
     return pts, rad, segs
