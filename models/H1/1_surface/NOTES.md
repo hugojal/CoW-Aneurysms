@@ -35,4 +35,5 @@ Needed before CFD: open the basilar inlet; crop the branches at 45 mm path lengt
 - Ran `make_cfd_surface.py` on the MRA STL with the 07/11 landmarks. The graph stage found the three inlets and only **two outlet candidates** after pruning/cropping; this is not enough evidence for a representative CoW simulation.
 - The script proceeded to surface cleanup, but on this machine the ray-cast/final cleanup exceeded 2,200 CPU seconds without writing the final STL or openings JSON. It was stopped. No CFD-ready surface or volume mesh was produced.
 - `make_cfd_surface.py` now uses 1,000-face ray batches to limit peak memory. This reduced observed memory use compared with the first attempt, but did not make the full cleanup finish in a practical time here.
+- A 15/11 retry with 5,000-face batches was stopped when peak memory reached about 21 GB. Keep the conservative 1,000-face batch setting on this machine.
 - Next: inspect the two-outlet result against the MRA and landmarks, then adjust the segmentation/cleanup or use a compute environment that can finish the full validation. Do not start Fluent from the incomplete output.
