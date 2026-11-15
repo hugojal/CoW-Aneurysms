@@ -7,6 +7,7 @@ Source is the IXI MRA already documented below. The candidate segmentation was r
 `make_cfd_surface.py` used `H1_landmarks_20261107.json`, `--crop-length 30 --r-out 0.6`. This 30 mm crop deliberately differs from the usual 45 mm recipe: at this threshold it exposes seven outlet candidates, including both PCAs, two ACAs and three MCAs; other tested crop lengths did not. The candidate has 3 inlets (BA, left ICA, right ICA) and 7 outlets (ACA_1/2, MCA_L_1/2, MCA_R_1, PCA_L/R). Outlet cut diameters are 1.67–2.48 mm; inlet diameters 3.31–3.40 mm. Cut aspect ratios are 0.78–1.09.
 
 Outputs:
+- Superseded 0.30-threshold experiment: `H1_surface-remesh_20261115.stl`, `H1_openings_20261115.json`, `H1_surface-remesh_zones_20261115.stl` (3 inlets, 5 outlets)
 - `H1_segmentation-mra_thr025_20261115.stl` and `_info.json`
 - `H1_surface-remesh_thr025_20261115.stl`
 - `H1_openings_thr025_20261115.json`
