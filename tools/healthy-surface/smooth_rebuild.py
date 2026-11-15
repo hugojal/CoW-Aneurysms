@@ -20,6 +20,8 @@ For a CFD surface damaged by hand editing (H2, 12/11/2026: bitten vessel ends, r
     python smooth_rebuild.py <in.stl> <openings.json> <out.stl> <out_openings.json> [--h 0.2] [--sigma 0.25]
                              [--fill 0.9] [--trim 1.5] [--window 2.5]
 H2 (12/11/2026): --sigma 0.2 --trim 1.3
+Full tube reconstruction (H1, 15/11/2026): --fill 1 --trim 1 --trim-add 0 gives field = tube field, i.e. the whole
+surface is rebuilt from the centrelines and the smoothed radius (--window, --r-smooth); calibre jumps are removed.
 """
 import argparse, json, sys
 from pathlib import Path
@@ -62,7 +64,7 @@ def surface_sdf(M, org, shape, h):
     return sdf
 
 
-def centrelines(M, window):
+def centrelines(M, window, r_smooth=0.0):
     pts, rad, G = skeleton_mesh(M, 0.25)
     while True:   # spurs
         R = reduced(G); cut = []
@@ -81,6 +83,8 @@ def centrelines(M, window):
     for u, v, e in reduced(G).edges(data=True):
         p = np.array(e["path"]); P = pts[p]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
         r = np.array([np.median(req[p][np.abs(s - si) <= window]) for si in s])
+        if r_smooth > 0 and len(p) > 2:   # then a Gaussian average along the vessel: no steps left by the median
+            r = np.array([np.average(r, weights=np.exp(-0.5 * ((s - si) / r_smooth) ** 2)) for si in s])
         if len(p) > 4:   # smooth the interior points, keep the ends (junctions) fixed
             Ps = np.array([np.average(P, axis=0, weights=np.exp(-0.5 * ((s - si) / 1.0) ** 2)) for si in s])
             Ps[0], Ps[-1] = P[0], P[-1]; P = Ps
@@ -138,13 +142,15 @@ def main():
     ap.add_argument("--fill", type=float, default=0.9); ap.add_argument("--trim", type=float, default=1.5)
     ap.add_argument("--window", type=float, default=2.5)
     ap.add_argument("--trim-add", type=float, default=0.3, help="mm added to the outer tube radius")
+    ap.add_argument("--r-smooth", type=float, default=0.0,
+                    help="Gaussian sigma (mm) for the radius along each vessel after the running median (0 = off)")
     a = ap.parse_args()
     meta = json.load(open(a.openings)); ops = meta["openings"]
     M = trimesh.load(a.stl, force="mesh"); h = a.h
     org = M.bounds[0] - 3.0; shape = tuple(np.ceil((M.bounds[1] + 3.0 - org) / h).astype(int) + 1)
     print(f"grid {shape} at {h} mm")
     S = surface_sdf(M, org, shape, h)
-    paths = centrelines(M, a.window); print(f"centrelines: {len(paths)} vessel segments")
+    paths = centrelines(M, a.window, a.r_smooth); print(f"centrelines: {len(paths)} vessel segments")
     Tin = tube_field(paths, org, shape, h, a.fill, 0.0, 0.3)
     Tout = tube_field(paths, org, shape, h, a.trim, a.trim_add, 1.0)
     added = (Tin < 0) & (S > 0); removed = (S < 0) & (Tout > 0)
@@ -185,7 +191,8 @@ def main():
         print(f"   {o['name']:16s} area {A:6.2f} mm2 (before {o['area_mm2']})")
     T.export(a.out)
     meta = dict(meta, openings=new, faces=len(T.faces), watertight=bool(T.is_watertight), volume_mL=round(T.volume / 1000, 4),
-                rebuilt_with=f"tools/healthy-surface/smooth_rebuild.py (h {h}, sigma {a.sigma}, fill {a.fill}, trim {a.trim})")
+                rebuilt_with=f"tools/healthy-surface/smooth_rebuild.py (h {h}, sigma {a.sigma}, fill {a.fill}, trim {a.trim}, "
+                             f"trim-add {a.trim_add}, window {a.window}, r-smooth {a.r_smooth})")
     json.dump(meta, open(a.out_openings, "w"), indent=2)
     print(f"wrote {a.out}: faces {len(T.faces)} watertight {T.is_watertight} volume {T.volume / 1000:.3f} mL")
 
