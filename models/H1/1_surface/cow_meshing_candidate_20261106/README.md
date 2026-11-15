@@ -1,6 +1,6 @@
 # H1 CoW meshing candidate bundle
 
-Received 06/11/2026 and copied together from `Downloads/cow_meshing/`. These are the preserved H1 source and processing candidates (68-year-old case), not an accepted CFD-ready surface. The corrected scripts write new candidate filenames rather than replacing these supplied files.
+Received 06/11/2026 and copied together from `Downloads/cow_meshing/`. The owner confirms that the labelled 68-year-old case is the same participant as the later-shared IXI072 MRA. These are preserved legacy processing files, not an accepted CFD-ready surface. The corrected scripts write new candidate filenames rather than replacing these supplied files.
 
 ## Contents and sequence
 
