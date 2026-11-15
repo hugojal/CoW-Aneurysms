@@ -26,6 +26,7 @@ ap.add_argument("--first", type=float, default=0.05)
 ap.add_argument("--rate", type=float, default=1.2)
 ap.add_argument("--bl", default="uniform")
 ap.add_argument("--growth", type=float, default=1.3)
+ap.add_argument("--keep-open", action="store_true", help="skip the explicit Fluent shutdown after writing the mesh")
 a = ap.parse_args()
 stl, out = str(Path(a.stl).resolve()), Path(a.out).resolve()
 
@@ -64,4 +65,5 @@ if out.exists():
     out.unlink()
 m.tui.file.write_mesh(str(out))
 print("WROTE", out, vars(a))
-m.exit()
+if not a.keep_open:
+    m.exit()

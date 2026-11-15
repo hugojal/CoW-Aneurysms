@@ -15,9 +15,11 @@ What was meshed and simulated, which runs are valid, and every problem found on 
 
 ## Incidents
 
-### I-18 (15/11/2026): H1 replacement surface generated from the MRA
+### I-18 (15/11/2026): H1 replacement surface and first volume-mesh candidates
 
-The first MRA surface attempt found only two outlets and stalled during cleanup (I-13 update). A second candidate used threshold 0.25 and a 30 mm crop, exposing 3 inlets and 7 outlets. The final surface is watertight, one component, and has no boundary/non-manifold edges or self-intersections; the ten boundary zones are named in the zoned STL. Full settings and QC are in `models/H1/1_surface/NOTES.md`. This differs from the standard 45 mm crop; keep it marked as a candidate and disclose the processing deviation. **Volume meshing and CFD are still pending.**
+The first MRA surface attempt found only two outlets and stalled during cleanup (I-13 update). A second candidate used threshold 0.25 and a 30 mm crop, exposing 3 inlets and 7 outlets. The final surface is watertight, one component, and has no boundary/non-manifold edges or self-intersections; the ten boundary zones are named in the zoned STL. Full settings and QC are in `models/H1/1_surface/NOTES.md`. This differs from the standard 45 mm crop; keep it marked as a candidate and disclose the processing deviation.
+
+Fluent Meshing produced a 375,262-cell candidate with minimum orthogonal quality 0.112684 using 3 prism layers (first height 0.04 mm); it is below the 500k cap and above the minimum OQ threshold. The 0.05 mm first-height attempt had OQ 0.099602 and is retained as superseded. Surface max skewness is 0.7854; maximum volume-cell skewness still needs a Fluent mesh check. No solver iterations were run. See `models/H1/2_volume-mesh/NOTES.md`.
 
 ### I-17 (14/11/2026): H2's superior cerebellar arteries (probably) removed, remeshed and run again
 - **Problem:** on both sides a thin vessel (about 1.4 mm) leaves the basilar tip beside the P1 and runs to the P2.

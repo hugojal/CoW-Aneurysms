@@ -10,7 +10,7 @@ Six models (H1, H2, D1_A, D1_R, D2_A, D2_R; D1 = IntrA AN208, D2 = IntrA AN213; 
 | surface-clean | done | – | done | – | candidate validated from MRA | done by script (clean-up in `tools/healthy-surface/`) |
 | aneurysm-removal | – | script fill | – | script fill | – | – |
 | surface-remesh (CFD-ready surface) | **done** | **done** | **done** | **done** | candidate: 3 inlets, 7 outlets; threshold/crop deviation documented | **done** (07/11, 3 inlets, 6 outlets) |
-| volume-mesh | round 4 (3 prisms, 496k solved) | round 4 (495k, quality 0.100) | round 4 (515k solved) | round 4 (507k solved) | pending Fluent Meshing | **done** (294k written, 429k solved, quality 0.056) |
+| volume-mesh | round 4 (3 prisms, 496k solved) | round 4 (495k, quality 0.100) | round 4 (515k solved) | round 4 (507k solved) | candidate: 375k cells, min OQ 0.113; skewness check pending | **done** (294k written, 429k solved, quality 0.056) |
 | fluent-setup | **round 4, preliminary** | **round 4, preliminary** | **round 4, preliminary** | **round 4, preliminary** | todo | todo |
 | results | figures, whole-wall and aneurysm-region values | same | same | same | todo | todo |
 
