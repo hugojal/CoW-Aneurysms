@@ -23,8 +23,11 @@ Needed before CFD: open the basilar inlet; crop the branches at 45 mm path lengt
 - The inlets are small: 2.5-2.7 mm, against 4.6-5.1 mm in H2. In the frame, the "basilar" end sits about 29 mm off the midline, so it may be a vertebral artery.
 - Conclusion: **H1 cannot be made CFD-ready by scripts**. It needs a new segmentation from the image, or a different healthy case (the heavy-repair case the team agreed to replace).
 
-## New segmentation from the MRA, 07/11/2026 (Hugo, scripted)
-- Source: IXI time-of-flight MRA (case IXI072, via the Tsinghua Cerebral-MRA page), kept locally in `data/healthy/` (git-ignored, not in the repo).
+## Active replacement segmentation from MRA, 07/11/2026 (Hugo, scripted)
+- Source confirmed 15/11/2026: IXI subject file `IXI072-HH-2324-MRA.nii.gz`, supplied by the owner. The IXI project describes its cohort as normal, healthy participants and includes MRA; official source: [IXI dataset](https://brain-development.org/ixi-dataset/). `HH` identifies the Hammersmith site. This is not the UNC/MIDAS dataset; the earlier reference to the Tsinghua Cerebral-MRA page was incorrect for this file (that page documents UNC scans).
+- Raw-file SHA-256: `d0edc8373bf4d2755df36e27f1dd207ea30124aaa1ff9c4971f628a868367c3b`.
+- Provenance reproduced from the supplied NIfTI with `segment_mra.py` and the recorded settings: generated STL SHA-256 exactly matches `H1_segmentation-mra_20261107.stl` (`fe5c4f107e477a2b1e950710ca6c149884fa0e6a417ebe40901f06821873bcff`). The reproduced metadata also matches: 512×512×100 int16 input, 0.46875×0.46875×0.8 mm voxel spacing, 242,416 faces, 3.436 mL. The temporary reproduction is not kept in the repository.
+- The original 06/11 `CoW_patient_68years.stl` bundle is documented as CASILab/UNC and is a different, superseded candidate. Confirm the IXI072 age from the official demographics spreadsheet before using the old 68-year label in the report.
 - `tools/healthy-surface/segment_mra.py`: crop box (voxels i 140-380, j 170-390, k 0-100), normalisation (median background 48, 99.95th percentile 264), gamma 1.5, cubic resample to 0.25 mm, Gaussian 0.2 mm, threshold 0.3 (raw ~145), largest piece, marching cubes, Taubin 20. Settings in `H1_segmentation-mra_20261107_info.json`.
 - Result `H1_segmentation-mra_20261107.stl`: one closed piece, 3.4 mL, round vessels, no ribbons. Frame: NIfTI world, RAS mm.
 - Landmarks `H1_landmarks_20261107.json`. The basilar inlet sits above the vertebral junction; `make_cfd_surface.py` now drops what lies beyond a stump placed inside a vessel.
