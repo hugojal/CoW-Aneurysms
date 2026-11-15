@@ -111,6 +111,7 @@ def main():
     ap.add_argument("--angle", default="70")
     ap.add_argument("--tag", default="")
     ap.add_argument("--poly", action="store_true", help="convert the tetrahedra to polyhedra (lifts the minimum orthogonal quality)")
+    ap.add_argument("--setup-only", action="store_true", help="configure and save the case without initialization or solver iterations")
     ap.add_argument("--profile", choices=("uniform", "parabolic"), default="uniform",
                     help="inlet velocity shape; both carry the same flow per inlet (docs/03, BC/velocity-profile.md)")
     ap.add_argument("--profile-dir", default="BC/profiles", help="where the parabolic profile file is written")
@@ -235,9 +236,16 @@ def main():
     sol.methods.discretization_scheme = {"pressure": "second-order", "mom": "second-order-upwind"}
     for r in ("continuity", "x-velocity", "y-velocity", "z-velocity"):
         sol.monitor.residual.equations[r].absolute_criteria = 1e-5
-    sol.initialization.hybrid_initialize()
     case = outdir / f"{a.model}_fluent-setup_steady-carreau{a.tag}.cas.h5"
     s.settings.file.write(file_type="case", file_name=str(case))
+
+    if a.setup_only:
+        print("SETUP ONLY: case saved without initialization or solver iterations")
+        print("SAVED", case)
+        s.exit()
+        return
+
+    sol.initialization.hybrid_initialize()
     sol.run_calculation.iterate(iter_count=a.iterations)
     s.settings.file.write(file_type="case-data", file_name=str(case))  # keep the solution before any report
 

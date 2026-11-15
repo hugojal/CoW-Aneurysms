@@ -1,0 +1,198 @@
+Transcript Start Time:  19:01:51, 15 Nov 2026 Hora estándar romance 
+Current Directory: "C:\Users\USER\OneDrive\Escritorio\CoW-Aneurysms\models\H1\3_fluent-setup"
+
+Build Time: Feb  2 2026 16:32:00 EST  Build Id: 10262 
+Executable Path: C:/PROGRA~1/ANSYSI~1/ANSYSS~1/v261/fluent/ntbin/win64/fluent.exe
+
+---------------------------------------------------------------------------------
+ID    Hostname         Core  O.S.         PID    CPU Model Name                  
+---------------------------------------------------------------------------------
+n3    DESKTOP-0T532VP  4/4  Windows-x64  19148  Intel(R) Core(TM) i5-7300U      
+n2    DESKTOP-0T532VP  3/4  Windows-x64  4088   Intel(R) Core(TM) i5-7300U      
+n1    DESKTOP-0T532VP  2/4  Windows-x64  20552  Intel(R) Core(TM) i5-7300U      
+n0*   DESKTOP-0T532VP  1/4  Windows-x64  15464  Intel(R) Core(TM) i5-7300U      
+host  DESKTOP-0T532VP       Windows-x64  7436   Intel(R) Core(TM) i5-7300U      
+
+MPI Option Selected: intel
+Selected system interconnect: default
+---------------------------------------------------------------------------------
+
+Cortex Process ID: 17760 
+License Server Path: () 
+Fast-loading "C:\PROGRA~1\ANSYSI~1\ANSYSS~1\v261\fluent\fluent26.1.0\\addons\afd\lib\hdfio.bin"
+Done.
+
+Reading from DESKTOP-0T532VP:"C:\Users\USER\OneDrive\Escritorio\CoW-Aneurysms\models\H1\2_volume-mesh\H1_volume-mesh_fluent-meshing_3layers_first004_thr025_20261115.msh.h5" in NODE0 mode ...
+  Reading mesh ...
+      375262 cells,     1 cell zone  ...
+         375262 mixed cells,  zone id: 13666
+      860404 faces,    12 face zones ...
+         804693 mixed interior faces,  zone id: 13673
+          54683 triangular wall faces,  zone id: 12
+             70 mixed pressure-outlet faces,  zone id: 11
+             66 mixed pressure-outlet faces,  zone id: 10
+            104 mixed pressure-outlet faces,  zone id: 9
+             72 mixed pressure-outlet faces,  zone id: 8
+             70 mixed pressure-outlet faces,  zone id: 7
+             86 mixed pressure-outlet faces,  zone id: 6
+             84 mixed pressure-outlet faces,  zone id: 5
+            170 mixed velocity-inlet faces,  zone id: 4
+            166 mixed velocity-inl
+eBut failding...
+ces    ,  zone id:  mesh3
+        
+ 	auto partition   1ing mesh by Me40 mtis (ixedfast velocity-inlet faces,  z)o,ne id: 2
+      133432 nodes,    13 node zones ...
+
+	distributing mesh
+		parts....,
+		faces....,
+		nodes....,
+		cells....,
+        bandwidth reduction using Reverse Cuthill-McKee: 94262/672 = 140.271
+  Reading boundary layer flags ...
+  Done.
+
+     materials,
+     interface,
+     domains,
+     zones,
+	Skipping thread 15 of domain 1 (not referenced by grid).
+	Skipping thread 17 of domain 1 (not referenced by grid).
+	Skipping thread 19 of domain 1 (not referenced by grid).
+	Skipping thread 21 of domain 1 (not referenced by grid).
+	Skipping thread 23 of domain 1 (not referenced by grid).
+	Skipping thread 25 of domain 1 (not referenced by grid).
+	Skipping thread 27 of domain 1 (not referenced by grid).
+	Skipping thread 29 of domain 1 (not referenced by grid).
+	Skipping thread 31 of domain 1 (not referenced by grid).
+	Skipping thread 33 of domain 1 (not referenced by grid).
+	Skipping thread 35 of domain 1 (not referenced by grid).
+	Skipping thread 36 of domain 1 (not referenced by grid).
+	interior--wall
+	wall:1
+	outlet_pca_r_1
+	outlet_pca_l_1
+	outlet_mca_r_1
+	outlet_mca_l_2
+	outlet_mca_l_1
+	outlet_aca_2
+	outlet_aca_1
+	inlet_ica_r
+	inlet_ica_l
+	inlet_ba
+	wall
+     parallel,
+Done.
+Mesh is now scaled to meters.
+Re-partitioning the mesh as its not evenly distributed.
+/parallel/partition/method metis ,
+>> Dividing domain into 4 partitions using Metis.
+   Time = 0.557 seconds.
+   Done.
+
+>> 4 Stored Partitions:
+   ----------------------------------------------------------------------
+   Collective Partition Statistics:        Minimum   Maximum   Total     
+   ----------------------------------------------------------------------
+   Cell count                              87714     98129     375262    
+   Mean cell count deviation               -6.5%     4.6%      
+   Partition boundary cell count           316       591       1815      
+   Partition boundary cell count ratio     0.3%      0.6%      0.5%      
+
+   Face count                              199111    223090    860404    
+   Mean face count deviation               -7.6%     3.6%      
+   Partition boundary face count           359       734       1093      
+   Partition boundary face count ratio     0.2%      0.3%      0.1%      
+
+   Cell weights                            9e+05     1e+06     4e+06     
+   Mean cell weight deviation              -6.5%     4.6%      
+
+   Partition neighbor count                1         2         
+   ----------------------------------------------------------------------
+   Partition Method                        Metis                                
+   Stored Partition Count                  4                                    
+Done.
+
+   Smoothing partition boundaries.../parallel/partition/use-stored
+Migrating partitions to compute-nodes.
+>> 4 Active Partitions:
+    P   Cells I-Cells Cell Ratio   Faces I-Faces Face Ratio Neighbors Load  Ext Cells
+    0   95843     591      0.006  221880     734      0.003         2    1        567
+    1   93576     573      0.006  217416     645      0.003         2    1        570
+    2   87714     316      0.004  199111     359      0.002         1    1        341
+    3   98129     335      0.003  223090     448      0.002         1    1        337
+
+   ----------------------------------------------------------------------
+   Collective Partition Statistics:        Minimum   Maximum   Total     
+   ----------------------------------------------------------------------
+   Cell count                              87714     98129     375262    
+   Mean cell count deviation               -6.5%     4.6%      
+   Partition boundary cell count           316       591       1815      
+   Partition boundary cell count ratio     0.3%      0.6%      0.5%      
+
+   Face count                              199111    223090    860404    
+   Mean face count deviation               -7.6%     3.6%      
+   Partition boundary face count           359       734       1093      
+   Partition boundary face count ratio     0.2%      0.3%      0.1%      
+
+   Partition neighbor count                1         2         
+   ----------------------------------------------------------------------
+   Partition Method                        Metis                                
+   Stored Partition Count                  4                                    
+Done.
+
+ Domain Extents:
+   x-coordinate: min (m) = -4.603437e-02, max (m) = 3.669581e-02
+   y-coordinate: min (m) = -2.648097e-02, max (m) = 2.146068e-02
+   z-coordinate: min (m) = -3.400362e-02, max (m) = 4.822629e-03
+ Volume statistics:
+   minimum volume (m3): 4.907123e-14
+   maximum volume (m3): 9.316632e-11
+     total volume (m3): 3.318073e-06
+ Face area statistics:
+   minimum face area (m2): 1.745941e-09
+   maximum face area (m2): 4.626980e-07
+ Checking mesh.........................................
+ Done.
+
+Mesh Quality:
+
+Minimum Orthogonal Quality =  1.12684e-01 cell 50842 on zone 13666 (ID: 487 on partition: 1) at location (-2.22167e-03,  2.89789e-03, -3.04682e-03)
+
+
+Maximum Aspect Ratio =  5.93389e+01 cell 17326 on zone 13666 (ID: 265609 on partition: 2) at location (-6.39947e-03,  2.67581e-05, -2.17674e-02)
+
+Reading "C:\Users\USER\OneDrive\Escritorio\CoW-Aneurysms\BC\profiles\H1_inlet-profile_parabolic_20261115.prof"...
+
+
+Reading profile file...
+     140 "prof_inlet_ba" point-profile points, x, y, z, vel.
+     166 "prof_inlet_ica_l" point-profile points, x, y, z, vel.
+     170 "prof_inlet_ica_r" point-profile points, x, y, z, vel.
+
+
+ Green-Gauss Node-Based will be used
+Writing to DESKTOP-0T532VP:"C:\Users\USER\OneDrive\Escritorio\CoW-Aneurysms\models\H1\3_fluent-setup\H1_fluent-setup_steady-carreau_20261115.cas.h5" in NODE0 mode and compression level 1 ...
+Grouping cells for Laplace smoothing ...
+  Done.      375262 cells,     1 zone  ...
+      860404 faces,    12 z
+one s  .W..ri
+t   i n  g13 34b3ou2 nndary oldesaye,r     1 zo flne a gs ....
+..
+  Done.
+  Done.
+  Writing data for "prof_inlet_ica_Dro" profnile.
+e . Wri
+ting data
+ foPostirng ANSY "proS f_inPletroduc_t Improvement Proica_l" profile.
+gram performance data 
+  Writing data for "prof_inlet_ba" profile.
+Done.
+Shutting down Server...
+Services Shutdown...Done.
+Server Shutdown...Done.
+Queue Cleared...Done.
+Shutdown Complete.
+Transcript Stop Time:  19:04:16, 15 Nov 2026 Hora estándar romance 
+Total Transcript Time: 2 Minute 25 Second.

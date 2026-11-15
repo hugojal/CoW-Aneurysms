@@ -8,9 +8,9 @@ H1 is the healthy comparison slot. The received 06/11 candidate bundle is labell
 | surface-clean | `H1 surface-clean:` | candidate cleaned and topologically validated, 15/11 | `1_surface/H1_surface-remesh_thr025_20261115.stl` |
 | surface-remesh | `H1 surface-remesh:` | candidate with 3 inlets, 7 outlets and named zones; ready for volume meshing | surface, openings JSON and zoned STL in `1_surface/` |
 | volume-mesh | `H1 volume-mesh:` | candidate generated: 375,262 cells, min orthogonal quality 0.1127; maximum volume skewness check pending | `2_volume-mesh/` |
-| fluent-setup | `H1 fluent-setup:` | todo | `3_fluent-setup/` |
+| fluent-setup | `H1 fluent-setup:` | configured and saved 15/11; no initialization or solver iterations | `3_fluent-setup/H1_fluent-setup_steady-carreau_20261115.cas.h5` |
 | results | `H1 results:` | todo | `4_results/` |
 
-The 06/11 bundle is a separate, superseded CASILab/UNC candidate; the active MRA source and byte-for-byte provenance check are in `1_surface/NOTES.md`. A 0.25 segmentation threshold and 30 mm crop yielded a validated candidate with 3 inlets and 7 outlets. The crop differs from the usual 45 mm and must be disclosed in comparisons. Fluent volume meshing and simulation remain pending. See the surface notes for QC and processing details.
+The 06/11 bundle is a separate, superseded CASILab/UNC candidate; the active MRA source and byte-for-byte provenance check are in `1_surface/NOTES.md`. A 0.25 segmentation threshold and 30 mm crop yielded a validated candidate with 3 inlets and 7 outlets. The crop differs from the usual 45 mm and must be disclosed in comparisons. A Fluent volume mesh and configured case now exist; no simulation has been run. Volume-cell maximum skewness remains unverified. See each step's notes for settings and QC.
 
 File names for accepted pipeline outputs are `<MODEL>_<step>_<variant>_<date>.<ext>`; the step in the name is the last step applied. Rules: [docs/09](../../docs/09-repo-workflow.md).
