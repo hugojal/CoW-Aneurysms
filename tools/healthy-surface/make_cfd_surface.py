@@ -295,15 +295,21 @@ def smooth_joints(S, joints, steps):
 
 
 def main():
+    global DD, RAD
     ap = argparse.ArgumentParser()
     ap.add_argument("model"); ap.add_argument("stl"); ap.add_argument("landmarks"); ap.add_argument("outdir"); ap.add_argument("date")
     ap.add_argument("--pitch", type=float, default=0.3); ap.add_argument("--png", action="store_true")
+    ap.add_argument("--crop-length", type=float, default=DD,
+                    help="outlet path distance from the CoW hubs in mm (default 45, project recipe)")
     ap.add_argument("--r-out", type=float, default=R_OUT, help="minimum skeleton radius of a frontier vessel that becomes an outlet")
+    ap.add_argument("--diagnose-only", action="store_true",
+                    help="report all outlet-frontier candidates and stop before surface cuts/cleanup")
     ap.add_argument("--keep-side-branches", action="store_true",
                     help="keep dead-end branches that end inside the crop (closed flat, as D1/D2); default: remove them")
     ap.add_argument("--sheet", type=float, default=0.6, help="erase and fill surface sheets thinner than this (mm, 0 = off)")
     ap.add_argument("--joint-smooth", type=int, default=30, help="Taubin steps on the vessel-extension joints (0 = off)")
     a = ap.parse_args()
+    DD = a.crop_length
     lm = json.load(open(a.landmarks)); out = Path(a.outdir); out.mkdir(parents=True, exist_ok=True)
     s = skeleton(a.stl, a.pitch); pts, rad, G0 = s["pts"], s["rad"], s["G"]
     nodes = np.array(list(G0)); tree = cKDTree(pts[nodes]); nn = lambda p: int(nodes[tree.query(np.asarray(p, float))[1]])
@@ -325,13 +331,21 @@ def main():
     front = [n for n in keep if dist.get(n, 1e9) <= DD and n not in protected
              and any(dist.get(nb, 1e9) > DD and nb not in protected for nb in G[n])]
     groups = group_frontier(front, G, pts, rad)
-    global RAD; RAD = rad
+    RAD = rad
     if not a.keep_side_branches:
         keep, nb_ = break_extra_loops(G, keep, hubs, dist)
         print(f"   loops outside the ring broken: {nb_}")
         front = [n for n in keep if dist.get(n, 1e9) <= DD and n not in protected
                  and any(dist.get(nb, 1e9) > DD and nb not in protected for nb in G[n])]
         groups = group_frontier(front, G, pts, rad)
+    print(f"   outlet frontier candidates: {len(groups)} (r-out threshold {a.r_out:.2f} mm)")
+    for i, g in enumerate(groups, 1):
+        n = g[0]
+        root = pred[n][0]
+        hub_i = next((j for j, h in enumerate(hubs) if h == root), -1)
+        print(f"      {i:02d}: xyz={np.round(pts[n], 1)} r={rad[n]:.2f} mm  hub={hub_i} path={dist.get(n, np.nan):.1f} mm  {'KEEP' if rad[n] >= a.r_out else 'below threshold'}")
+    if a.diagnose_only:
+        return
     groups = [g for g in groups if rad[g[0]] >= a.r_out]
     if not a.keep_side_branches:   # secondary vessels: dead ends with no outlet are removed, not closed flat
         keep = prune_side_branches(G, keep, {g[0] for g in groups}, protected, dist)
@@ -427,9 +441,11 @@ def main():
             cnt[base] = cnt.get(base, 0) + 1; nm_ = f"{base}_{cnt[base]}"
         cap = (np.abs((S.vertices[S.faces] - c) @ ax).max(1) < 0.03) & (S.face_normals @ ax > 0.95) & \
               (np.linalg.norm(S.triangles_center - c, axis=1) < op["diameter"] * 1.2)
+        cap_area = float(S.area_faces[cap].sum())
         ops.append(dict(name=nm_, type="inlet" if nm_.startswith("inlet") else "outlet", centre_mm=[round(float(v), 3) for v in c],
                         outward_normal=[round(float(v), 4) for v in ax], equivalent_diameter_mm=round(float(op["diameter"]), 3),
-                        area_mm2=round(float(op["area"]), 3), straight_extension_mm=round(float(op["ext_len"]), 1), cap_faces=int(cap.sum())))
+                        area_mm2=round(cap_area, 3), section_area_mm2=round(float(op["area"]), 3),
+                        straight_extension_mm=round(float(op["ext_len"]), 1), cap_faces=int(cap.sum())))
     ops.sort(key=lambda q: q["name"])
     for q in ops: print(f"   {q['name']:15s} D={q['equivalent_diameter_mm']:.2f} mm  cap faces {q['cap_faces']}  end {q['centre_mm']}")
     stl = out / f"{a.model}_surface-remesh_{a.date}.stl"; S.export(stl)
@@ -442,7 +458,8 @@ def main():
                 small_holes_closed_flat=filled, openings=ops,
                 transform_from_source_frame=dict(origin_mm=[round(float(v), 4) for v in o], rotation_rows=np.round(R, 6).tolist(),
                                                  note="p_aligned = (p_source - origin) @ R.T"),
-                landmarks_source_frame=lm, x_flipped_to_put_basilar_posterior=flipped, recipe="tools/healthy-surface/make_cfd_surface.py (D1/D2 recipe, pitch %.2f mm)" % a.pitch)
+                landmarks_source_frame=lm, x_flipped_to_put_basilar_posterior=flipped, crop_length_mm=DD,
+                recipe="tools/healthy-surface/make_cfd_surface.py (crop %.1f mm, pitch %.2f mm)" % (DD, a.pitch))
     (out / f"{a.model}_openings_{a.date}.json").write_text(json.dumps(meta, indent=2))
     print(f"wrote {stl}: faces {len(S.faces)} watertight {S.is_watertight} volume {S.volume / 1000:.3f} mL")
     if a.png:

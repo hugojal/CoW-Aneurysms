@@ -1,0 +1,272 @@
+{
+  "case": "H1",
+  "source": "C:/Users/USER/AppData/Local/Temp/H1_IXI072_threshold025_20261115.stl",
+  "units": "mm",
+  "frame": "ring frame: origin = centroid of both ICA termini and basilar tip; ring plane = x-y; +x towards the ICA terminus with larger source x; +z superior (inlets below); +y = z cross x (posterior, basilar tip at +y). Right-handed. L/R labels assume +x = patient left (unverified, as for D1/D2).",
+  "faces": 64912,
+  "vertices": 32458,
+  "watertight": true,
+  "volume_mL": 3.336,
+  "surface_area_mm2": 4260.9,
+  "mean_edge_mm": 0.397,
+  "small_holes_closed_flat": 4,
+  "openings": [
+    {
+      "name": "inlet_BA",
+      "type": "inlet",
+      "centre_mm": [
+        -3.218,
+        7.783,
+        -33.8
+      ],
+      "outward_normal": [
+        -0.0761,
+        0.0715,
+        -0.9945
+      ],
+      "equivalent_diameter_mm": 3.395,
+      "area_mm2": 8.952,
+      "section_area_mm2": 9.05,
+      "straight_extension_mm": 17.0,
+      "cap_faces": 127
+    },
+    {
+      "name": "inlet_ICA_L",
+      "type": "inlet",
+      "centre_mm": [
+        35.62,
+        5.892,
+        -30.481
+      ],
+      "outward_normal": [
+        0.8386,
+        0.5422,
+        -0.0531
+      ],
+      "equivalent_diameter_mm": 3.357,
+      "area_mm2": 8.793,
+      "section_area_mm2": 8.85,
+      "straight_extension_mm": 16.8,
+      "cap_faces": 123
+    },
+    {
+      "name": "inlet_ICA_R",
+      "type": "inlet",
+      "centre_mm": [
+        -32.371,
+        20.061,
+        -29.302
+      ],
+      "outward_normal": [
+        -0.7642,
+        0.6316,
+        -0.1306
+      ],
+      "equivalent_diameter_mm": 3.313,
+      "area_mm2": 8.518,
+      "section_area_mm2": 8.62,
+      "straight_extension_mm": 16.6,
+      "cap_faces": 124
+    },
+    {
+      "name": "outlet_ACA_1",
+      "type": "outlet",
+      "centre_mm": [
+        2.708,
+        -17.078,
+        3.437
+      ],
+      "outward_normal": [
+        0.3385,
+        -0.6744,
+        0.6562
+      ],
+      "equivalent_diameter_mm": 2.121,
+      "area_mm2": 3.438,
+      "section_area_mm2": 3.533,
+      "straight_extension_mm": 6.4,
+      "cap_faces": 51
+    },
+    {
+      "name": "outlet_ACA_2",
+      "type": "outlet",
+      "centre_mm": [
+        -8.925,
+        -13.89,
+        -4.83
+      ],
+      "outward_normal": [
+        -0.7474,
+        -0.6058,
+        -0.2728
+      ],
+      "equivalent_diameter_mm": 1.706,
+      "area_mm2": 2.22,
+      "section_area_mm2": 2.286,
+      "straight_extension_mm": 5.1,
+      "cap_faces": 35
+    },
+    {
+      "name": "outlet_MCA_L_1",
+      "type": "outlet",
+      "centre_mm": [
+        30.628,
+        -26.041,
+        -7.313
+      ],
+      "outward_normal": [
+        0.5904,
+        -0.7904,
+        -0.1634
+      ],
+      "equivalent_diameter_mm": 1.698,
+      "area_mm2": 2.21,
+      "section_area_mm2": 2.264,
+      "straight_extension_mm": 5.1,
+      "cap_faces": 32
+    },
+    {
+      "name": "outlet_MCA_L_2",
+      "type": "outlet",
+      "centre_mm": [
+        31.2,
+        -21.977,
+        3.824
+      ],
+      "outward_normal": [
+        0.4991,
+        -0.7924,
+        0.3508
+      ],
+      "equivalent_diameter_mm": 1.775,
+      "area_mm2": 2.407,
+      "section_area_mm2": 2.474,
+      "straight_extension_mm": 5.3,
+      "cap_faces": 32
+    },
+    {
+      "name": "outlet_MCA_R_1",
+      "type": "outlet",
+      "centre_mm": [
+        -45.789,
+        -6.502,
+        -8.242
+      ],
+      "outward_normal": [
+        -0.9815,
+        0.1214,
+        -0.1478
+      ],
+      "equivalent_diameter_mm": 2.478,
+      "area_mm2": 4.737,
+      "section_area_mm2": 4.822,
+      "straight_extension_mm": 7.4,
+      "cap_faces": 67
+    },
+    {
+      "name": "outlet_PCA_L_1",
+      "type": "outlet",
+      "centre_mm": [
+        21.912,
+        11.58,
+        -9.902
+      ],
+      "outward_normal": [
+        0.6164,
+        0.6058,
+        -0.503
+      ],
+      "equivalent_diameter_mm": 1.674,
+      "area_mm2": 2.109,
+      "section_area_mm2": 2.2,
+      "straight_extension_mm": 5.0,
+      "cap_faces": 31
+    },
+    {
+      "name": "outlet_PCA_R_1",
+      "type": "outlet",
+      "centre_mm": [
+        -11.115,
+        20.202,
+        -7.329
+      ],
+      "outward_normal": [
+        -0.3084,
+        0.9203,
+        -0.2407
+      ],
+      "equivalent_diameter_mm": 1.811,
+      "area_mm2": 2.48,
+      "section_area_mm2": 2.577,
+      "straight_extension_mm": 5.4,
+      "cap_faces": 37
+    }
+  ],
+  "transform_from_source_frame": {
+    "origin_mm": [
+      -1.1,
+      25.2,
+      6.4
+    ],
+    "rotation_rows": [
+      [
+        -0.957966,
+        -0.285548,
+        -0.027634
+      ],
+      [
+        0.286815,
+        -0.951212,
+        -0.113724
+      ],
+      [
+        0.006188,
+        -0.11687,
+        0.993128
+      ]
+    ],
+    "note": "p_aligned = (p_source - origin) @ R.T"
+  },
+  "landmarks_source_frame": {
+    "note": "Frame of H1_segmentation-mra_20261107.stl = NIfTI world (sform), mm, RAS (+x right, +y anterior, +z superior). Read off the 0.3 mm skeleton, 07/11/2026. ICA stumps 3 mm inside the faint ends at the bottom of the slab (the cut then falls 6 mm in). BA stump on the ascending basilar, above the vertebral junction (-10, 17, -22) and its horizontal bend; the vertebral arteries beyond it are dropped. Hubs: left ICA terminus, right ICA terminus, basilar tip (where the two PCA paths part).",
+    "hubs": [
+      [
+        -16.2,
+        26.1,
+        6.3
+      ],
+      [
+        15.0,
+        35.4,
+        7.8
+      ],
+      [
+        -2.1,
+        14.1,
+        5.1
+      ]
+    ],
+    "inlets": {
+      "ICA": [
+        [
+          -24.9,
+          23.4,
+          -23.4
+        ],
+        [
+          23.7,
+          23.1,
+          -23.1
+        ]
+      ],
+      "BA": [
+        1.5,
+        21.0,
+        -15.0
+      ]
+    }
+  },
+  "x_flipped_to_put_basilar_posterior": true,
+  "crop_length_mm": 30.0,
+  "recipe": "tools/healthy-surface/make_cfd_surface.py (crop 30.0 mm, pitch 0.30 mm)"
+}

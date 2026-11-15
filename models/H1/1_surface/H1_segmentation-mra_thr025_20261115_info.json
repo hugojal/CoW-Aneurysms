@@ -1,0 +1,23 @@
+{
+ "background": 48.0,
+ "white": 264.0,
+ "gamma": 1.5,
+ "thr": 0.25,
+ "thr_raw": 133.71965680628279,
+ "iso": 0.25,
+ "sigma": 0.2,
+ "taubin": 20,
+ "box": [
+  140,
+  380,
+  170,
+  390,
+  0,
+  100
+ ],
+ "voxels": 247816,
+ "components_at_threshold": 111,
+ "faces": 266002,
+ "watertight": true,
+ "volume_mL": 3.8600118730895496
+}

@@ -4,13 +4,13 @@ H1 is the healthy comparison slot. The received 06/11 candidate bundle is labell
 
 | Step | Commit message starts with | Status | Files |
 |---|---|---|---|
-| segmentation | `H1 segmentation:` | MRA segmentation generated 07/11; surface generation/validation pending | `data/healthy/` (git-ignored), settings in `H1_segmentation-mra_20261107_info.json` |
-| surface-clean | `H1 surface-clean:` | 06/11 supplied candidate bundle superseded; MRA segmentation is the active source | `1_surface/` |
-| surface-remesh | `H1 surface-remesh:` | pending; 06/11 candidate bundle is not CFD-ready and is superseded | `1_surface/` |
-| volume-mesh | `H1 volume-mesh:` | todo | `2_volume-mesh/` |
+| segmentation | `H1 segmentation:` | candidate regenerated at threshold 0.25, 15/11; visual/clinical acceptance pending | `1_surface/H1_segmentation-mra_thr025_20261115.stl` and `_info.json` |
+| surface-clean | `H1 surface-clean:` | candidate cleaned and topologically validated, 15/11 | `1_surface/H1_surface-remesh_thr025_20261115.stl` |
+| surface-remesh | `H1 surface-remesh:` | candidate with 3 inlets, 7 outlets and named zones; ready for volume meshing | surface, openings JSON and zoned STL in `1_surface/` |
+| volume-mesh | `H1 volume-mesh:` | pending Fluent Meshing | `2_volume-mesh/` |
 | fluent-setup | `H1 fluent-setup:` | todo | `3_fluent-setup/` |
 | results | `H1 results:` | todo | `4_results/` |
 
-The 06/11 processing bundle and its diagnostics are kept together in `1_surface/cow_meshing_candidate_20261106/`; it is a separate, superseded CASILab/UNC candidate. The active IXI072 MRA source and the byte-for-byte provenance check are recorded in `1_surface/NOTES.md`. The old candidate's centerlines and cut/remesh fail validation, and its attempted MeshFix repair was rejected because it removes substantial geometry. Attempts to generate the active MRA surface found only two outlet candidates. Final cleanup did not finish after more than 2,200 CPU seconds; a larger ray batch reached about 21 GB RAM and was stopped. No validated surface, volume mesh, or H1 simulation is ready yet. See the bundle README.
+The 06/11 bundle is a separate, superseded CASILab/UNC candidate; the active MRA source and byte-for-byte provenance check are in `1_surface/NOTES.md`. A 0.25 segmentation threshold and 30 mm crop yielded a validated candidate with 3 inlets and 7 outlets. The crop differs from the usual 45 mm and must be disclosed in comparisons. Fluent volume meshing and simulation remain pending. See the surface notes for QC and processing details.
 
 File names for accepted pipeline outputs are `<MODEL>_<step>_<variant>_<date>.<ext>`; the step in the name is the last step applied. Rules: [docs/09](../../docs/09-repo-workflow.md).

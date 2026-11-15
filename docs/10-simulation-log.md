@@ -15,6 +15,10 @@ What was meshed and simulated, which runs are valid, and every problem found on 
 
 ## Incidents
 
+### I-18 (15/11/2026): H1 replacement surface generated from the MRA
+
+The first MRA surface attempt found only two outlets and stalled during cleanup (I-13 update). A second candidate used threshold 0.25 and a 30 mm crop, exposing 3 inlets and 7 outlets. The final surface is watertight, one component, and has no boundary/non-manifold edges or self-intersections; the ten boundary zones are named in the zoned STL. Full settings and QC are in `models/H1/1_surface/NOTES.md`. This differs from the standard 45 mm crop; keep it marked as a candidate and disclose the processing deviation. **Volume meshing and CFD are still pending.**
+
 ### I-17 (14/11/2026): H2's superior cerebellar arteries (probably) removed, remeshed and run again
 - **Problem:** on both sides a thin vessel (about 1.4 mm) leaves the basilar tip beside the P1 and runs to the P2.
   - On the right it was fused to the P2, as in the segmentation, opening a second basilar-to-PCA channel. On the left the team had separated it into a closed stub.

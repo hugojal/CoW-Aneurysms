@@ -1,5 +1,19 @@
 # H1 surface — check of the candidate bundle, 06/11/2026 (Hugo, scripted)
 
+## Active MRA replacement: candidate surface, 15/11/2026
+
+Source is the IXI MRA already documented below. The candidate segmentation was regenerated with the existing MRA pipeline at threshold 0.25 (normalised; raw threshold about 134), retaining the same crop box, smoothing and largest-component selection. It contains 247,816 threshold voxels, 266,002 faces, and 3.860 mL. The older 0.30 segmentation remains unchanged.
+
+`make_cfd_surface.py` used `H1_landmarks_20261107.json`, `--crop-length 30 --r-out 0.6`. This 30 mm crop deliberately differs from the usual 45 mm recipe: at this threshold it exposes seven outlet candidates, including both PCAs, two ACAs and three MCAs; other tested crop lengths did not. The candidate has 3 inlets (BA, left ICA, right ICA) and 7 outlets (ACA_1/2, MCA_L_1/2, MCA_R_1, PCA_L/R). Outlet cut diameters are 1.67–2.48 mm; inlet diameters 3.31–3.40 mm. Cut aspect ratios are 0.78–1.09.
+
+Outputs:
+- `H1_segmentation-mra_thr025_20261115.stl` and `_info.json`
+- `H1_surface-remesh_thr025_20261115.stl`
+- `H1_openings_thr025_20261115.json`
+- `H1_surface-remesh_zones_thr025_20261115.stl` (10 named boundary solids plus wall)
+
+Independent surface QC: 64,912 faces, 32,458 vertices, one connected component, watertight, consistent winding, zero boundary/non-manifold edges, zero self-intersecting faces; volume 3.336 mL. Zoned cap areas match the cap triangles. This is a candidate, not yet clinically reviewed. Volume meshing and simulation have not been run. The changed threshold and crop must be recorded as a limitation in cross-model comparisons.
+
 Bundle: `cow_meshing_candidate_20261106/` (68-year-old case, same centreline / radius-aware remesh / cut pipeline as H2). Not CFD-ready.
 
 - Input `CoW_patient_68years.stl`: one connected, closed piece, 30,346 faces, 91 x 68 x 63 mm.
