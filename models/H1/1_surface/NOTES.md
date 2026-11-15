@@ -1,6 +1,17 @@
 # H1 surface — check of the candidate bundle, 06/11/2026 (Hugo, scripted)
 
-## Active MRA replacement: candidate surface, 15/11/2026
+## Current: smooth tube rebuild, 15/11/2026 (`H1_surface-remesh_tube-rebuild_20261115.stl` + `H1_openings_tube-rebuild_20261115.json`)
+- **Why:** the thr025 surface had sudden calibre changes along the vessels (thin, then thick, then thin again) and ragged extensions. `tools/healthy-surface/calibre_profile.py` found 40 of 1,249 centreline points more than 25 % off their local median (worst 5.5x; H2 has none, worst 1.3x).
+- **How:** the whole surface was rebuilt from its centrelines: `smooth_rebuild.py <thr025 surface> <thr025 openings> <out> <out openings> --fill 1 --trim 1 --trim-add 0 --window 4 --r-smooth 2 --sigma 0.2`.
+  - With fill = trim = 1 and no added margin the result is the tube field only: round cones along the smoothed centrelines, with the radius taken as a running median (+-4 mm) and then a Gaussian average (2 mm) along each vessel (new `--r-smooth` option).
+  - Each inlet and outlet is a straight cylinder of its opening diameter with a flat cap, at the same planes as before.
+- **Checks:** 53,954 faces, 3.065 mL (was 3.336: bulges trimmed), watertight, one piece, no self-intersections. Calibre jumps: 4 of 1,238 points (worst 1.42x); variation along a vessel 0.094 (was 0.137; H2 0.088). Figure: `H1_tube-rebuild_check_20261115.png` (top view before/after and diameter along the 8 longest vessels).
+- **Topology unchanged:** 10 vessel ends = the 10 openings (the extra 7 ends before were bumps). Neither surface has a closed ring: the skeleton loops in both are 0.8 mm voxel artefacts, so H1 has no closed AComm/PCom circuit in this segmentation.
+- **Openings (mm², before -> after):** BA 8.95 -> 8.90, ICA_L 8.79 -> 8.60, ICA_R 8.52 -> 8.48, ACA_1 3.44 -> 3.27, ACA_2 2.22 -> 2.02, MCA_L_1 2.21 -> 2.47, MCA_L_2 2.41 -> 2.22, MCA_R_1 4.74 -> 4.70, PCA_L 2.11 -> 2.07, PCA_R 2.48 -> 2.32.
+- **Still to check:** a small rounded bulge remains near the anterior junction (visible in the top view; it was a bump before too).
+- **Consequence:** the 15/11 volume mesh and Fluent case were made from the thr025 surface and are now superseded; remesh with the round-4 chain before running.
+
+## Active MRA replacement: candidate surface, 15/11/2026 (superseded by the tube rebuild above)
 
 Source is the IXI MRA already documented below. The candidate segmentation was regenerated with the existing MRA pipeline at threshold 0.25 (normalised; raw threshold about 134), retaining the same crop box, smoothing and largest-component selection. It contains 247,816 threshold voxels, 266,002 faces, and 3.860 mL. The older 0.30 segmentation remains unchanged.
 

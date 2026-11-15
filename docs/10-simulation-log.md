@@ -15,6 +15,11 @@ What was meshed and simulated, which runs are valid, and every problem found on 
 
 ## Incidents
 
+### I-19 (15/11/2026): H1 surface rebuilt as smooth tubes; mesh and case to redo
+- **Problem:** the thr025 H1 surface changed calibre abruptly along the vessels (40 of 1,249 centreline points more than 25 % off the local median, worst 5.5x) and its extensions were not clean cylinders.
+- **Fix:** `smooth_rebuild.py --fill 1 --trim 1 --trim-add 0 --window 4 --r-smooth 2 --sigma 0.2`: the surface is rebuilt from the centrelines and the smoothed radius, with cylindrical extensions and flat caps. Calibre jumps 4 (worst 1.42x), 3.065 mL, watertight, no self-intersections, same 10 openings. Details: `models/H1/1_surface/NOTES.md`.
+- The 15/11 H1 volume mesh and Fluent case (made from the thr025 surface) are superseded; not yet remeshed.
+
 ### I-18 (15/11/2026): H1 replacement surface and first volume-mesh candidates
 
 The first MRA surface attempt found only two outlets and stalled during cleanup (I-13 update). A second candidate used threshold 0.25 and a 30 mm crop, exposing 3 inlets and 7 outlets. The final surface is watertight, one component, and has no boundary/non-manifold edges or self-intersections; the ten boundary zones are named in the zoned STL. Full settings and QC are in `models/H1/1_surface/NOTES.md`. This differs from the standard 45 mm crop; keep it marked as a candidate and disclose the processing deviation.
