@@ -1,0 +1,734 @@
+{
+ "D1_A": {
+  "angle_deg": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "ICA terminus R": 2,
+    "ICA terminus L": 3,
+    "MCA bifurcation L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "diameter_ratio": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "MCA bifurcation R": 2,
+    "MCA bifurcation L": 3,
+    "Basilar tip": 4,
+    "ICA terminus L": 5
+   }
+  },
+  "wss_mean_pa": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation L": 1,
+    "MCA bifurcation R": 2,
+    "ICA terminus R": 3,
+    "ICA terminus L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "wss_p99_pa": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation L": 1,
+    "MCA bifurcation R": 2,
+    "ICA terminus R": 3,
+    "ICA terminus L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "wss_relative": {
+   "n": 5,
+   "ranks": {
+    "Basilar tip": 1,
+    "MCA bifurcation L": 2,
+    "MCA bifurcation R": 3,
+    "ICA terminus R": 4,
+    "ICA terminus L": 5
+   }
+  },
+  "wss_grad_p99_pa_mm": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation L": 1,
+    "ICA terminus R": 2,
+    "ICA terminus L": 3,
+    "MCA bifurcation R": 4,
+    "Basilar tip": 5
+   }
+  },
+  "p_imp_pa": {
+   "n": 5,
+   "ranks": {
+    "Basilar tip": 1,
+    "MCA bifurcation L": 2,
+    "ICA terminus L": 3,
+    "ICA terminus R": 4,
+    "MCA bifurcation R": 5
+   }
+  },
+  "pt_imp_pa": {
+   "n": 5,
+   "ranks": {
+    "Basilar tip": 1,
+    "MCA bifurcation L": 2,
+    "ICA terminus L": 3,
+    "ICA terminus R": 4,
+    "MCA bifurcation R": 5
+   }
+  },
+  "v_imp_m_s": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation L": 1,
+    "ICA terminus L": 2,
+    "ICA terminus R": 3,
+    "Basilar tip": 4,
+    "MCA bifurcation R": 5
+   }
+  },
+  "v_imp_over_U": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation L": 1,
+    "Basilar tip": 2,
+    "ICA terminus R": 3,
+    "ICA terminus L": 4,
+    "MCA bifurcation R": 5
+   }
+  },
+  "U_ratio": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "ICA terminus L": 2,
+    "Basilar tip": 3,
+    "MCA bifurcation L": 4,
+    "MCA bifurcation R": 5
+   }
+  },
+  "sec_parent": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "ICA terminus L": 2,
+    "MCA bifurcation R": 3,
+    "MCA bifurcation L": 4,
+    "Basilar tip": 5
+   }
+  }
+ },
+ "D1_R": {
+  "angle_deg": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus L": 1,
+    "ICA terminus R": 2,
+    "MCA bifurcation R": 3,
+    "MCA bifurcation L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "diameter_ratio": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "ICA terminus R": 2,
+    "MCA bifurcation L": 3,
+    "ICA terminus L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "wss_mean_pa": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation L": 1,
+    "MCA bifurcation R": 2,
+    "ICA terminus R": 3,
+    "ICA terminus L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "wss_p99_pa": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation L": 1,
+    "MCA bifurcation R": 2,
+    "ICA terminus R": 3,
+    "ICA terminus L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "wss_relative": {
+   "n": 5,
+   "ranks": {
+    "Basilar tip": 1,
+    "MCA bifurcation L": 2,
+    "MCA bifurcation R": 3,
+    "ICA terminus R": 4,
+    "ICA terminus L": 5
+   }
+  },
+  "wss_grad_p99_pa_mm": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation L": 1,
+    "ICA terminus L": 2,
+    "ICA terminus R": 3,
+    "MCA bifurcation R": 4,
+    "Basilar tip": 5
+   }
+  },
+  "p_imp_pa": {
+   "n": 5,
+   "ranks": {
+    "Basilar tip": 1,
+    "MCA bifurcation L": 2,
+    "ICA terminus L": 3,
+    "ICA terminus R": 4,
+    "MCA bifurcation R": 5
+   }
+  },
+  "pt_imp_pa": {
+   "n": 5,
+   "ranks": {
+    "Basilar tip": 1,
+    "MCA bifurcation L": 2,
+    "ICA terminus L": 3,
+    "ICA terminus R": 4,
+    "MCA bifurcation R": 5
+   }
+  },
+  "v_imp_m_s": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation L": 1,
+    "ICA terminus L": 2,
+    "ICA terminus R": 3,
+    "Basilar tip": 4,
+    "MCA bifurcation R": 5
+   }
+  },
+  "v_imp_over_U": {
+   "n": 5,
+   "ranks": {
+    "Basilar tip": 1,
+    "MCA bifurcation L": 2,
+    "ICA terminus R": 3,
+    "ICA terminus L": 4,
+    "MCA bifurcation R": 5
+   }
+  },
+  "U_ratio": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "Basilar tip": 2,
+    "ICA terminus L": 3,
+    "MCA bifurcation L": 4,
+    "MCA bifurcation R": 5
+   }
+  },
+  "sec_parent": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "ICA terminus L": 2,
+    "MCA bifurcation L": 3,
+    "MCA bifurcation R": 4,
+    "Basilar tip": 5
+   }
+  }
+ },
+ "D2_A": {
+  "angle_deg": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "MCA bifurcation R": 2,
+    "ICA terminus L": 3,
+    "Basilar tip": 4,
+    "MCA bifurcation L": 5
+   }
+  },
+  "diameter_ratio": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "Basilar tip": 2,
+    "ICA terminus L": 3,
+    "ICA terminus R": 4,
+    "MCA bifurcation L": 5
+   }
+  },
+  "wss_mean_pa": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "ICA terminus R": 2,
+    "MCA bifurcation L": 3,
+    "ICA terminus L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "wss_p99_pa": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "MCA bifurcation L": 2,
+    "ICA terminus R": 3,
+    "ICA terminus L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "wss_relative": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "ICA terminus R": 2,
+    "MCA bifurcation L": 3,
+    "Basilar tip": 4,
+    "ICA terminus L": 5
+   }
+  },
+  "wss_grad_p99_pa_mm": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "MCA bifurcation L": 2,
+    "ICA terminus R": 3,
+    "ICA terminus L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "p_imp_pa": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "ICA terminus L": 2,
+    "Basilar tip": 3,
+    "MCA bifurcation L": 4,
+    "MCA bifurcation R": 5
+   }
+  },
+  "pt_imp_pa": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "ICA terminus L": 2,
+    "MCA bifurcation R": 3,
+    "Basilar tip": 4,
+    "MCA bifurcation L": 5
+   }
+  },
+  "v_imp_m_s": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "MCA bifurcation L": 2,
+    "ICA terminus R": 3,
+    "ICA terminus L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "v_imp_over_U": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation L": 1,
+    "MCA bifurcation R": 2,
+    "ICA terminus R": 3,
+    "ICA terminus L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "U_ratio": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "ICA terminus L": 2,
+    "Basilar tip": 3,
+    "MCA bifurcation L": 4,
+    "MCA bifurcation R": 5
+   }
+  },
+  "sec_parent": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "ICA terminus L": 2,
+    "MCA bifurcation R": 3,
+    "MCA bifurcation L": 4,
+    "Basilar tip": 5
+   }
+  }
+ },
+ "D2_R": {
+  "angle_deg": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "MCA bifurcation R": 2,
+    "ICA terminus L": 3,
+    "Basilar tip": 4,
+    "MCA bifurcation L": 5
+   }
+  },
+  "diameter_ratio": {
+   "n": 5,
+   "ranks": {
+    "Basilar tip": 1,
+    "ICA terminus L": 2,
+    "ICA terminus R": 3,
+    "MCA bifurcation R": 4,
+    "MCA bifurcation L": 5
+   }
+  },
+  "wss_mean_pa": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "ICA terminus R": 2,
+    "MCA bifurcation L": 3,
+    "ICA terminus L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "wss_p99_pa": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "MCA bifurcation L": 2,
+    "ICA terminus R": 3,
+    "ICA terminus L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "wss_relative": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "MCA bifurcation L": 2,
+    "ICA terminus R": 3,
+    "Basilar tip": 4,
+    "ICA terminus L": 5
+   }
+  },
+  "wss_grad_p99_pa_mm": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "MCA bifurcation L": 2,
+    "ICA terminus R": 3,
+    "ICA terminus L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "p_imp_pa": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "ICA terminus L": 2,
+    "Basilar tip": 3,
+    "MCA bifurcation R": 4,
+    "MCA bifurcation L": 5
+   }
+  },
+  "pt_imp_pa": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "ICA terminus L": 2,
+    "Basilar tip": 3,
+    "MCA bifurcation R": 4,
+    "MCA bifurcation L": 5
+   }
+  },
+  "v_imp_m_s": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "MCA bifurcation L": 2,
+    "ICA terminus R": 3,
+    "ICA terminus L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "v_imp_over_U": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation L": 1,
+    "ICA terminus R": 2,
+    "MCA bifurcation R": 3,
+    "ICA terminus L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "U_ratio": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "ICA terminus L": 2,
+    "Basilar tip": 3,
+    "MCA bifurcation L": 4,
+    "MCA bifurcation R": 5
+   }
+  },
+  "sec_parent": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "ICA terminus L": 2,
+    "MCA bifurcation L": 3,
+    "MCA bifurcation R": 4,
+    "Basilar tip": 5
+   }
+  }
+ },
+ "H1": {
+  "angle_deg": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "ICA terminus R": 2,
+    "MCA bifurcation L": 3,
+    "Basilar tip": 4,
+    "ICA terminus L": 5
+   }
+  },
+  "diameter_ratio": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "ICA terminus L": 2,
+    "Basilar tip": 3,
+    "MCA bifurcation L": 4,
+    "MCA bifurcation R": 5
+   }
+  },
+  "wss_mean_pa": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "MCA bifurcation L": 2,
+    "Basilar tip": 3,
+    "ICA terminus L": 4,
+    "ICA terminus R": 5
+   }
+  },
+  "wss_p99_pa": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "MCA bifurcation L": 2,
+    "Basilar tip": 3,
+    "ICA terminus L": 4,
+    "ICA terminus R": 5
+   }
+  },
+  "wss_relative": {
+   "n": 5,
+   "ranks": {
+    "Basilar tip": 1,
+    "MCA bifurcation L": 2,
+    "MCA bifurcation R": 3,
+    "ICA terminus L": 4,
+    "ICA terminus R": 5
+   }
+  },
+  "wss_grad_p99_pa_mm": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "Basilar tip": 2,
+    "ICA terminus L": 3,
+    "MCA bifurcation L": 4,
+    "ICA terminus R": 5
+   }
+  },
+  "p_imp_pa": {
+   "n": 5,
+   "ranks": {
+    "Basilar tip": 1,
+    "ICA terminus R": 2,
+    "ICA terminus L": 3,
+    "MCA bifurcation R": 4,
+    "MCA bifurcation L": 5
+   }
+  },
+  "pt_imp_pa": {
+   "n": 5,
+   "ranks": {
+    "Basilar tip": 1,
+    "ICA terminus R": 2,
+    "MCA bifurcation R": 3,
+    "ICA terminus L": 4,
+    "MCA bifurcation L": 5
+   }
+  },
+  "v_imp_m_s": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "Basilar tip": 2,
+    "MCA bifurcation L": 3,
+    "ICA terminus L": 4,
+    "ICA terminus R": 5
+   }
+  },
+  "v_imp_over_U": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "ICA terminus L": 2,
+    "Basilar tip": 3,
+    "MCA bifurcation L": 4,
+    "ICA terminus R": 5
+   }
+  },
+  "U_ratio": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus L": 1,
+    "ICA terminus R": 2,
+    "Basilar tip": 3,
+    "MCA bifurcation L": 4,
+    "MCA bifurcation R": 5
+   }
+  },
+  "sec_parent": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus L": 1,
+    "ICA terminus R": 2,
+    "MCA bifurcation R": 3,
+    "Basilar tip": 4,
+    "MCA bifurcation L": 5
+   }
+  }
+ },
+ "H2": {
+  "angle_deg": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "ICA terminus L": 2,
+    "Basilar tip": 3,
+    "MCA bifurcation L": 4,
+    "MCA bifurcation R": 5
+   }
+  },
+  "diameter_ratio": {
+   "n": 5,
+   "ranks": {
+    "Basilar tip": 1,
+    "MCA bifurcation L": 2,
+    "MCA bifurcation R": 3,
+    "ICA terminus R": 4,
+    "ICA terminus L": 5
+   }
+  },
+  "wss_mean_pa": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "ICA terminus R": 2,
+    "MCA bifurcation L": 3,
+    "ICA terminus L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "wss_p99_pa": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "ICA terminus R": 2,
+    "MCA bifurcation L": 3,
+    "ICA terminus L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "wss_relative": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "Basilar tip": 2,
+    "ICA terminus L": 3,
+    "MCA bifurcation L": 4,
+    "ICA terminus R": 5
+   }
+  },
+  "wss_grad_p99_pa_mm": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "MCA bifurcation R": 2,
+    "MCA bifurcation L": 3,
+    "ICA terminus L": 4,
+    "Basilar tip": 5
+   }
+  },
+  "p_imp_pa": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "Basilar tip": 2,
+    "MCA bifurcation R": 3,
+    "ICA terminus L": 4,
+    "MCA bifurcation L": 5
+   }
+  },
+  "pt_imp_pa": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "MCA bifurcation R": 2,
+    "Basilar tip": 3,
+    "ICA terminus L": 4,
+    "MCA bifurcation L": 5
+   }
+  },
+  "v_imp_m_s": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "ICA terminus R": 2,
+    "MCA bifurcation L": 3,
+    "Basilar tip": 4,
+    "ICA terminus L": 5
+   }
+  },
+  "v_imp_over_U": {
+   "n": 5,
+   "ranks": {
+    "MCA bifurcation R": 1,
+    "ICA terminus R": 2,
+    "Basilar tip": 3,
+    "MCA bifurcation L": 4,
+    "ICA terminus L": 5
+   }
+  },
+  "U_ratio": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus L": 1,
+    "MCA bifurcation R": 2,
+    "ICA terminus R": 3,
+    "Basilar tip": 4,
+    "MCA bifurcation L": 5
+   }
+  },
+  "sec_parent": {
+   "n": 5,
+   "ranks": {
+    "ICA terminus R": 1,
+    "ICA terminus L": 2,
+    "MCA bifurcation L": 3,
+    "MCA bifurcation R": 4,
+    "Basilar tip": 5
+   }
+  }
+ }
+}

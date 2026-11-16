@@ -1,0 +1,183 @@
+{
+  "model": "D2_R",
+  "surface": "C:\\Users\\hugoj\\Desktop\\UNI\\3er\\MOs\\Project\\models\\D2_R\\1_surface\\D2_R_surface-remesh_script-fill_aca2-open_20261101.stl",
+  "pitch_mm": 0.3,
+  "reach_mm": 5.0,
+  "bifurcations": {
+    "ICA terminus L": {
+      "point_mm": [
+        12.6,
+        -4.5,
+        2.4
+      ],
+      "bifurcation_angle_deg": 127.2,
+      "daughter_angles_to_parent_deg": {
+        "MCA": 31.6,
+        "ACA (A1)": 121.4
+      },
+      "diameters_mm": {
+        "parent": 3.6,
+        "MCA": 3.06,
+        "ACA (A1)": 2.75
+      },
+      "smaller_angle_daughter": "MCA",
+      "directions": {
+        "parent_back": [
+          -0.9058,
+          -0.0697,
+          -0.418
+        ],
+        "MCA": [
+          0.8729,
+          -0.4364,
+          0.2182
+        ],
+        "ACA (A1)": [
+          -0.8321,
+          0.0,
+          0.5547
+        ]
+      }
+    },
+    "MCA bifurcation L": {
+      "point_mm": [
+        33.6,
+        -12.3,
+        4.5
+      ],
+      "bifurcation_angle_deg": 45.1,
+      "daughter_angles_to_parent_deg": {
+        "M2 to MCA_L_1": 41.9,
+        "M2 to MCA_L_2": 85.9
+      },
+      "diameters_mm": {
+        "parent": 2.47,
+        "M2 to MCA_L_1": 1.9,
+        "M2 to MCA_L_2": 1.27
+      },
+      "smaller_angle_daughter": "M2 to MCA_L_1",
+      "directions": {
+        "parent_back": [
+          -0.8381,
+          0.4191,
+          -0.3492
+        ],
+        "M2 to MCA_L_1": [
+          0.8823,
+          0.2941,
+          0.3676
+        ],
+        "M2 to MCA_L_2": [
+          0.5145,
+          0.8575,
+          0.0
+        ]
+      }
+    },
+    "ICA terminus R": {
+      "point_mm": [
+        -16.2,
+        -6.0,
+        3.3
+      ],
+      "bifurcation_angle_deg": 148.2,
+      "daughter_angles_to_parent_deg": {
+        "MCA": 9.3,
+        "ACA (A1)": 144.8
+      },
+      "diameters_mm": {
+        "parent": 3.7,
+        "MCA": 3.0,
+        "ACA (A1)": 2.65
+      },
+      "smaller_angle_daughter": "MCA",
+      "directions": {
+        "parent_back": [
+          0.8066,
+          0.2933,
+          -0.5133
+        ],
+        "MCA": [
+          -0.7918,
+          -0.4319,
+          0.4319
+        ],
+        "ACA (A1)": [
+          0.9532,
+          0.2933,
+          0.0733
+        ]
+      }
+    },
+    "MCA bifurcation R": {
+      "point_mm": [
+        -37.2,
+        -11.1,
+        6.6
+      ],
+      "bifurcation_angle_deg": 114.4,
+      "daughter_angles_to_parent_deg": {
+        "M2 to MCA_R_1": 106.3,
+        "M2 to MCA_R_2": 85.7
+      },
+      "diameters_mm": {
+        "parent": 3.0,
+        "M2 to MCA_R_1": 1.94,
+        "M2 to MCA_R_2": 2.2
+      },
+      "smaller_angle_daughter": "M2 to MCA_R_2",
+      "directions": {
+        "parent_back": [
+          0.9754,
+          0.0697,
+          0.209
+        ],
+        "M2 to MCA_R_1": [
+          0.1342,
+          -0.4698,
+          0.8725
+        ],
+        "M2 to MCA_R_2": [
+          -0.1638,
+          0.9831,
+          0.0819
+        ]
+      }
+    },
+    "Basilar tip": {
+      "point_mm": [
+        2.4,
+        6.9,
+        -0.3
+      ],
+      "bifurcation_angle_deg": 88.1,
+      "daughter_angles_to_parent_deg": {
+        "PCA L (P1)": 14.4,
+        "PCA R (P1)": 82.3
+      },
+      "diameters_mm": {
+        "parent": 3.5,
+        "PCA L (P1)": 3.75,
+        "PCA R (P1)": 2.24
+      },
+      "smaller_angle_daughter": "PCA L (P1)",
+      "directions": {
+        "parent_back": [
+          -0.418,
+          -0.0697,
+          -0.9058
+        ],
+        "PCA L (P1)": [
+          0.3123,
+          -0.1562,
+          0.937
+        ],
+        "PCA R (P1)": [
+          -0.5521,
+          0.7591,
+          0.345
+        ]
+      }
+    }
+  }
+}

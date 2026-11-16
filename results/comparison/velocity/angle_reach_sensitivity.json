@@ -1,0 +1,140 @@
+{
+ "D1_A": {
+  "2.0": {
+   "ICA terminus L": 130.0,
+   "MCA bifurcation L": 111.3,
+   "ICA terminus R": 137.3,
+   "MCA bifurcation R": 146.5,
+   "Basilar tip": 86.4
+  },
+  "3.0": {
+   "ICA terminus L": 135.0,
+   "MCA bifurcation L": 100.0,
+   "ICA terminus R": 137.4,
+   "MCA bifurcation R": 142.3,
+   "Basilar tip": 68.6
+  },
+  "5.0": {
+   "ICA terminus L": 150.2,
+   "MCA bifurcation L": 88.1,
+   "ICA terminus R": 126.6,
+   "MCA bifurcation R": 131.2,
+   "Basilar tip": 43.6
+  }
+ },
+ "D1_R": {
+  "2.0": {
+   "ICA terminus L": 132.8,
+   "MCA bifurcation L": 111.3,
+   "ICA terminus R": 137.3,
+   "MCA bifurcation R": 141.0,
+   "Basilar tip": 86.4
+  },
+  "3.0": {
+   "ICA terminus L": 141.9,
+   "MCA bifurcation L": 102.2,
+   "ICA terminus R": 137.4,
+   "MCA bifurcation R": 133.3,
+   "Basilar tip": 74.8
+  },
+  "5.0": {
+   "ICA terminus L": 150.9,
+   "MCA bifurcation L": 91.5,
+   "ICA terminus R": 128.2,
+   "MCA bifurcation R": 133.6,
+   "Basilar tip": 44.9
+  }
+ },
+ "D2_A": {
+  "2.0": {
+   "ICA terminus L": 101.1,
+   "MCA bifurcation L": 62.3,
+   "ICA terminus R": 132.8,
+   "MCA bifurcation R": 140.3,
+   "Basilar tip": 76.8
+  },
+  "3.0": {
+   "ICA terminus L": 113.7,
+   "MCA bifurcation L": 49.8,
+   "ICA terminus R": 150.5,
+   "MCA bifurcation R": 139.1,
+   "Basilar tip": 83.3
+  },
+  "5.0": {
+   "ICA terminus L": 127.2,
+   "MCA bifurcation L": 45.8,
+   "ICA terminus R": 155.9,
+   "MCA bifurcation R": 111.7,
+   "Basilar tip": 93.9
+  }
+ },
+ "D2_R": {
+  "2.0": {
+   "ICA terminus L": 101.1,
+   "MCA bifurcation L": 62.3,
+   "ICA terminus R": 126.0,
+   "MCA bifurcation R": 155.4,
+   "Basilar tip": 61.9
+  },
+  "3.0": {
+   "ICA terminus L": 112.5,
+   "MCA bifurcation L": 49.8,
+   "ICA terminus R": 135.6,
+   "MCA bifurcation R": 132.3,
+   "Basilar tip": 73.3
+  },
+  "5.0": {
+   "ICA terminus L": 127.2,
+   "MCA bifurcation L": 45.1,
+   "ICA terminus R": 148.2,
+   "MCA bifurcation R": 114.4,
+   "Basilar tip": 88.1
+  }
+ },
+ "H1": {
+  "2.0": {
+   "ICA terminus L": 114.5,
+   "MCA bifurcation L": 105.1,
+   "ICA terminus R": 117.9,
+   "MCA bifurcation R": 121.5,
+   "Basilar tip": 112.3
+  },
+  "3.0": {
+   "ICA terminus L": 108.7,
+   "MCA bifurcation L": 113.7,
+   "ICA terminus R": 122.0,
+   "MCA bifurcation R": 142.1,
+   "Basilar tip": 109.1
+  },
+  "5.0": {
+   "ICA terminus L": 119.5,
+   "MCA bifurcation L": 106.9,
+   "ICA terminus R": 138.0,
+   "MCA bifurcation R": 148.4,
+   "Basilar tip": 108.2
+  }
+ },
+ "H2": {
+  "2.0": {
+   "ICA terminus L": 147.5,
+   "MCA bifurcation L": 90.0,
+   "ICA terminus R": 136.1,
+   "MCA bifurcation R": 63.8,
+   "Basilar tip": 120.2
+  },
+  "3.0": {
+   "ICA terminus L": 143.3,
+   "MCA bifurcation L": 89.2,
+   "ICA terminus R": 143.7,
+   "MCA bifurcation R": 53.8,
+   "Basilar tip": 120.2
+  },
+  "5.0": {
+   "ICA terminus L": 150.1,
+   "MCA bifurcation L": 82.4,
+   "ICA terminus R": 148.0,
+   "MCA bifurcation R": 50.6,
+   "Basilar tip": 134.7
+  }
+ }
+}
