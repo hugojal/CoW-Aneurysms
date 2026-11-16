@@ -1,4 +1,6 @@
-# H1 Fluent setup — current: `H1_fluent-setup_steady-carreau_tube-rebuild_20261115.cas.h5` (setup only, not solved)
+# H1 Fluent setup — run 16/11/2026 on the mesh with the right MCA split: converged in 165 iterations (`H1_fluent-setup_steady-carreau_preliminary-round4_tube-rebuild_mca-split_20261116.cas.h5`, not in git; summary and transcript are). Results: `../README.md`. Older text follows (setup-only case without the right split).
+
+# H1 Fluent setup (older) — current: `H1_fluent-setup_steady-carreau_tube-rebuild_20261115.cas.h5` (setup only, not solved)
 
 16/11/2026: `tools/fluent-setup/setup_steady_cow.py H1 ../2_volume-mesh/H1_volume-mesh_fluent-meshing-3layers_tube-rebuild_20261115.msh.h5 ../1_surface/H1_openings_tube-rebuild_20261115.json . --setup-only --profile parabolic --profile-dir BC/profiles --tag _tube-rebuild_20261115`.
 - Same round-4 settings as the other models: steady, laminar, Carreau blood, 9.9 mL/s total split by inlet area with parabolic profiles (`BC/profiles/H1_inlet-profile_parabolic_tube-rebuild_20261115.prof`), 7 outlets at 0 Pa.

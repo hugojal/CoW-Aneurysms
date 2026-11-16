@@ -102,7 +102,7 @@ for ax, (title, get) in zip(axs, PANELS):
             if SITE.get(m) == n: ax.text(x, v, "*", ha="center", va="bottom", fontsize=14, fontweight="bold")
     ax.set_xticks(range(5)); ax.set_xticklabels(LAB, rotation=30, ha="right", fontsize=8); ax.set_title(title, fontsize=9)
     if title.startswith("WSS /"): ax.axhline(1, color="grey", lw=0.6, ls="--")
-axs[1].set_ylim(0, 16); axs[1].legend(fontsize=6.5, loc="upper center", ncol=4, columnspacing=0.8, handlelength=1.2)
+axs[1].set_ylim(0, 19); axs[1].legend(fontsize=6.5, loc="upper center", ncol=4, columnspacing=0.8, handlelength=1.2)
 fig.suptitle("Main bifurcations without aneurysms (D1_R, D2_R) and healthy (H1, H2). * = where the aneurysm grew; "
              "n/a = not in the model", fontsize=9)
 fig.tight_layout(); fig.savefig(out / f"fig_bifurcation_compare_{a.hdate}.png", dpi=200); plt.close(fig)

@@ -1,0 +1,31 @@
+{
+  "model": "H1",
+  "case": "H1_fluent-setup_steady-carreau_preliminary-round4_tube-rebuild_mca-split_20261116.cas.h5",
+  "mass_flow_kg_s": {
+    "inlet_ba": 0.0035826586,
+    "inlet_ica_l": 0.0034984467,
+    "inlet_ica_r": 0.0034128766,
+    "outlet_aca_1": -0.0015107771,
+    "outlet_aca_2": -0.0009183456,
+    "outlet_mca_l_1": -0.0014701188,
+    "outlet_mca_l_2": -0.00072435797,
+    "outlet_mca_r_1": -0.001719067,
+    "outlet_mca_r_2": -0.0003458912,
+    "outlet_pca_l_1": -0.0020119223,
+    "outlet_pca_r_1": -0.0017935026
+  },
+  "net_mass_imbalance_kg_s": -4.8934205e-10,
+  "wall_shear_stress_pa": {
+    "area_avg": 7.3309056,
+    "facet_max": 68.300735
+  },
+  "wall_static_pressure_pa": {
+    "area_avg": 1054.0079,
+    "facet_max": 2170.8218
+  },
+  "mesh_quality": {
+    "min_orthogonal_quality": 0.110423,
+    "max_aspect_ratio": 37.4875,
+    "max_cell_skewness": null
+  }
+}

@@ -15,6 +15,15 @@ What was meshed and simulated, which runs are valid, and every problem found on 
 
 ## Incidents
 
+### I-21 (16/11/2026): the right MCA split restored in H1 and H2
+- **Problem:** neither healthy model had an MCA bifurcation on the right (one outlet), so the right MCA split of D2 (the aneurysm site) could not be compared with healthy anatomy.
+- **Cause:** H1: both M2 branches are fainter than the 0.25 threshold and were dropped as disconnected pieces (they join the main piece at 0.20 / 0.15); the 30 mm crop also stopped before the fork. H2: the fork lies at about 45 mm along the path, exactly at the cut that closed the model.
+- **Fix:** H1: local low threshold in `segment_mra.py` (`--low 0.20 --low-box ...`), then `restore_branch.py` for both branches; H2: old extension cut out, both daughters restored with `restore_branch.py` from the binary segmentation. Both then through `smooth_rebuild.py` as before. Second daughters are about 1 mm wide (H1 0.98, H2 0.95 mm sections).
+- **Meshes** (`watertight_mesh.py --min 0.3`): H1 247,266 cells, quality 0.110; H2 262,502 cells, quality 0.120.
+- **Runs:** H1 converged in 165 iterations, ACA / MCA / PCA 23.1 / 40.6 / 36.3 %; H2 in 106 iterations, 33.5 / 36.5 / 30.1 %.
+- **Effect:** the right MCA now takes 19.7 % (H1) and 11.8 % (H2) of the inflow. Flow checks: H1 4 of 5 pass (ICA end L fails); H2 3 of 5 pass (ICA end R and MCA split L fail).
+- The earlier H1 and H2 files are in `archive/superseded/`.
+
 ### I-20 (16/11/2026): H1 run and post-processing
 - **Run:** tube-rebuild mesh (177,813 cells, tetrahedra), steady Carreau, parabolic inlets: converged in 95 iterations, mass imbalance 3e-10 kg/s. WSS mean / max 6.93 / 61.0 Pa; mean pressure 904 Pa.
 - **Outlet split ACA / MCA / PCA 20.0 / 46.5 / 33.5 %.** Bifurcations: all four branch-flow checks pass; angles 104 / 116 / 114 / 109 deg (ICA L, ICA R, MCA L, basilar tip). Details: `models/H1/README.md`.

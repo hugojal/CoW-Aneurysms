@@ -44,8 +44,8 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "tools/healthy-surface")); sys.path.insert(0, str(REPO / "tools/surface-remesh"))
 from fill_dents import skeleton_mesh  # noqa: E402
 
-DT, HT = "preliminary-round4_20261101", "preliminary-round4_sca-removed_20261114"
-H1T = "preliminary-round4_tube-rebuild_20261116"
+DT, HT = "preliminary-round4_20261101", "preliminary-round4_mca-split_20261116"
+H1T = "preliminary-round4_tube-rebuild_mca-split_20261116"
 MODELS = {
     "D1_A": dict(stl="models/D1_A/1_surface/D1_A_surface-remesh_20261020.stl", op="models/D1_A/1_surface/D1_A_openings_20261020.json",
                  bif="models/D1_A/4_results/D1_A_results_bifurcation-angles_20261101.json", tag=DT, roi="results/comparison/roi_metrics_" + DT + ".json"),
@@ -55,10 +55,10 @@ MODELS = {
                  bif="models/D2_A/4_results/D2_A_results_bifurcation-angles_20261101.json", tag=DT, roi="results/comparison/roi_metrics_" + DT + ".json"),
     "D2_R": dict(stl="models/D2_R/1_surface/D2_R_surface-remesh_script-fill_aca2-open_20261101.stl", op="models/D2_R/1_surface/D2_R_openings_aca2-open_20261101.json",
                  bif="models/D2_R/4_results/D2_R_results_bifurcation-angles_20261101.json", tag=DT, roi="results/comparison/roi_metrics_" + DT + ".json"),
-    "H1": dict(stl="models/H1/1_surface/H1_surface-remesh_tube-rebuild_20261115.stl", op="models/H1/1_surface/H1_openings_tube-rebuild_20261115.json",
-               bif="models/H1/4_results/H1_results_bifurcation-angles_tube-rebuild_20261116.json", tag=H1T, roi="results/comparison/roi_metrics_H1_" + H1T + ".json"),
-    "H2": dict(stl="models/H2/1_surface/H2_surface-remesh_sca-removed_20261114.stl", op="models/H2/1_surface/H2_openings_sca-removed_20261114.json",
-               bif="models/H2/4_results/H2_results_bifurcation-angles_sca-removed_20261114.json", tag=HT, roi="results/comparison/roi_metrics_H2_" + HT + ".json"),
+    "H1": dict(stl="models/H1/1_surface/H1_surface-remesh_tube-rebuild_mca-split_20261116.stl", op="models/H1/1_surface/H1_openings_tube-rebuild_mca-split_20261116.json",
+               bif="models/H1/4_results/H1_results_bifurcation-angles_tube-rebuild_mca-split_20261116.json", tag=H1T, roi="results/comparison/roi_metrics_H1_" + H1T + ".json"),
+    "H2": dict(stl="models/H2/1_surface/H2_surface-remesh_mca-split_20261116.stl", op="models/H2/1_surface/H2_openings_mca-split_20261116.json",
+               bif="models/H2/4_results/H2_results_bifurcation-angles_mca-split_20261116.json", tag=HT, roi="results/comparison/roi_metrics_H2_" + HT + ".json"),
 }
 SITE = {"D1": ("models/D1_A/1_surface/D1_A_openings_20261020.json", "ICA terminus L"),
         "D2": ("models/D2_A/1_surface/D2_A_openings_aca2-open_20261101.json", "MCA bifurcation R")}
@@ -156,6 +156,10 @@ def segments(model):
         if plen(run) < (0.3 if name == "AComm" else 2.0): continue   # a short AComm (A1s almost meeting) is kept
         if name.startswith("PCom") and plen(p) > 75: continue          # no PCom: the path went round the ring
         segs[name] = run; used.update(run)
+    if "AComm" not in segs:   # the A1s meet: the two A paths use the whole link; show its middle (3 nodes) so the AComm is drawn
+        pa = dict(want).get("AComm")
+        if pa is not None and len(pa) >= 3:
+            c = len(pa) // 2; segs["AComm"] = pa[c - 1:c + 2]
     return pts, rad, segs
 
 

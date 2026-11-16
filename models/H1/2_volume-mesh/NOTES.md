@@ -1,4 +1,6 @@
-# H1 volume mesh — current: `H1_volume-mesh_fluent-meshing-3layers_tube-rebuild_20261115.msh.h5`
+# H1 volume mesh — current: `H1_volume-mesh_fluent-meshing-3layers_tube-rebuild_mca-split_20261116.msh.h5`
+
+**16/11/2026 (current): right MCA split restored.** Same chain on the new surface, with a smaller minimum size (`watertight_mesh.py --layers 3 --min 0.3 --max 1.2 --curv 24 --first 0.04`) because the second right M2 outlet is only 0.98 mm wide: 247,266 cells, minimum orthogonal quality 0.110, maximum aspect ratio 37.5, tetrahedra. The notes below are of the 16/11 mesh without the right split (superseded, in `archive/superseded/H1/2_volume-mesh/`).
 
 Made on 16/11/2026 from the smooth tube rebuild of the surface (`../1_surface/NOTES.md`, docs/10 I-19), with the round-4 chain:
 1. `tools/volume-mesh/gmsh_mesh.py H1 <surface> H1_volume-mesh_gmsh-poly-ready_tube-rebuild_20261115 --local-repair`: no self-intersections, 53,356 faces, 3.059 mL, minimum triangle quality 0.17 (`_report.json`; the `.bdf` is not used and was deleted).

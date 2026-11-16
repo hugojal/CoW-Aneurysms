@@ -1,0 +1,13 @@
+{
+  "model": "H1",
+  "input": "H1_surface-remesh_tube-rebuild_mca-split_20261116.stl",
+  "input_volume_mL": 3.1068537752663246,
+  "self_intersecting_faces_before_local_repair": 0,
+  "self_intersections_after": 0,
+  "faces": 54970,
+  "watertight": true,
+  "volume_mL": 3.1004757866329387,
+  "triangles_quality_below_0_1": 0,
+  "min_triangle_quality": 0.21453252580151827,
+  "tetrahedra": 167436
+}

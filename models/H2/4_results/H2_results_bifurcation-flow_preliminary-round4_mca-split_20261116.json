@@ -1,0 +1,107 @@
+{
+  "ICA terminus L": {
+    "impingement_point_mm": [
+      15.48,
+      -5.96,
+      0.66
+    ],
+    "velocity_m_s": 0.1144,
+    "static_pressure_pa": 642.1934,
+    "total_pressure_pa": 649.1297,
+    "mass_flow_kg_s": {
+      "parent": 0.00368365,
+      "MCA": 0.0025772,
+      "ACA (A1)": 0.00109907
+    },
+    "daughter_share_percent": {
+      "MCA": 70.1,
+      "ACA (A1)": 29.9
+    },
+    "daughters_vs_parent": 0.998,
+    "flow_check_ok": true
+  },
+  "MCA bifurcation L": {
+    "impingement_point_mm": [
+      27.11,
+      -8.94,
+      -4.2
+    ],
+    "velocity_m_s": 0.3097,
+    "static_pressure_pa": 584.896,
+    "total_pressure_pa": 635.7411,
+    "mass_flow_kg_s": {
+      "parent": 0.00106094,
+      "M2 to MCA_L_1": 0.00070654,
+      "M2 to MCA_L_2": 0.0014917
+    },
+    "daughter_share_percent": {
+      "M2 to MCA_L_1": 32.1,
+      "M2 to MCA_L_2": 67.9
+    },
+    "daughters_vs_parent": 2.072,
+    "flow_check_ok": false
+  },
+  "ICA terminus R": {
+    "impingement_point_mm": [
+      -14.01,
+      -5.64,
+      -0.13
+    ],
+    "velocity_m_s": 0.3165,
+    "static_pressure_pa": 920.975,
+    "total_pressure_pa": 974.0681,
+    "mass_flow_kg_s": {
+      "parent": 0.00463462,
+      "MCA": 0.00124339,
+      "ACA (A1)": 0.00240942
+    },
+    "daughter_share_percent": {
+      "MCA": 34.0,
+      "ACA (A1)": 66.0
+    },
+    "daughters_vs_parent": 0.788,
+    "flow_check_ok": false
+  },
+  "MCA bifurcation R": {
+    "impingement_point_mm": [
+      -38.54,
+      -7.71,
+      6.07
+    ],
+    "velocity_m_s": 0.6068,
+    "static_pressure_pa": 674.5306,
+    "total_pressure_pa": 869.7117,
+    "mass_flow_kg_s": {
+      "parent": 0.00123951,
+      "M2 to MCA_R_1": 0.00083355,
+      "M2 to MCA_R_2": 0.00038972
+    },
+    "daughter_share_percent": {
+      "M2 to MCA_R_1": 68.1,
+      "M2 to MCA_R_2": 31.9
+    },
+    "daughters_vs_parent": 0.987,
+    "flow_check_ok": true
+  },
+  "Basilar tip": {
+    "impingement_point_mm": [
+      0.14,
+      8.23,
+      0.76
+    ],
+    "velocity_m_s": 0.2398,
+    "static_pressure_pa": 760.3073,
+    "total_pressure_pa": 790.7841,
+    "mass_flow_kg_s": {
+      "parent": 0.00199401,
+      "PCA L (P1)": 0.00117986,
+      "PCA R (P1)": 0.00081248
+    },
+    "daughter_share_percent": {
+      "PCA L (P1)": 59.2,
+      "PCA R (P1)": 40.8
+    },
+    "daughters_vs_parent": 0.999,
+    "flow_check_ok": true
+  }
+}

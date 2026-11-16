@@ -1,4 +1,8 @@
-# H2 surface — current: `H2_surface-remesh_sca-removed_20261114.stl` + `H2_openings_sca-removed_20261114.json`
+# H2 surface — current: `H2_surface-remesh_mca-split_20261116.stl` + `H2_openings_mca-split_20261116.json`
+
+**16/11/2026: right MCA bifurcation restored** (docs/10 I-21, `../README.md` run section). The M1 forks at about 45 mm along the path, where the 45 mm cut closed the model; both daughters (1.34 and 0.95 mm sections, 1.7 and 1.58 mm after smoothing) were restored from the binary segmentation with `restore_branch.py` and the surface rebuilt with `smooth_rebuild.py` (same options as 14/11). 69,050 faces, 4.60 mL, watertight, one piece, no self-intersections, 1 calibre jump of 1,451 points (1.76x). Openings (mm2): MCA_R_1 1.43, MCA_R_2 0.73 (D 0.96 mm); others within 0-10 % of 14/11 (PCA_R 3.98 to 4.41). The 14/11 surface is in `archive/superseded/H2/1_surface/`.
+
+## 14/11/2026 version (superseded): `H2_surface-remesh_sca-removed_20261114.stl`
 
 **14/11/2026 (later): thin vessels beside the P1s removed** (probably the superior cerebellar arteries; not part of the standard CoW). On the right the vessel was fused to the P2; on the left it was the closed stub separated by the team.
 - `cut_bridge.py --allow-end --at -9.5 12.5 -1.25 --at -17.0 17.75 6.25 --at 6.25 10.75 -0.5` (right vessel, right dead-end twig, left stub), then `smooth_rebuild.py` (same options).

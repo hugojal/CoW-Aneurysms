@@ -68,10 +68,24 @@ The single-cell maximum WSS is not used (mesh dependent); "peak" = 99th percenti
 4. **Does the smaller-angle daughter carry the higher WSS?** Yes at 9 of the 10 bifurcations of the R models (exception: D1 MCA split L). At the ICA ends this is the MCA, which also takes about 70 % of the flow, so it partly reflects flow, not only angle. Where the flow split passed its check (7 bifurcations), the smaller-angle daughter also took the larger share of the flow at all 7.
    - Aneurysm direction: in both patients the aneurysm points towards the larger-angle daughter (docs/10), unlike A1's majority. Two cases only.
 
+## Right MCA split in both healthy models (16/11/2026, supersedes the H1 and H2 numbers above)
+Both healthy models now have an MCA bifurcation on the right (docs/10 I-21; tables in `models/H1/README.md` and `models/H2/README.md`). Like-for-like with D2's aneurysm site (the right MCA bifurcation):
+
+| MCA split R | Angle (deg) | Mean WSS (Pa) | WSS / parent |
+|---|---|---|---|
+| D2_R (aneurysm site) | 132 | 9.2 | 1.12 |
+| D1_R | 133 | 11.9 | 0.96 |
+| H1 | 142 | 15.8 | 1.10 |
+| H2 | 54 | 11.1 | 2.61 |
+
+- **D2's site is not unusual next to the healthy models:** its angle (132 deg) is between H2's (54) and H1's (142), its relative WSS (1.12) equals H1's (1.10), and its absolute WSS is lower than both healthy right splits. The earlier reading (wider than the healthy left splits) compared different sides.
+- **H2's right split** is narrow (54 deg) and its relative WSS (2.61) is inflated by a slow, wide parent and narrow daughters; H1's second daughter is 1 mm wide. Both are observations from single, imperfect healthy anatomies, not a test.
+- Updated values at the other bifurcations: H1 ICA ends 109 / 122 deg (rel. 0.97 / 0.85), MCA split L 114 deg (1.17), basilar tip 109 deg (1.31); H2 ICA ends 143 / 144 deg (1.13 / 1.09), MCA split L 89 deg (1.11), basilar tip 120 deg (1.30).
+
 ## Both healthy models on the flat map and in the comparison (16/11/2026)
 - **Map:** `results/comparison/cow_map/*_20261116.png` (six models; H1 has no left PCom and no right M2s, shown dotted). `cow_map.py` now takes the midline from the midpoint of the two ICA ends (H1's ring frame is not centred on the midline) and keeps an AComm of 0.3 mm or more; the other five maps are unchanged.
-- **MCAs:** averaged over the M1s and M2s the WSS is 1.7 times the model mean in D1_R and D2_R and 1.2 times in both H1 and H2.
-- **D2's MCA split:** 132 deg against 114 deg (H1) and 91 deg (H2); relative WSS 1.12 against 1.15 and 1.17. Wider, not more loaded.
+- **MCAs:** averaged over the M1s and M2s the WSS is 1.7 times the model mean in D1_R and D2_R, 1.2 in H1 and 1.3 in H2 (with the right MCA split in both).
+- **D2's MCA split:** compared with the healthy right splits (see the section above), not unusual: 132 deg against 142 (H1) and 54 (H2), relative WSS 1.12 against 1.10 and 2.61.
 - **D1's ICA end:** relative WSS 0.60 against 0.77-1.16 in the healthy ICA ends: the lowest of all; its angle (142 deg) is within the healthy range (104-150 deg).
 - **The healthy models differ** (wall mean 6.9 vs 4.3 Pa, outlet split 20/46/34 vs 31/41/28 %): treat differences of the size between them as within healthy spread.
 - Figures: `fig_*_h1-h2_20261116.png` (flow split, ring WSS, bifurcation compare) from `healthy_comparison.py`.

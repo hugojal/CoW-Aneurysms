@@ -1,6 +1,14 @@
 # H1 surface — check of the candidate bundle, 06/11/2026 (Hugo, scripted)
 
-## Current: smooth tube rebuild, 15/11/2026 (`H1_surface-remesh_tube-rebuild_20261115.stl` + `H1_openings_tube-rebuild_20261115.json`)
+## Current: right MCA split restored, 16/11/2026 (`H1_surface-remesh_tube-rebuild_mca-split_20261116.stl` + `H1_openings_tube-rebuild_mca-split_20261116.json`)
+- **Why the split was missing:** the scan has it. The M1 forks about 35 mm from the ICA terminus (source frame (39.5, 42.8, 3.5)) into a posterior trunk (about 2.1 mm) and an anterior branch (about 1 mm), but both are fainter than the global 0.25 threshold: the posterior trunk joins the main piece only at threshold 0.20 or below, the anterior loop at 0.15. `segment_mra.py` keeps only the largest connected piece, so they were dropped, and the 30 mm crop cut the M1 just before the fork.
+- **Segmentation:** `segment_mra.py ... --thr 0.25 --low 0.20 --low-box 28 60 18 75 -14 40` (new local low threshold, inside the box only; 151 mm3 added; `H1_segmentation-mra_thr025-low020-mca_20261116.stl`).
+- **Surface:** the old straight MCA_R_1 extension (ring frame cap (-45.8, -6.5, -8.2)) was cut out of the thr025 CFD surface; `restore_branch.py` restored the trunk (`--start -31.2 -8.3 -5.2 --cut -41.6 5.1 -1.9`, D 1.93 mm at the cut) and the anterior branch (`--name outlet_MCA_R_2 --start -39.7 -7.1 -6.9 --cut -46.9 -8.5 -3.6`, D 0.95 mm); then `smooth_rebuild.py ... --fill 1 --trim 1 --trim-add 0 --window 4 --r-smooth 2 --sigma 0.2` as for the tube rebuild below.
+- **Checks:** 55,592 faces, 3.107 mL, watertight, one piece, no self-intersections; calibre jumps 4 of 1,280 points (worst 1.44x). Openings (mm2): ... MCA_R_1 2.70, MCA_R_2 0.75 (D 0.98 mm). The angle tool finds MCA bifurcation R: 142 deg, parent 2.47 mm, daughters 2.24 and 1.34 mm.
+- **Limitation:** the second right M2 is about 1 mm wide (as the scan shows it); with 0 Pa outlets it takes 3.3 % of the total flow.
+- The surface below (without the right split) is in `archive/superseded/H1/1_surface/`.
+
+## Superseded: smooth tube rebuild, 15/11/2026 (`H1_surface-remesh_tube-rebuild_20261115.stl` + `H1_openings_tube-rebuild_20261115.json`)
 - **Why:** the thr025 surface had sudden calibre changes along the vessels (thin, then thick, then thin again) and ragged extensions. `tools/healthy-surface/calibre_profile.py` found 40 of 1,249 centreline points more than 25 % off their local median (worst 5.5x; H2 has none, worst 1.3x).
 - **How:** the whole surface was rebuilt from its centrelines: `smooth_rebuild.py <thr025 surface> <thr025 openings> <out> <out openings> --fill 1 --trim 1 --trim-add 0 --window 4 --r-smooth 2 --sigma 0.2`.
   - With fill = trim = 1 and no added margin the result is the tube field only: round cones along the smoothed centrelines, with the radius taken as a running median (+-4 mm) and then a Gaussian average (2 mm) along each vessel (new `--r-smooth` option).

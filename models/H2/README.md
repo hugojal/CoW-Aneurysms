@@ -1,17 +1,19 @@
 # H2 — healthy model, 58-year-old MRA
 
-## Current files (14/11/2026)
+## Current files (16/11/2026)
 | Step | File | What it is |
 |---|---|---|
 | segmentation | `0_input/H2_segmentation_binary_20261029.stl` | the binary segmentation surface as supplied (not modified) |
-| surface-remesh | `1_surface/H2_surface-remesh_sca-removed_20261114.stl` + `H2_openings_sca-removed_20261114.json` (+ `_preview_` png) | CFD surface (details below) |
+| surface-remesh | `1_surface/H2_surface-remesh_mca-split_20261116.stl` + `H2_openings_mca-split_20261116.json` (+ `_preview_` png) | CFD surface (details below) |
 | | `1_surface/H2_landmarks_20261106.json` | ring hubs and inlet ends, source frame (used by `make_cfd_surface.py`) |
-| volume-mesh | `2_volume-mesh/H2_volume-mesh_fluent-meshing-3layers_sca-removed_20261114.msh.h5` | Fluent mesh used for CFD |
-| | `2_volume-mesh/H2_volume-mesh_gmsh-poly-ready_sca-removed_20261114.stl` (+ report), `H2_volume-mesh_zones_sca-removed_20261114.stl` | intermediate surfaces of the meshing chain |
-| fluent-setup | `3_fluent-setup/` | round-4 steady run of 14/11 (superior cerebellar arteries removed) (see below) |
+| volume-mesh | `2_volume-mesh/H2_volume-mesh_fluent-meshing-3layers_mca-split_20261116.msh.h5` | Fluent mesh used for CFD |
+| | `2_volume-mesh/H2_volume-mesh_gmsh-poly-ready_mca-split_20261116.stl` (+ report), `H2_volume-mesh_zones_mca-split_20261116.stl` | intermediate surfaces of the meshing chain |
+| fluent-setup | `3_fluent-setup/` | round-4 steady run of 16/11 (right MCA split restored) (see below) |
 | results | `4_results/` | |
 
-**The CFD surface.** One closed piece, 68,090 faces, 4.59 mL. It is in the ring frame: origin at the centroid of the two ICA termini and the basilar tip, ring in the x-y plane, +z superior. The JSON gives the transform from the source frame.
+**16/11/2026: right MCA bifurcation restored** (see the run section; the surface text below describes the 14/11 surface, which is in `archive/superseded/H2/1_surface/`).
+
+**The CFD surface (14/11 version).** One closed piece, 68,090 faces, 4.59 mL. It is in the ring frame: origin at the centroid of the two ICA termini and the basilar tip, ring in the x-y plane, +z superior. The JSON gives the transform from the source frame.
 - **Openings:** 3 inlets (ICA_L, ICA_R, BA) and 7 outlets (ACA_1 and ACA_2 = the two A2s, MCA_L_1, MCA_L_2, MCA_R_1, PCA_L_1, PCA_R_1), with flat caps and straight extensions (5 D for inlets, 3 D for outlets, as D1/D2).
 - **Loops:** only the circle itself (both PComs, the AComm, both P1s); no other vessel touches it.
 
@@ -83,7 +85,26 @@ python tools/fluent-setup/setup_steady_cow.py H2 models/H2/2_volume-mesh/H2_volu
 
 The model is steady, laminar, Carreau, rigid wall. The inflow is 9.9 mL/s split by inlet area, with parabolic profiles; outlets are at 0 Pa.
 
-## Run (14/11/2026, preliminary; SCAs removed)
+## Run (16/11/2026, preliminary; right MCA bifurcation restored)
+- **Why the right split was missing:** the M1 forks at about 45 mm along the path (source frame (-40.2, -32.7, 21.0)), exactly where the 45 mm cut closed the model with a straight extension. Daughters in the binary segmentation: an anterior one of about 1.7 mm and a lateral-posterior one of about 1.3 mm (the early branch at 33 mm, 0.7-1.1 mm, is not used). Only the binary surface exists (no image), so nothing was re-segmented.
+- **Fix:** the old extension was cut out (cylinder from the old cut plane to beyond the cap); `restore_branch.py` restored both daughters (`--name outlet_MCA_R_1 --start -36.3 -10.5 -0.3 --cut -41.0 -0.2 11.2`, D 1.34 mm; `--name outlet_MCA_R_2 ... --cut -42.6 -8.4 11.6`, D 0.95 mm); then `smooth_rebuild.py --sigma 0.2 --fill 0.95 --trim 1.15 --trim-add 0.15 --window 5` as on 14/11. 3 inlets, 8 outlets; watertight, one piece, no self-intersections.
+- **Run:** 262,502 cells (min size 0.3 mm), minimum orthogonal quality 0.120; converged in 106 iterations, mass imbalance 5e-10 kg/s. Inflow by area: BA 19 %, ICA_L 37 %, ICA_R 44 %.
+- **Wall:** WSS mean / maximum 4.45 / 53.4 Pa; mean static pressure 737 Pa.
+- **Outlet split ACA / MCA / PCA: 33.5 / 36.5 / 30.1 %.** Per outlet (%): ACA_1 17.6, ACA_2 15.8, MCA_L_1 10.4, MCA_L_2 14.3, MCA_R_1 8.0, MCA_R_2 3.8, PCA_L 12.9, PCA_R 17.2. The right MCA now takes 11.8 % (it took 17.6 % through one 1.9 mm outlet): with 0 Pa outlets the flow follows the outlet size, and the two daughters are 1.3 and 0.95 mm. The MCA share is further below healthy (about 50 %): limitation of docs/05 decision 15.
+- Files: `3_fluent-setup/H2_fluent-setup_summary_preliminary-round4_mca-split_20261116.json`, `4_results/H2_results_*_mca-split_20261116*`, `results/comparison/roi_metrics_H2_preliminary-round4_mca-split_20261116.json`, `results/comparison/fig_centrelines_H2_mca-split_20261116.png`.
+
+| Bifurcation | Angle (deg) | Mean WSS (Pa) | p99 | WSS / parent | Gradient p99 (Pa/mm) | Static pressure at the apex (Pa) | Branch flow (check) |
+|---|---|---|---|---|---|---|---|
+| ICA end L | 143 | 5.29 | 14.6 | 1.13 | 9.6 | 656 | MCA 70 / A1 30 % (passes) |
+| ICA end R | 144 | 7.36 | 24.5 | 1.09 | 27.3 | 947 | MCA 34 / A1 66 % (**fails**) |
+| MCA split L | 89 | 5.87 | 15.7 | 1.11 | 18.5 | 613 | M2 32 / 68 % (**fails**) |
+| **MCA split R** | 54 | 11.08 | 27.2 | 2.61 | 24.7 | 583 | M2 68 / 32 % (passes) |
+| basilar tip | 120 | 3.90 | 10.2 | 1.30 | 5.8 | 764 | P1 L 59 / R 41 % (passes) |
+
+- The relative WSS of the right split (2.61) comes from a wide, slow parent (2.28 mm, little flow) opening into two narrow daughters (1.7 and 1.6 mm after smoothing): the apex WSS rises, the parent's is low. Do not read it as a hot spot without the caveats above.
+- Two branch-flow checks fail now (ICA end R, MCA split L); they passed before the right MCA lost flow (the right ICA now sends most of its flow to the ACA and the AComm). Do not use those two splits.
+
+## Run (14/11/2026, superseded: no right MCA split)
 `3_fluent-setup/H2_fluent-setup_summary_preliminary-round4_sca-removed_20261114.json` (+ transcript; case and data are not in git, regenerate with the command above).
 - **Run:** converged in 104 iterations, mass imbalance 2e-10 kg/s.
 - **Inflow split by area:** BA 19 %, ICA_L 37 %, ICA_R 44 %.

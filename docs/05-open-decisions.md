@@ -30,6 +30,7 @@ Defaults are set so the project can start. Change only if the team decides other
 - **Different sources:** IntrA (modality, resolution and ages unknown) versus MRA of healthy volunteers.
 - **Labels and frames:** L/R names and outlet names (ACA, MCA, PCA) are assigned by position, not by an expert; the L/R assumption is unverified.
 - **Inlet split by area**, not measured; **rigid wall**; **two patients per group**, so no population-wide claim.
+- **Right MCA split of H1 and H2 (16/11/2026):** both second daughters are about 1 mm wide, so with 0 Pa outlets they take 3-4 % of the flow, and H2's MCA share fell to 36.5 % (right MCA 11.8 %). Treat flow-dependent numbers at these sites as indicative.
 - **H2's MCA territory is under-perfused** (43 % of the outflow vs about 50 % healthy and 52-63 % in D1/D2; PCA 30 % vs 22-24 %). The MRA segmentation keeps few MCA branches: the right MCA ends in a single 1.9 mm outlet and both trunks taper from 3 to 2 mm within 45 mm. With 0 Pa outlets the split follows these sizes (decision 15).
   - Compare H2's flow-dependent quantities (branch flows, absolute WSS in the MCA territory) with D1/D2 with this in mind; relative measures (WSS / parent, ranking of bifurcations within a model) are less affected.
   - The right MCA bifurcation is outside the H2 model.

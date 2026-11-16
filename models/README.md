@@ -33,8 +33,8 @@ Steps (same words as in the commit messages, [docs/09](../docs/09-repo-workflow.
 | D1_R | – | script fill | **done** | round 4 (3 prism layers, about 0.5 M cells) | round 4 run 01/11 (preliminary) | figures |
 | D2_A | done | – | **done** | round 4 (3 prism layers, about 0.5 M cells) | round 4 run 01/11 (preliminary) | figures |
 | D2_R | – | script fill | **done** | round 4 (3 prism layers, about 0.5 M cells) | round 4 run 01/11 (preliminary) | figures |
-| H1 | MRA candidate segmented and surface validated (15/11; review pending) | – | tube rebuild 15/11, 3 inlets + 7 outlets | 178k cells, min OQ 0.102 (16/11) | converged, 95 it. (16/11) | todo |
-| H2 | done by script | – | **done** (`*_sca-removed_20261114`, hand edits + smooth rebuild + MCA_L_2 restored + A2s split + SCAs removed) | **done** (213k tetrahedra, quality 0.11, no poly) | run 14/11 (preliminary; MCA 41 %) | metrics (ICA ends, left MCA bifurcation, basilar tip) |
+| H1 | MRA candidate segmented and surface validated (15/11; review pending) | – | tube rebuild + right MCA split 16/11, 3 inlets + 8 outlets | 247k cells, min OQ 0.110 (16/11) | converged, 165 it. (16/11) | todo |
+| H2 | done by script | – | **done** (`*_mca-split_20261116`: hand edits + smooth rebuild + MCA_L_2 restored + A2s split + SCAs removed + right MCA split restored) | **done** (262k tetrahedra, quality 0.12, no poly) | run 16/11 (preliminary; MCA 36.5 %) | metrics (ICA ends, left MCA bifurcation, basilar tip) |
 
 Next for the diseased models: **volume-mesh** in Fluent Meshing ([docs/07](../docs/07-meshing-and-fluent-brief.md)).
 
