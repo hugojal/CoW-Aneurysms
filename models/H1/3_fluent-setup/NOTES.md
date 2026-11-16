@@ -1,9 +1,9 @@
-# H1 Fluent setup — 15/11/2026
+# H1 Fluent setup — current: `H1_fluent-setup_steady-carreau_tube-rebuild_20261115.cas.h5` (setup only, not solved)
 
-Fluent 2026 R1, PyFluent 0.43.0. Read the selected 375,262-cell Fluent mesh directly (already in metres), checked the mesh, applied the steady laminar Carreau model, and saved `H1_fluent-setup_steady-carreau_20261115.cas.h5`. The setup script's `--setup-only` mode stops before hybrid initialization and solver iterations.
+16/11/2026: `tools/fluent-setup/setup_steady_cow.py H1 ../2_volume-mesh/H1_volume-mesh_fluent-meshing-3layers_tube-rebuild_20261115.msh.h5 ../1_surface/H1_openings_tube-rebuild_20261115.json . --setup-only --profile parabolic --profile-dir BC/profiles --tag _tube-rebuild_20261115`.
+- Same round-4 settings as the other models: steady, laminar, Carreau blood, 9.9 mL/s total split by inlet area with parabolic profiles (`BC/profiles/H1_inlet-profile_parabolic_tube-rebuild_20261115.prof`), 7 outlets at 0 Pa.
+- Inlet areas 8.90 + 8.60 + 8.48 = 25.98 mm², so the mean inlet velocity is about 0.38 m/s (D1/D2 about 0.24 m/s): H1's inlets, cut at 30 mm from the ring, are small.
+- Mesh read in the solver: 177,813 cells, 10 boundary zones, minimum orthogonal quality 0.102.
+- **No initialisation or iterations.** The case file is not in git (`.gitignore`); regenerate it with the command above. Transcript: `H1_fluent-setup_transcript_tube-rebuild_20261115.txt`.
 
-Mesh check from the Fluent 26.1 solver transcript: 375,262 cells, 12 face zones, one cell zone; `mesh.check()` completed; minimum orthogonal quality 0.112684; maximum aspect ratio 59.3389; volume 3.318 mL. Fluent's standard solver `mesh.quality()` output reports orthogonal quality and aspect ratio. A separate Fluent Meshing quality query measured maximum volume-cell skewness 0.887316 (below 0.9). The surface mesh's maximum skewness was 0.785435.
-
-Setup: blood density 1060 kg/m³; Carreau `mu0=0.056 Pa·s`, `mu_inf=0.0035 Pa·s`, `lambda=3.313 s`, `n=0.3568`, `a=2`; steady, pressure-based, laminar solver, coupled pressure-velocity, Green-Gauss node gradients and second-order pressure/momentum. Three velocity inlets use parabolic profiles with 9.9 mL/s total flow; the combined inlet area is 26.070 mm² and mean velocity 0.3797 m/s. Seven outlets are pressure outlets at 0 Pa gauge. Profile data: `../../../BC/profiles/H1_inlet-profile_parabolic_20261115.prof`.
-
-No initialization, solver iterations, case-data file, or simulation results were produced. The saved case is ready to run when the group is ready to simulate.
+The 15/11 case made from the thr025 mesh is in `archive/superseded/H1/3_fluent-setup/`.

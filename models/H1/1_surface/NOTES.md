@@ -9,7 +9,7 @@
 - **Topology unchanged:** 10 vessel ends = the 10 openings (the extra 7 ends before were bumps). Neither surface has a closed ring: the skeleton loops in both are 0.8 mm voxel artefacts, so H1 has no closed AComm/PCom circuit in this segmentation.
 - **Openings (mm², before -> after):** BA 8.95 -> 8.90, ICA_L 8.79 -> 8.60, ICA_R 8.52 -> 8.48, ACA_1 3.44 -> 3.27, ACA_2 2.22 -> 2.02, MCA_L_1 2.21 -> 2.47, MCA_L_2 2.41 -> 2.22, MCA_R_1 4.74 -> 4.70, PCA_L 2.11 -> 2.07, PCA_R 2.48 -> 2.32.
 - **Still to check:** a small rounded bulge remains near the anterior junction (visible in the top view; it was a bump before too).
-- **Consequence:** the 15/11 volume mesh and Fluent case were made from the thr025 surface and are now superseded; remesh with the round-4 chain before running.
+- **Consequence:** the 15/11 volume mesh and Fluent case (thr025) are superseded and archived; remeshed on 16/11 (`../2_volume-mesh/NOTES.md`).
 
 ## Active MRA replacement: candidate surface, 15/11/2026 (superseded by the tube rebuild above)
 

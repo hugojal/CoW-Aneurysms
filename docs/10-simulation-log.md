@@ -18,7 +18,8 @@ What was meshed and simulated, which runs are valid, and every problem found on 
 ### I-19 (15/11/2026): H1 surface rebuilt as smooth tubes; mesh and case to redo
 - **Problem:** the thr025 H1 surface changed calibre abruptly along the vessels (40 of 1,249 centreline points more than 25 % off the local median, worst 5.5x) and its extensions were not clean cylinders.
 - **Fix:** `smooth_rebuild.py --fill 1 --trim 1 --trim-add 0 --window 4 --r-smooth 2 --sigma 0.2`: the surface is rebuilt from the centrelines and the smoothed radius, with cylindrical extensions and flat caps. Calibre jumps 4 (worst 1.42x), 3.065 mL, watertight, no self-intersections, same 10 openings. Details: `models/H1/1_surface/NOTES.md`.
-- The 15/11 H1 volume mesh and Fluent case (made from the thr025 surface) are superseded; not yet remeshed.
+- The 15/11 H1 volume mesh and Fluent case (made from the thr025 surface) are superseded and archived (`archive/superseded/H1/`).
+- **Remeshed 16/11/2026:** `H1_volume-mesh_fluent-meshing-3layers_tube-rebuild_20261115.msh.h5`, 177,813 cells, min orthogonal quality 0.102, tetrahedra (3 prism layers, 0.04 mm first layer). Setup-only case saved (parabolic inlets, mean inlet velocity about 0.38 m/s); **not run**.
 
 ### I-18 (15/11/2026): H1 replacement surface and first volume-mesh candidates
 
