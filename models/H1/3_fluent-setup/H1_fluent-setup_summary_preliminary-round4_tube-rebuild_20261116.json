@@ -1,0 +1,30 @@
+{
+  "model": "H1",
+  "case": "H1_fluent-setup_steady-carreau_preliminary-round4_tube-rebuild_20261116.cas.h5",
+  "mass_flow_kg_s": {
+    "inlet_ba": 0.0035820603,
+    "inlet_ica_l": 0.0034880131,
+    "inlet_ica_r": 0.0034239624,
+    "outlet_aca_1": -0.0013147854,
+    "outlet_aca_2": -0.0007878583,
+    "outlet_mca_l_1": -0.0013861779,
+    "outlet_mca_l_2": -0.00069127212,
+    "outlet_mca_r_1": -0.0027979939,
+    "outlet_pca_l_1": -0.0019014725,
+    "outlet_pca_r_1": -0.0016144754
+  },
+  "net_mass_imbalance_kg_s": 3.299677e-10,
+  "wall_shear_stress_pa": {
+    "area_avg": 6.9272171,
+    "facet_max": 60.990303
+  },
+  "wall_static_pressure_pa": {
+    "area_avg": 904.02665,
+    "facet_max": 1850.9174
+  },
+  "mesh_quality": {
+    "min_orthogonal_quality": 0.102279,
+    "max_aspect_ratio": 35.4634,
+    "max_cell_skewness": null
+  }
+}

@@ -15,6 +15,11 @@ What was meshed and simulated, which runs are valid, and every problem found on 
 
 ## Incidents
 
+### I-20 (16/11/2026): H1 run and post-processing
+- **Run:** tube-rebuild mesh (177,813 cells, tetrahedra), steady Carreau, parabolic inlets: converged in 95 iterations, mass imbalance 3e-10 kg/s. WSS mean / max 6.93 / 61.0 Pa; mean pressure 904 Pa.
+- **Outlet split ACA / MCA / PCA 20.0 / 46.5 / 33.5 %.** Bifurcations: all four branch-flow checks pass; angles 104 / 116 / 114 / 109 deg (ICA L, ICA R, MCA L, basilar tip). Details: `models/H1/README.md`.
+- No left PCom in H1's MRA (docs/05), so the ring is open on the left.
+
 ### I-19 (15/11/2026): H1 surface rebuilt as smooth tubes; mesh and case to redo
 - **Problem:** the thr025 H1 surface changed calibre abruptly along the vessels (40 of 1,249 centreline points more than 25 % off the local median, worst 5.5x) and its extensions were not clean cylinders.
 - **Fix:** `smooth_rebuild.py --fill 1 --trim 1 --trim-add 0 --window 4 --r-smooth 2 --sigma 0.2`: the surface is rebuilt from the centrelines and the smoothed radius, with cylindrical extensions and flat caps. Calibre jumps 4 (worst 1.42x), 3.065 mL, watertight, no self-intersections, same 10 openings. Details: `models/H1/1_surface/NOTES.md`.

@@ -52,6 +52,18 @@ The single-cell maximum WSS is not used (mesh dependent); "peak" = 99th percenti
    - **Files:**
      - `results/comparison/roi_metrics_H2_preliminary-round4_sca-removed_20261114.json`, `results/comparison/fig_centrelines_H2_sca-removed_20261114.png`;
      - `models/H2/4_results/*_sca-removed_20261114*`.
+   - **H1** (16/11/2026, tube-rebuild surface, 95 iterations; docs/10 I-20; 30 mm crop, open ring on the left): outlet split ACA / MCA / PCA 20.0 / 46.5 / 33.5 %.
+
+     | H1 region | Angle (deg) | Mean WSS (Pa) | WSS / parent | Branch flow (check) |
+     |---|---|---|---|---|
+     | ICA end L | 104 | 9.73 | 1.03 | MCA 60 / A1 40 % (passes) |
+     | ICA end R | 116 | 7.30 | 0.77 | MCA 80 / A1 20 % (passes) |
+     | MCA split L | 114 | 11.14 | 1.15 | M2 67 / 33 % (passes) |
+     | basilar tip | 109 | 10.33 | 1.34 | P1 L 53 / R 47 % (passes) |
+
+     - H1 is loaded more than H2 in absolute terms (wall mean 6.9 vs 4.3 Pa; its inlets are small, so the inlet velocity is 0.38 m/s), and its ICA-end WSS (9.7 and 7.3 Pa) lies between D2's (6.0-7.2 Pa) and D1's (10.2-10.5 Pa). Relative to the parent artery the ICA ends are 0.8-1.0, like D2, not 1.1-1.2 as in H2.
+     - Its bifurcation angles (104-116 deg) are narrower than H2's and D1/D2's ICA ends (136-150 deg),. Not explained yet; the 30 mm crop and the coiled ICAs both change where the junction angle is measured.
+     - Files: `results/comparison/roi_metrics_H1_preliminary-round4_tube-rebuild_20261116.json`, `models/H1/4_results/*_tube-rebuild_20261116*`.
 3. **With vs without the aneurysm (A vs R at the site):** the dome is a low-stress pocket in both patients (mean WSS 0.85 Pa in D1, 3.9 Pa in D2; 0.05 and 0.49 x the parent artery), against 5.4 and 11.8 Pa on the rebuilt patch. The flow away from the site hardly changes (outlet split, other bifurcations within a few %). Same direction as A1/A17.
 4. **Does the smaller-angle daughter carry the higher WSS?** Yes at 9 of the 10 bifurcations of the R models (exception: D1 MCA split L). At the ICA ends this is the MCA, which also takes about 70 % of the flow, so it partly reflects flow, not only angle. Where the flow split passed its check (7 bifurcations), the smaller-angle daughter also took the larger share of the flow at all 7.
    - Aneurysm direction: in both patients the aneurysm points towards the larger-angle daughter (docs/10), unlike A1's majority. Two cases only.
