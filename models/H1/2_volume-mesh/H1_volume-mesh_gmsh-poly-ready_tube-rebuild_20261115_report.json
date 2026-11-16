@@ -1,0 +1,13 @@
+{
+  "model": "H1",
+  "input": "H1_surface-remesh_tube-rebuild_20261115.stl",
+  "input_volume_mL": 3.06481776924474,
+  "self_intersecting_faces_before_local_repair": 0,
+  "self_intersections_after": 0,
+  "faces": 53356,
+  "watertight": true,
+  "volume_mL": 3.058925519803111,
+  "triangles_quality_below_0_1": 0,
+  "min_triangle_quality": 0.1712730936488485,
+  "tetrahedra": 165979
+}

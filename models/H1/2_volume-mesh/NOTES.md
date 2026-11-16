@@ -1,9 +1,12 @@
-# H1 volume mesh — Fluent Meshing, 15/11/2026
+# H1 volume mesh — current: `H1_volume-mesh_fluent-meshing-3layers_tube-rebuild_20261115.msh.h5`
 
-Input: `../1_surface/H1_surface-remesh_zones_thr025_20261115.stl` (mm), the candidate surface documented in the previous step. Fluent 2026 R1 / PyFluent 0.43.0, Watertight Geometry workflow, tetrahedral fill, 3 uniform prism layers on walls, surface size 0.45–1.2 mm, curvature 24°, prism first height 0.04 mm and growth 1.2.
+Made on 16/11/2026 from the smooth tube rebuild of the surface (`../1_surface/NOTES.md`, docs/10 I-19), with the round-4 chain:
+1. `tools/volume-mesh/gmsh_mesh.py H1 <surface> H1_volume-mesh_gmsh-poly-ready_tube-rebuild_20261115 --local-repair`: no self-intersections, 53,356 faces, 3.059 mL, minimum triangle quality 0.17 (`_report.json`; the `.bdf` is not used and was deleted).
+2. `tools/fluent-meshing/make_zoned_stl.py` -> `H1_volume-mesh_zones_tube-rebuild_20261115.stl`: 10 named openings, areas within 0.5-4.5 % of the openings JSON.
+3. `tools/fluent-meshing/watertight_mesh.py <zones.stl> <out.msh.h5> --layers 3 --min 0.45 --max 1.2 --curv 24 --first 0.04` (the 0.04 mm first layer kept from the 15/11 thr025 mesh, where 0.05 mm gave quality 0.0996).
 
-Selected output: `H1_volume-mesh_fluent-meshing_3layers_first004_thr025_20261115.msh.h5` — 375,262 cells, minimum orthogonal quality 0.112684, maximum volume-cell skewness 0.887316, 1 fluid cell zone and all 10 named boundary zones imported. The surface-mesh maximum skewness was 0.78543477. Fluent `mesh.check()` passed. This is below the 500k cell cap, above the minimum orthogonal quality threshold of 0.1, and below the maximum skewness threshold of 0.9.
+**Result:** 177,813 cells (3 prism layers + tetrahedra), minimum orthogonal quality 0.102, maximum aspect ratio 35, surface skewness at most 0.65. Solved on tetrahedra (no polyhedra conversion), as H2. Half the cells of the thr025 mesh (375k): the surface is smoother and has no bumps to resolve; H2 has 213k.
 
-An earlier dated attempt, `H1_volume-mesh_fluent-meshing_3layers_thr025_20261115.msh.h5`, used a 0.05 mm first prism height and produced 372,551 cells with minimum orthogonal quality 0.099602; it fails the project's >0.1 criterion and is superseded by the 0.04 mm candidate. It is retained as an audit trail.
+The "Boundary Layer Control/Arguments not found" messages in the meshing log are harmless: the script then creates the scoped prism control itself ("Created Scoped Prism: uniform_1", prisms generated).
 
-No solver iterations or CFD simulation were run. The setup-only Fluent case and its mesh checks are recorded in `../3_fluent-setup/NOTES.md`.
+The 15/11 thr025 meshes and their notes are in `archive/superseded/H1/2_volume-mesh/`.
