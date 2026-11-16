@@ -10,7 +10,7 @@ Writes to <outdir>:
   fig_cow_map_wss_<date>.png                 WSS maps, five models
   fig_cow_map_wssnorm_<date>.png             WSS / the model's mean wall WSS (removes the overall flow level)
   fig_cow_map_pressure_<date>.png            wall pressure maps
-  fig_cow_map_diff_<date>.png                normalised WSS: D1_R - H2 and D2_R - H2, D1_A - D1_R, D2_A - D2_R
+  fig_cow_map_diff_<date>.png                normalised WSS: D1_R and D2_R minus H1 and H2, D1_A - D1_R, D2_A - D2_R
   fig_cow_paths_<date>.png                   WSS along fixed routes (ICA -> M1 -> M2, BA -> P1/P2)
   fig_bifurcation_scatter_<date>.png         angle vs WSS / parent at the five main bifurcations, all models
 
@@ -45,6 +45,7 @@ sys.path.insert(0, str(REPO / "tools/healthy-surface")); sys.path.insert(0, str(
 from fill_dents import skeleton_mesh  # noqa: E402
 
 DT, HT = "preliminary-round4_20261101", "preliminary-round4_sca-removed_20261114"
+H1T = "preliminary-round4_tube-rebuild_20261116"
 MODELS = {
     "D1_A": dict(stl="models/D1_A/1_surface/D1_A_surface-remesh_20261020.stl", op="models/D1_A/1_surface/D1_A_openings_20261020.json",
                  bif="models/D1_A/4_results/D1_A_results_bifurcation-angles_20261101.json", tag=DT, roi="results/comparison/roi_metrics_" + DT + ".json"),
@@ -54,6 +55,8 @@ MODELS = {
                  bif="models/D2_A/4_results/D2_A_results_bifurcation-angles_20261101.json", tag=DT, roi="results/comparison/roi_metrics_" + DT + ".json"),
     "D2_R": dict(stl="models/D2_R/1_surface/D2_R_surface-remesh_script-fill_aca2-open_20261101.stl", op="models/D2_R/1_surface/D2_R_openings_aca2-open_20261101.json",
                  bif="models/D2_R/4_results/D2_R_results_bifurcation-angles_20261101.json", tag=DT, roi="results/comparison/roi_metrics_" + DT + ".json"),
+    "H1": dict(stl="models/H1/1_surface/H1_surface-remesh_tube-rebuild_20261115.stl", op="models/H1/1_surface/H1_openings_tube-rebuild_20261115.json",
+               bif="models/H1/4_results/H1_results_bifurcation-angles_tube-rebuild_20261116.json", tag=H1T, roi="results/comparison/roi_metrics_H1_" + H1T + ".json"),
     "H2": dict(stl="models/H2/1_surface/H2_surface-remesh_sca-removed_20261114.stl", op="models/H2/1_surface/H2_openings_sca-removed_20261114.json",
                bif="models/H2/4_results/H2_results_bifurcation-angles_sca-removed_20261114.json", tag=HT, roi="results/comparison/roi_metrics_H2_" + HT + ".json"),
 }
@@ -75,7 +78,7 @@ TEMPLATE = {
     "PCom_L": (TL + [0.0, -0.4], np.array([2.6, -4.15])), "PCom_R": (TR + [0.0, -0.4], np.array([-2.6, -4.15])),
 }
 NICE = {"D1_A": "D1_A (aneurysm)", "D1_R": "D1_R (aneurysm removed)", "D2_A": "D2_A (aneurysm)",
-        "D2_R": "D2_R (aneurysm removed)", "H2": "H2 (healthy)"}
+        "D2_R": "D2_R (aneurysm removed)", "H1": "H1 (healthy)", "H2": "H2 (healthy)"}
 
 
 def jload(p):
@@ -122,9 +125,10 @@ def segments(model):
     aca = [k for k in out if k.startswith("outlet_ACA")]
     for X in "LR":
         if aca:
-            # stay on this side of the midline (x > -1.5 mm for L), so the AComm is not taken into an A segment
+            # stay on this side of the midline (1.5 mm margin; midline = x midway between the ICA ends), so the AComm is not taken into an A segment
             sgn = 1.0 if X == "L" else -1.0
-            H = G.subgraph([n for n in G if sgn * pts[n][0] > -1.5])
+            xm = 0.5 * (pts[hub["ICA terminus L"]][0] + pts[hub["ICA terminus R"]][0])   # midline = midway between the ICA ends
+            H = G.subgraph([n for n in G if sgn * (pts[n][0] - xm) > -1.5])
             ps = []
             for k in aca:
                 try: ps.append(nx.shortest_path(H, hub[f"ICA terminus {X}"], out[k], weight="w"))
@@ -149,7 +153,7 @@ def segments(model):
             if idx[b] == idx[a] + 1: cur.append(b)
             else: runs.append(cur); cur = [b]
         runs.append(cur); run = max(runs, key=len)
-        if plen(run) < (0.6 if name == "AComm" else 2.0): continue   # a short AComm (A1s almost meeting) is kept
+        if plen(run) < (0.3 if name == "AComm" else 2.0): continue   # a short AComm (A1s almost meeting) is kept
         if name.startswith("PCom") and plen(p) > 75: continue          # no PCom: the path went round the ring
         segs[name] = run; used.update(run)
     return pts, rad, segs
@@ -258,12 +262,12 @@ def main():
         D[m] = unroll(m); D[m].pop("profiles")
         np.savez_compressed(cache, d=np.array(D[m], dtype=object))
         print(m, "segments", list(D[m]["grids"]), f"mapped {100 * D[m]['frac_mapped']:.0f} % of wall faces", "site", D[m]["site"])
-    order = ["D1_A", "D1_R", "D2_A", "D2_R", "H2"]
+    order = ["D1_A", "D1_R", "D2_A", "D2_R", "H1", "H2"]
 
     def panel_fig(key, norm, cmap, label, fname, title):
-        fig, axs = plt.subplots(2, 3, figsize=(15, 8.0))
-        legend_panel(axs[0, 0])
-        for ax, m in zip([axs[0, 1], axs[0, 2], axs[1, 0], axs[1, 1], axs[1, 2]], ["D1_A", "D1_R", "D2_A", "D2_R", "H2"]):
+        fig, axs = plt.subplots(2, 4, figsize=(20, 8.0))
+        legend_panel(axs[0, 0]); axs[1, 3].axis("off")
+        for ax, m in zip([axs[0, 1], axs[0, 2], axs[0, 3], axs[1, 0], axs[1, 1], axs[1, 2]], ["D1_A", "D1_R", "D2_A", "D2_R", "H1", "H2"]):
             draw(ax, D[m], key, norm, cmap, NICE[m], D[m]["site"])
         sm = plt.cm.ScalarMappable(norm=norm, cmap=cmap)
         fig.colorbar(sm, ax=axs, shrink=0.55, label=label, pad=0.01)
@@ -280,8 +284,8 @@ def main():
               "Wall pressure on the standard map (outlets at 0 Pa)")
 
     # differences of normalised WSS
-    pairs = [("D1_R", "H2"), ("D2_R", "H2"), ("D1_A", "D1_R"), ("D2_A", "D2_R")]
-    fig, axs = plt.subplots(2, 2, figsize=(11, 8.6))
+    pairs = [("D1_R", "H1"), ("D2_R", "H1"), ("D1_R", "H2"), ("D2_R", "H2"), ("D1_A", "D1_R"), ("D2_A", "D2_R")]
+    fig, axs = plt.subplots(2, 3, figsize=(16, 8.6))
     norm = TwoSlopeNorm(0.0, -1.5, 1.5)
     for ax, (p, q) in zip(axs.ravel(), pairs):
         dd = dict(grids={}, info=D[p]["info"])
@@ -292,13 +296,13 @@ def main():
     fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap="RdBu_r"), ax=axs, shrink=0.6, pad=0.01,
                  label="difference of WSS / model mean")
     fig.suptitle("Where a model is more (red) or less (blue) loaded than another, relative to each model's mean WSS\n"
-                 "top: patients without the aneurysm vs healthy H2; bottom: effect of the aneurysm (A minus R)", fontsize=11)
+                 "top: patients without the aneurysm vs healthy H1 and H2; bottom right: effect of the aneurysm (A minus R)", fontsize=11)
     fig.savefig(out / f"fig_cow_map_diff_{a.date}.png", dpi=170, bbox_inches="tight"); plt.close(fig)
 
     # profiles along routes (circumferential mean of WSS vs position)
     routes = {"left ICA -> M1 -> M2": ["ICA_L", "M1_L", "M2_L_1"], "right ICA -> M1 -> M2": ["ICA_R", "M1_R", "M2_R_1"],
               "BA -> left P1/P2": ["BA", "P_L"], "BA -> right P1/P2": ["BA", "P_R"]}
-    COL = {"D1_A": "#c44e52", "D1_R": "#e8a0a2", "D2_A": "#4c72b0", "D2_R": "#a1b9e0", "H2": "#2a8a3a"}
+    COL = {"D1_A": "#c44e52", "D1_R": "#e8a0a2", "D2_A": "#4c72b0", "D2_R": "#a1b9e0", "H1": "#8e5ea8", "H2": "#2a8a3a"}
     fig, axs = plt.subplots(1, 4, figsize=(15, 3.6), sharey=True)
     for ax, (title, segs_) in zip(axs, routes.items()):
         for m in order:
@@ -308,7 +312,7 @@ def main():
                 if g is None: x0 += 1; continue
                 L = D[m]["info"][sname]["length_mm"]
                 x = x0 + (np.arange(NS) + 0.5) / NS * L
-                ax.plot(x, np.nanmean(g["wss"], axis=1), color=COL[m], lw=1.6 if m.endswith("R") or m == "H2" else 1.0,
+                ax.plot(x, np.nanmean(g["wss"], axis=1), color=COL[m], lw=1.6 if m.endswith("R") or m[0] == "H" else 1.0,
                         ls="-" if not m.endswith("A") else "--", label=m if sname == segs_[0] else None)
                 if D[m]["site"] and D[m]["site"]["seg"] == sname:
                     ax.axvline(x0 + D[m]["site"]["s"] * L, color=COL[m], lw=0.8, ls=":")
@@ -322,7 +326,7 @@ def main():
     # scatter angle vs relative WSS
     fig, ax = plt.subplots(figsize=(6.2, 4.4))
     MK = {"ICA terminus": "o", "MCA bifurcation": "s", "Basilar tip": "^"}
-    for m in ["D1_R", "D2_R", "D1_A", "D2_A", "H2"]:
+    for m in ["D1_R", "D2_R", "D1_A", "D2_A", "H1", "H2"]:
         R = jload(MODELS[m]["roi"])[m]["bifurcations"]
         for n, b in R.items():
             if "roi" not in b or b.get("relative_wss") is None: continue
@@ -332,7 +336,7 @@ def main():
                        facecolor=COL[m] if not m.endswith("A") else "none", edgecolor=COL[m], lw=1.4, zorder=3)
             if is_site: ax.annotate(f"{m} site", (b["bifurcation_angle_deg"], b["relative_wss"]), fontsize=7,
                                     xytext=(6, 6), textcoords="offset points")
-    for m in ["D1_R", "D2_R", "H2"]: ax.scatter([], [], color=COL[m], label=m)
+    for m in ["D1_R", "D2_R", "H1", "H2"]: ax.scatter([], [], color=COL[m], label=m)
     ax.scatter([], [], facecolor="none", edgecolor="k", label="A models (hollow)")
     for k, v in MK.items(): ax.scatter([], [], marker=v, color="0.5", label=k)
     ax.axhline(1, color="0.6", lw=0.7, ls="--")

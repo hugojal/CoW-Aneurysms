@@ -68,6 +68,14 @@ The single-cell maximum WSS is not used (mesh dependent); "peak" = 99th percenti
 4. **Does the smaller-angle daughter carry the higher WSS?** Yes at 9 of the 10 bifurcations of the R models (exception: D1 MCA split L). At the ICA ends this is the MCA, which also takes about 70 % of the flow, so it partly reflects flow, not only angle. Where the flow split passed its check (7 bifurcations), the smaller-angle daughter also took the larger share of the flow at all 7.
    - Aneurysm direction: in both patients the aneurysm points towards the larger-angle daughter (docs/10), unlike A1's majority. Two cases only.
 
+## Both healthy models on the flat map and in the comparison (16/11/2026)
+- **Map:** `results/comparison/cow_map/*_20261116.png` (six models; H1 has no left PCom and no right M2s, shown dotted). `cow_map.py` now takes the midline from the midpoint of the two ICA ends (H1's ring frame is not centred on the midline) and keeps an AComm of 0.3 mm or more; the other five maps are unchanged.
+- **MCAs:** averaged over the M1s and M2s the WSS is 1.7 times the model mean in D1_R and D2_R and 1.2 times in both H1 and H2.
+- **D2's MCA split:** 132 deg against 114 deg (H1) and 91 deg (H2); relative WSS 1.12 against 1.15 and 1.17. Wider, not more loaded.
+- **D1's ICA end:** relative WSS 0.60 against 0.77-1.16 in the healthy ICA ends: the lowest of all; its angle (142 deg) is within the healthy range (104-150 deg).
+- **The healthy models differ** (wall mean 6.9 vs 4.3 Pa, outlet split 20/46/34 vs 31/41/28 %): treat differences of the size between them as within healthy spread.
+- Figures: `fig_*_h1-h2_20261116.png` (flow split, ring WSS, bifurcation compare) from `healthy_comparison.py`.
+
 ## Still missing to answer the questions fully
 - Mesh-independence test (results can change on a finer mesh); mesh quality decision (supervisor).
 - Healthy models (question 2).
