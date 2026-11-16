@@ -34,7 +34,7 @@
 \twocolumn[
 \maketitle
 \begin{abstract}
-\noindent We simulated blood flow in the arteries at the base of the brain (the Circle of Willis) for two patients with an aneurysm, each with the aneurysm and with the aneurysm digitally removed, and for two healthy people (H1, H2). This report goes through our objectives and says, for each one, what is done and what we see. All six simulations converge. In both patients the inside of the aneurysm is a low-stress pocket, and once the aneurysm is removed the wall where it grew carries more stress. The healthy models let us ask whether the aneurysm sites already looked different from healthy anatomy. In patient~2 the aneurysm site is a much wider split than the same healthy bifurcation (132$^\circ$ vs 114$^\circ$ and 91$^\circ$) and carries more stress than H2's, although, relative to its parent artery, the healthy MCA splits are loaded about as much. In patient~1 the aneurysm site carries less stress, relative to its parent artery, than the healthy ICA ends. To compare different anatomies at a glance we unroll every model onto one standard flat map of the Circle of Willis. The map shows that the aneurysm changes the wall only around itself, that both patients load their middle cerebral arteries clearly more than either healthy model, and that patient~1's aneurysm sits at the origin of a communicating artery rather than at the centre of the carotid split. Checking the healthy models on this map also showed errors in the geometry of H2, now fixed; H1 has no left posterior communicating artery in its scan. The two healthy models differ from each other more than we expected (average wall stress 4.3 and 6.9~Pa), so two healthy references are a minimum, not a proof. Both send a different share of blood to the brain regions than a typical healthy brain, which we report as a limitation.
+\noindent We simulated blood flow in the arteries at the base of the brain (the Circle of Willis) for two patients with an aneurysm, each with the aneurysm and with the aneurysm digitally removed, and for two healthy people (H1, H2). This report goes through our objectives and says, for each one, what is done and what we see. All six simulations converge. In both patients the inside of the aneurysm is a low-stress pocket, and once the aneurysm is removed the wall where it grew carries more stress. The healthy models let us ask whether the aneurysm sites already looked different from healthy anatomy. Patient~2's aneurysm sits at a split of the right middle cerebral artery. Next to the same split in the two healthy models it is not unusual: its angle (132$^\circ$) lies between theirs (54$^\circ$ and 142$^\circ$), its stress relative to its parent artery equals that of one healthy model (1.12 vs 1.10), and its absolute stress is lower than in both. In patient~1 the aneurysm site carries less stress, relative to its parent artery, than the healthy ICA ends. To compare different anatomies at a glance we unroll every model onto one standard flat map of the Circle of Willis. The map shows that the aneurysm changes the wall only around itself, that both patients load their middle cerebral arteries clearly more than either healthy model, and that patient~1's aneurysm sits at the origin of a communicating artery rather than at the centre of the carotid split. Checking the healthy models on this map and in the scans also showed errors in their geometry, now fixed: in both, the right middle cerebral artery had lost its split. H1 has no left posterior communicating artery in its scan. The two healthy models differ from each other a lot (average wall stress 4.5 and 7.3~Pa, split angles from 54$^\circ$ to 142$^\circ$), so two healthy references are a minimum, not a proof. Both send a different share of blood to the brain regions than a typical healthy brain, which we report as a limitation.
 \end{abstract}
 \vspace{4pt}
 ]
@@ -88,31 +88,32 @@ Section~\ref{sec:methods} says how we worked and Section~\ref{sec:results} answe
 \label{fig:location}
 \end{figure}
 
-\textbf{Healthy models.} \textbf{H2} is a 58-year-old person, from a time-of-flight MRA segmentation supplied by a group member (dataset, licence and citation still being confirmed). Its surface went through the same recipe as the patients: cut 45~mm from the ring, flat outlets with straight extensions, even 0.4~mm triangles. On top of that, the team edited it by hand to separate vessels that touched in the segmentation, and scripts repaired the edit and smoothed the vessel calibre (Fig.~\ref{fig:h2}). Three errors of that preparation were found and corrected against the segmentation:
+\textbf{Healthy models.} \textbf{H2} is a 58-year-old person, from a time-of-flight MRA segmentation supplied by a group member (dataset, licence and citation still being confirmed). Its surface went through the same recipe as the patients: cut 45~mm from the ring, flat outlets with straight extensions, even 0.4~mm triangles. On top of that, the team edited it by hand to separate vessels that touched in the segmentation, and scripts repaired the edit and smoothed the vessel calibre (Fig.~\ref{fig:h2}). Four errors of that preparation were found and corrected against the segmentation:
 \begin{itemize}
   \item a second branch of the left MCA had been closed by mistake; it was rebuilt from the segmentation;
   \item the two anterior cerebral arteries (A2s) had been merged into one outlet; each now has its own (found with the flat map, Section~\ref{sec:results});
-  \item a thin vessel beside each first PCA segment (probably the superior cerebellar artery, not part of the Circle) was fused to the PCA on one side and made a second channel from the basilar artery; both were removed, so the back of the ring is the standard basilar tip, two P1s, the communicating arteries and the P2s.
+  \item a thin vessel beside each first PCA segment (probably the superior cerebellar artery, not part of the Circle) was fused to the PCA on one side and made a second channel from the basilar artery; both were removed, so the back of the ring is the standard basilar tip, two P1s, the communicating arteries and the P2s;
+  \item the right MCA ended in a single outlet cut exactly where it splits in two (the cut closed the fork with a straight tube); we removed that tube and rebuilt both daughters from the segmentation (1.3 and 0.95~mm wide), so the right MCA split is now in the model.
 \end{itemize}
-H2 has 3 inlets and 7 outlets.
+H2 has 3 inlets and 8 outlets.
 
-\textbf{H1} comes from a different public MRA (the IXI database, a healthy participant; time-of-flight, 0.47$\times$0.47$\times$0.8~mm voxels). We segmented it with the same script as H2 at an intensity threshold of 0.25. Its distal vessels are thin in the scan, so we cut the model 30~mm from the ring instead of 45~mm; at 45~mm it kept almost no outlets. The segmentation had bumps and sudden changes of vessel width, so we rebuilt the surface from its centrelines with a smoothed radius (points more than 25\,\% off the local vessel width: 40 before, 4 after) and clean cylindrical inlets and outlets (Fig.~\ref{fig:h1}). H1 has 3 inlets and 7 outlets, and its vessels are more tortuous than H2's (the carotids coil). The scan shows \textbf{no left posterior communicating artery}: there is a 3.9~mm gap of empty background between the left carotid and the left posterior cerebral artery, at every intensity threshold we tried. The anterior and right posterior communicating arteries are present (about 1.2 and 1.4~mm wide). So H1's ring is open on the left, as D2's is; we did not invent the missing vessel.
+\textbf{H1} comes from a different public MRA (the IXI database, a healthy participant; time-of-flight, 0.47$\times$0.47$\times$0.8~mm voxels). We segmented it with the same script as H2 at an intensity threshold of 0.25. Its distal vessels are thin in the scan, so we cut the model 30~mm from the ring instead of 45~mm; at 45~mm it kept almost no outlets. The segmentation had bumps and sudden changes of vessel width, so we rebuilt the surface from its centrelines with a smoothed radius (points more than 25\,\% off the local vessel width: 40 before, 4 after) and clean cylindrical inlets and outlets (Fig.~\ref{fig:h1}). The two branches of the right MCA were fainter than that threshold and had been dropped with the loose pieces of the segmentation; we added them back with a lower threshold (0.20) inside a small box around the right MCA only, and rebuilt both from the scan (1.85 and 0.98~mm wide). H1 has 3 inlets and 8 outlets, and its vessels are more tortuous than H2's (the carotids coil). The scan shows \textbf{no left posterior communicating artery}: there is a 3.9~mm gap of empty background between the left carotid and the left posterior cerebral artery, at every intensity threshold we tried. The anterior and right posterior communicating arteries are present (about 1.2 and 1.4~mm wide). So H1's ring is open on the left, as D2's is; we did not invent the missing vessel.
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=\columnwidth]{figures/H1_surface-remesh_preview_tube-rebuild_20261115.png}
+\includegraphics[width=\columnwidth]{figures/H1_surface-remesh_preview_mca-split_20261116.png}
 \caption{H1 surface ready for CFD, seen from three sides. \textbf{Read:} the coiled vessels on both sides are the carotids; the ring is open on the left because the scan has no left posterior communicating artery.}
 \label{fig:h1}
 \end{figure}
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=\columnwidth]{figures/H2_surface-remesh_preview_sca-removed_20261114.png}
-\caption{H2 surface ready for CFD, seen from three sides, with its inlets (red labels) and outlets (blue). \textbf{Read:} the back of the ring is now the standard shape: basilar tip, two P1s, communicating arteries, P2s.}
+\includegraphics[width=\columnwidth]{figures/H2_surface-remesh_preview_mca-split_20261116.png}
+\caption{H2 surface ready for CFD, seen from three sides, with its inlets (red labels) and outlets (blue). \textbf{Read:} the back of the ring is the standard shape (basilar tip, two P1s, communicating arteries, P2s) and both M2 branches of the right MCA are open (top right of the first view).}
 \label{fig:h2}
 \end{figure}
 
-\textbf{Mesh.} Three thin layers of cells along the wall (where the WSS is decided) and tetrahedra inside, made by script in Fluent Meshing, all under 500{,}000 cells (counted as written by Fluent Meshing). Fluent converts the patients' meshes to polyhedra before solving; the healthy models are solved on tetrahedra (H2: 213{,}497 cells, H1: 177{,}813 cells, minimum quality 0.10--0.11), because the conversion made its mesh worse.
+\textbf{Mesh.} Three thin layers of cells along the wall (where the WSS is decided) and tetrahedra inside, made by script in Fluent Meshing, all under 500{,}000 cells (counted as written by Fluent Meshing). Fluent converts the patients' meshes to polyhedra before solving; the healthy models are solved on tetrahedra (H1: 247{,}266 cells, H2: 262{,}502 cells, minimum quality 0.11--0.12; a finer minimum cell size of 0.3~mm because the smallest outlets are only about 1~mm wide), because the conversion made its mesh worse.
 
 \textbf{Settings.} Steady flow (the average over a heartbeat), rigid walls, laminar flow, and Carreau blood (thinner when it flows faster),
 \begin{equation}
@@ -139,43 +140,43 @@ with $\mu_0=0.056$~Pa\,s, $\mu_\infty=0.0035$~Pa\,s, $\lambda=3.313$~s, $n=0.356
 All six are simulated: the four diseased models (Fig.~\ref{fig:location}) and the two healthy ones (Figs.~\ref{fig:h2} and \ref{fig:h1}).
 
 \subsection*{O2. Simulations with the same settings}
-All six models use the same script and settings. \textbf{Convergence:} every run settles in 80--104 iterations (H1: 95, H2: 104), with all residuals below the target (appendix, Fig.~\ref{fig:conv}), and the blood that enters equals the blood that leaves.
+All six models use the same script and settings. \textbf{Convergence:} every run settles in 80--165 iterations (H1: 165, H2: 106), with all residuals below the target (appendix, Fig.~\ref{fig:conv}), and the blood that enters equals the blood that leaves.
 
 
 \textbf{Did we run the parabolic profile?} Yes, in all runs (the figure shows the four patient runs). Figure~\ref{fig:profile} (appendix) plots the velocity Fluent actually received at each inlet face against the distance from the centre: it follows the ideal parabola, twice the mean velocity in the centre and zero at the wall. Points beyond 1 come from inlets that are not perfectly round; the profile still goes to zero at their rim. The mean velocity, and therefore the flow per inlet, is the same as with the old uniform profile. We also ran patient~1 with both profiles on the same mesh: the flow sharing did not change at all and the average WSS dropped only slightly.
 
 
-\textbf{Where the blood goes.} Patient~2 shares the blood between the front, side and back of the brain close to healthy measurements (Fig.~\ref{fig:split}). Patient~1 sends too little to the back: its basilar artery is only about 2~mm wide where we cut it, and since the inflow is shared by inlet size it receives a small part. Removing the aneurysm does not change the sharing. The two healthy models both depart from the healthy range, in different ways. H2 sends 31\,\% to the front (healthy 24--28\,\%), 41\,\% to the side (healthy about 50\,\%) and 28\,\% to the back (22--24\,\%); its MRA keeps few MCA branches. H1 sends 20\,\% to the front, 46\,\% to the side and 34\,\% to the back: close to healthy at the side, but low at the front and high at the back, because its 30~mm cut puts the posterior outlets close to the ring and its anterior vessels are thin. With 0~Pa outlets the flow follows the outlet sizes. We report this as a limitation rather than forcing the split.
+\textbf{Where the blood goes.} Patient~2 shares the blood between the front, side and back of the brain close to healthy measurements (Fig.~\ref{fig:split}). Patient~1 sends too little to the back: its basilar artery is only about 2~mm wide where we cut it, and since the inflow is shared by inlet size it receives a small part. Removing the aneurysm does not change the sharing. The two healthy models both depart from the healthy range, in different ways. H2 sends 34\,\% to the front (healthy 24--28\,\%), 37\,\% to the side (healthy about 50\,\%) and 30\,\% to the back (22--24\,\%). H1 sends 23\,\% to the front, 41\,\% to the side and 36\,\% to the back. In both, the side is low because the second daughter of the right MCA is only about 1~mm wide: with 0~Pa outlets the flow follows the outlet size, and that outlet takes 3--4\,\% of the blood (the whole right MCA takes 20\,\% in H1 and 12\,\% in H2). In H1 the posterior outlets, cut close to the ring, take more than their share. With 0~Pa outlets we cannot tell how much of this is anatomy and how much is the outlet condition. We report this as a limitation rather than forcing the split.
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_flow_split_all_h1-h2_20261116.png}
-\caption{Share of the blood going to the front (ACA), side (MCA) and back (PCA) of the brain, six models (H1 and H2 hatched). Shaded band = healthy range \citep{Luo2025}. \textbf{How to read:} a bar inside the band means that territory gets a realistic share. \textbf{What to see:} D2 is closest to healthy; D1 sends too little to the back; H2 too little to the MCAs; H1 too little to the front. A and R bars are equal: removing the aneurysm does not move blood elsewhere.}
+\includegraphics[width=\columnwidth]{figures/fig_flow_split_all_h1-h2_mca-split_20261116.png}
+\caption{Share of the blood going to the front (ACA), side (MCA) and back (PCA) of the brain, six models (H1 and H2 hatched). Shaded band = healthy range \citep{Luo2025}. \textbf{How to read:} a bar inside the band means that territory gets a realistic share. \textbf{What to see:} D2 is closest to healthy; D1 sends too little to the back; H1 and H2 send too little to the side (their second right MCA branch is only about 1~mm wide), H1 too little to the front. A and R bars are equal: removing the aneurysm does not move blood elsewhere.}
 \label{fig:split}
 \end{figure}
 
 \subsection*{O3. Measurements}
-\textbf{WSS on the whole ring} (Fig.~\ref{fig:wss}). The stress is highest along the MCAs and at the junctions of the ring and lowest in the wide carotids and at the basilar tip, in all the anatomies. The average wall WSS is 5.3~Pa in patient~1, 4.2~Pa in patient~2, 4.3~Pa in H2 and 6.9~Pa in H1. H1 is the most loaded of all: its inlets are small (combined area 26~mm$^2$), so the same 9.9~mL/s runs faster (0.38~m/s). The level of H2 and patient~2 is close to a recent study of healthy people \citep{Abdelmohsen2026}.
+\textbf{WSS on the whole ring} (Fig.~\ref{fig:wss}). The stress is highest along the MCAs and at the junctions of the ring and lowest in the wide carotids and at the basilar tip, in all the anatomies. The average wall WSS is 5.3~Pa in patient~1, 4.2~Pa in patient~2, 4.5~Pa in H2 and 7.3~Pa in H1. H1 is the most loaded of all: its inlets are small (combined area 26~mm$^2$), so the same 9.9~mL/s runs faster (0.38~m/s). The level of H2 and patient~2 is close to a recent study of healthy people \citep{Abdelmohsen2026}.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig_wss_ring_compare_h1-h2_20261116.png}
+\includegraphics[width=\textwidth]{figures/fig_wss_ring_compare_h1-h2_mca-split_20261116.png}
 \caption{Wall shear stress on the ring, seen from above, for the two patients with the aneurysm removed and the two healthy models (same colour scale; yellow = high). The long inlet tubes are cut off. \textbf{How to read:} yellow = blood rubbing hard on the wall, dark = slow flow near the wall. \textbf{What to see:} bright MCAs and junctions, dark carotids and basilar tip in all three; D1 is the brightest overall.}
 \label{fig:wss}
 \end{figure*}
 
-\textbf{Bifurcations} (Fig.~\ref{fig:bif}, Table~\ref{tab:bif}). We use the same five bifurcations in every model. For each one we measure the angle between the daughters (3~mm past the junction) and, on the \emph{apex region} (the wall within 1.5 parent diameters of the point where the flow hits), the mean WSS and that WSS relative to the parent artery upstream. In H2 the right MCA split is outside the model (one outlet only on that side). The angles move by up to about 20$^\circ$ with the measuring distance, so only clear differences matter.
+\textbf{Bifurcations} (Fig.~\ref{fig:bif}, Table~\ref{tab:bif}). We use the same five bifurcations in every model. For each one we measure the angle between the daughters (3~mm past the junction) and, on the \emph{apex region} (the wall within 1.5 parent diameters of the point where the flow hits), the mean WSS and that WSS relative to the parent artery upstream. The angles move by up to about 20$^\circ$ with the measuring distance, so only clear differences matter.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig_bifurcation_compare_h1-h2_20261116.png}
-\caption{The five main bifurcations of the patients without their aneurysm (D1\_R, D2\_R) and of the healthy H1 and H2: angle, mean WSS on the apex region, and that WSS divided by the WSS of the parent artery (dashed line = same as parent). $*$ = where the aneurysm grew. \textbf{How to read:} in the right panel, a bar above the dashed line means the apex is more loaded than the artery feeding it, a possible hot spot. \textbf{What to see:} D2's aneurysm site is wide and above the line; D1's site is the lowest bar.}
+\includegraphics[width=\textwidth]{figures/fig_bifurcation_compare_h1-h2_mca-split_20261116.png}
+\caption{The five main bifurcations of the patients without their aneurysm (D1\_R, D2\_R) and of the healthy H1 and H2: angle, mean WSS on the apex region, and that WSS divided by the WSS of the parent artery (dashed line = same as parent). $*$ = where the aneurysm grew. \textbf{How to read:} in the right panel, a bar above the dashed line means the apex is more loaded than the artery feeding it, a possible hot spot. \textbf{What to see:} at MCA split R (the right MCA, where patient~2's aneurysm grew) D2 and H1 have similar bars; H2's split is narrow with a very tall right-hand bar (a slow parent). D1's ICA end L is the lowest bar of that panel.}
 \label{fig:bif}
 \end{figure*}
 
 \begin{table}[t]
 \centering\scriptsize\setlength{\tabcolsep}{2.5pt}
-\caption{Main bifurcations of the R models (the anatomy before the aneurysm) and of the healthy H1 and H2: angle ($^\circ$), mean WSS on the apex region (Pa) and, in brackets, relative to the parent artery. $\star$ = aneurysm site; -- = outside the model.}
+\caption{Main bifurcations of the R models (the anatomy before the aneurysm) and of the healthy H1 and H2: angle ($^\circ$), mean WSS on the apex region (Pa) and, in brackets, relative to the parent artery. $\star$ = aneurysm site.}
 \label{tab:bif}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lcccccccc@{}}
@@ -183,11 +184,11 @@ All six models use the same script and settings. \textbf{Convergence:} every run
  & \multicolumn{2}{c}{D1\_R} & \multicolumn{2}{c}{D2\_R} & \multicolumn{2}{c}{H1 (healthy)} & \multicolumn{2}{c}{H2 (healthy)} \\
 Bifurcation & angle & WSS (rel.) & angle & WSS (rel.) & angle & WSS (rel.) & angle & WSS (rel.) \\
 \midrule
-ICA end L & 142$^\star$ & 10.2 (0.60)$^\star$ & 113 & 6.0 (0.74) & 104 & 9.7 (1.03) & 139 & 5.3 (1.16) \\
-ICA end R & 137 & 10.5 (0.67) & 136 & 7.2 (0.94) & 116 & 7.3 (0.77) & 150 & 7.3 (1.10) \\
-MCA split L & 102 & 12.7 (1.17) & 50 & 6.7 (0.95) & 114 & 11.1 (1.15) & 91 & 5.5 (1.17) \\
-MCA split R & 133 & 11.9 (0.96) & 132$^\star$ & \textbf{9.2 (1.12)}$^\star$ & -- & -- & -- & -- \\
-Basilar tip & 75 & 4.9 (1.52) & 73 & 2.4 (0.75) & 109 & 10.3 (1.34) & 127 & 3.9 (1.30) \\
+ICA end L & 142$^\star$ & 10.2 (0.60)$^\star$ & 113 & 6.0 (0.74) & 109 & 9.8 (0.97) & 143 & 5.3 (1.13) \\
+ICA end R & 137 & 10.5 (0.67) & 136 & 7.2 (0.94) & 122 & 7.5 (0.85) & 144 & 7.4 (1.09) \\
+MCA split L & 102 & 12.7 (1.17) & 50 & 6.7 (0.95) & 114 & 12.0 (1.17) & 89 & 5.9 (1.11) \\
+MCA split R & 133 & 11.9 (0.96) & 132$^\star$ & \textbf{9.2 (1.12)}$^\star$ & 142 & 15.8 (1.10) & 54 & 11.1 (2.61) \\
+Basilar tip & 75 & 4.9 (1.52) & 73 & 2.4 (0.75) & 109 & 10.1 (1.31) & 120 & 3.9 (1.30) \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -195,15 +196,15 @@ Basilar tip & 75 & 4.9 (1.52) & 73 & 2.4 (0.75) & 109 & 10.3 (1.34) & 127 & 3.9 
 \textbf{The flat map} (Fig.~\ref{fig:map}). To compare models with different overall flow, each map shows the WSS divided by that model's own mean wall WSS (red = above the model's average).
 \begin{itemize}
   \item \textbf{Same pattern in every model:} the carotids and the basilar artery are below the average (wide vessels), and the MCAs, the A segments and the PCAs are above it.
-  \item \textbf{The patients load their MCAs more than either healthy model.} Averaged over the M1s and M2s, the WSS is 1.7 times the model mean in both patients (aneurysm removed) and 1.2 times in both H1 and H2.
+  \item \textbf{The patients load their MCAs more than either healthy model.} Averaged over the M1s and M2s, the WSS is 1.7 times the model mean in both patients (aneurysm removed) and 1.2 and 1.3 times in H1 and H2.
   \item \textbf{Patient~1's aneurysm} maps onto the carotid at the origin of the left posterior communicating artery, not onto the centre of the carotid split. This supports reading it as a side-wall aneurysm.
-  \item \textbf{The healthy models differ in the back of the ring.} H2's left PCom carries little shear (0.3 times the mean) because its P1 feeds the left PCA directly. H1 has no left PCom at all (dotted line), and its P1s and PCAs are the most loaded part of H1 (1.5--1.8 times its mean).
+  \item \textbf{The healthy models differ in the back of the ring.} H2's left PCom carries little shear (0.3 times the mean) because its P1 feeds the left PCA directly. H1 has no left PCom at all (dotted line), and its P1s and PCAs are the most loaded part of H1 (1.5--1.8 times its mean). The right M1 and M2s of H1 and H2 were added in the last version of the models and now appear on the map.
 \end{itemize}
 
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig_cow_map_wssnorm_20261116.png}
-\caption{The six models on the standard flat map of the Circle of Willis (template top left; the patient's left is drawn on the right, as seen from above). Each vessel is a strip: along it, the vessel from start to end; across it, the way round the vessel. Colour = WSS relative to the model's mean wall WSS. Red circle = aneurysm site; dotted grey = segment absent in that model (D2 and H1 have no left PCom in their source data; H1 and H2 have no right M2 in the model). The aneurysm dome itself is not a vessel and is not on the map. \textbf{How to read:} find a vessel on the template, then look at the same place in each model; red = more loaded than that model's average, blue = less. The middle line of each strip is the wall facing the inside of the ring. \textbf{What to see:} red MCAs in the patients, paler MCAs in both healthy models; D1's circle lies at the PCom origin, not at the carotid split.}
+\caption{The six models on the standard flat map of the Circle of Willis (template top left; the patient's left is drawn on the right, as seen from above). Each vessel is a strip: along it, the vessel from start to end; across it, the way round the vessel. Colour = WSS relative to the model's mean wall WSS. Red circle = aneurysm site; dotted grey = segment absent in that model (D2 and H1 have no left PCom in their source data). The aneurysm dome itself is not a vessel and is not on the map. \textbf{How to read:} find a vessel on the template, then look at the same place in each model; red = more loaded than that model's average, blue = less. The middle line of each strip is the wall facing the inside of the ring. \textbf{What to see:} red MCAs in the patients, paler MCAs in both healthy models; D1's circle lies at the PCom origin, not at the carotid split.}
 \label{fig:map}
 \end{figure*}
 
@@ -237,19 +238,19 @@ Basilar tip & 75 & 4.9 (1.52) & 73 & 2.4 (0.75) & 109 & 10.3 (1.34) & 127 & 3.9 
 
 \textbf{Against the healthy models} (Fig.~\ref{fig:bif}, Table~\ref{tab:bif}, Fig.~\ref{fig:scatter}). Absolute WSS depends on how much blood each vessel carries, which differs between people and between our flow splits, so we look mostly at the WSS relative to the parent artery and at the angle.
 \begin{itemize}
-  \item \textbf{Patient~2 (MCA split):} the aneurysm site is wider than both healthy left MCA splits (132$^\circ$ vs 114$^\circ$ in H1 and 91$^\circ$ in H2). Its WSS (9.2~Pa) lies between theirs (11.1 and 5.5~Pa), and relative to the parent artery all three are loaded above 1 (1.12, 1.15 and 1.17): on stress the aneurysm site is not unusual. The wide angle stands out more than the stress, in line with the wider bifurcations at aneurysm sites reported by Guo et al.\ \citep{Guo2023}. The healthy splits themselves differ by 23$^\circ$, so a difference of this size is not large next to the spread between healthy people.
-  \item \textbf{Patient~1 (ICA end):} the aneurysm site does not look like a hot spot next to the healthy models. Its WSS is higher in absolute terms (10.2~Pa, against 5.3 and 7.3~Pa in H2 and 9.7 and 7.3~Pa in H1), but relative to the parent artery it is the lowest of all (0.60, against 0.77--1.16 in the healthy ICA ends), and its angle (142$^\circ$) is inside the healthy range (104--150$^\circ$). In Fig.~\ref{fig:scatter} it is the least loaded carotid end of all models. This fits the flat map: the aneurysm sits beside the junction, at the origin of the communicating artery, more like a side-wall aneurysm.
-  \item \textbf{Basilar tip:} both healthy tips are normal splits into two P1s (H1: 109$^\circ$, 53 and 47\,\% of the basilar flow; H2: 127$^\circ$, 56 and 44\,\%). They are wider than the patients' (73--75$^\circ$) and, relative to their parent, similarly loaded (1.34 and 1.30, against 1.52 and 0.75). No aneurysm grew there in our patients, so it is only a reference.
+  \item \textbf{Patient~2 (right MCA split):} the aneurysm site is not unusual next to the same split in the healthy models. Its angle (132$^\circ$) lies between H2's (54$^\circ$) and H1's (142$^\circ$); its WSS relative to the parent artery (1.12) equals H1's (1.10), while H2's is 2.61 because a wide, slow parent opens into two narrow daughters; and its absolute WSS (9.2~Pa) is lower than in both healthy right splits (15.8 and 11.1~Pa). The healthy splits themselves differ by almost 90$^\circ$, so no angle difference stands out. In an earlier version we compared this site with the healthy \emph{left} splits and saw a wider angle; that was not a like-for-like comparison. The wide angle at the aneurysm sites reported by Guo et al.\ \citep{Guo2023} is therefore not reproduced against our healthy models.
+  \item \textbf{Patient~1 (ICA end):} the aneurysm site does not look like a hot spot next to the healthy models. Its WSS is higher in absolute terms (10.2~Pa, against 5.3 and 7.4~Pa in H2 and 9.8 and 7.5~Pa in H1), but relative to the parent artery it is the lowest of all (0.60, against 0.85--1.13 in the healthy ICA ends), and its angle (142$^\circ$) is inside the healthy range (109--144$^\circ$). In Fig.~\ref{fig:scatter} it is the least loaded carotid end of all models. This fits the flat map: the aneurysm sits beside the junction, at the origin of the communicating artery, more like a side-wall aneurysm.
+  \item \textbf{Basilar tip:} both healthy tips are normal splits into two P1s (H1: 109$^\circ$, 56 and 44\,\% of the basilar flow; H2: 120$^\circ$, 59 and 41\,\%). They are wider than the patients' (73--75$^\circ$) and, relative to their parent, similarly loaded (1.31 and 1.30, against 1.52 and 0.75). No aneurysm grew there in our patients, so it is only a reference.
 \end{itemize}
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_bifurcation_scatter_20261116.png}
-\caption{Every main bifurcation of every model: angle against WSS on the apex region relative to the parent artery. Filled = R models and healthy models; hollow = A models; large markers = aneurysm sites. \textbf{How to read:} right = wider split; up = apex more loaded than its parent (dashed line = equal). A ``hot spot'' would be top right. \textbf{What to see:} D2's site is top right; D1's site is bottom right, so wide does not mean loaded.}
+\caption{Every main bifurcation of every model: angle against WSS on the apex region relative to the parent artery. Filled = R models and healthy models; hollow = A models; large markers = aneurysm sites. \textbf{How to read:} right = wider split; up = apex more loaded than its parent (dashed line = equal). A ``hot spot'' would be top right. \textbf{What to see:} D2's site is top right, next to H1's right MCA split; D1's site is bottom right, so wide does not mean loaded. H2's right MCA split is the single point far to the left and high.}
 \label{fig:scatter}
 \end{figure}
 
-\textbf{Shape against load} (Fig.~\ref{fig:scatter}). Wide bifurcations are not automatically loaded: the points do not line up. Patient~2's aneurysm site is one of the widest and above 1, while patient~1's is equally wide but the lowest of all. With two patients and two healthy models these are observations, not a test; the spread between the two healthy people is as large as most of the differences we describe.
+\textbf{Shape against load} (Fig.~\ref{fig:scatter}). Wide bifurcations are not automatically loaded: the points do not line up. Patient~2's aneurysm site is wide and slightly above 1, like H1's right MCA split, while patient~1's is equally wide but the lowest of all. With two patients and two healthy models these are observations, not a test; the spread between the two healthy people is as large as most of the differences we describe.
 
 \FloatBarrier
 \section{Issues and limitations}
@@ -262,6 +263,7 @@ Basilar tip & 75 & 4.9 (1.52) & 73 & 2.4 (0.75) & 109 & 10.3 (1.34) & 127 & 3.9 
   \item \textbf{A dented outlet in patient~1} caused by the automatic repair of crossing faces; we now repair only the faulty faces.
   \item \textbf{Inlet profile}: changed from uniform to parabolic (Fig.~\ref{fig:profile}).
   \item \textbf{H1 surface:} the first surface from the scan had bumps and sudden changes of vessel width (40 points more than 25\,\% off the local width, up to 5 times); we rebuilt it from its centrelines with a smoothed radius and cylindrical openings (4 such points left, at most 1.4 times).
+  \item \textbf{No right MCA split in either healthy model:} found when the healthy right MCA could not be compared with the aneurysm site. H1: the two branches were fainter than the threshold and had been dropped. H2: the cut fell on the fork. Both restored (H1: lower threshold inside a box around the right MCA; H2: from its segmentation) and both models remeshed and rerun.
   \item \textbf{Healthy model geometry:} a closed MCA branch, the two A2s merged into one outlet (seen on the flat map, where H2 had no separate anterior communicating artery), and a thin vessel fused to the PCA that the angle script took for a P1. All three were checked against the segmentation, corrected, remeshed and run again.
   \item \textbf{Scripts:} wrong zone types, a lost run, a slightly low inflow, old log files not overwritten, two jobs fighting over the single licence. All corrected before keeping results.
 \end{enumerate}
@@ -274,7 +276,7 @@ Basilar tip & 75 & 4.9 (1.52) & 73 & 2.4 (0.75) & 109 & 10.3 (1.34) & 127 & 3.9 
   \item \issue{0~Pa at every outlet:} kept for now; the sharing between brain regions is only approximate \citep{Vikstrom2024}.
   \item \issue{Angles depend on the measuring distance} (up to about 20$^\circ$), and the aneurysm ``region'' is a sphere that also includes nearby arteries.
   \item \issue{Steady flow and rigid walls;} the removed aneurysm is a guess; outlet names and left/right are given by position.
-  \item \issue{Two healthy models only, and they differ.} H2's middle cerebral arteries get 41\,\% of the blood instead of about 50\,\% (few MCA branches in its MRA); H1 sends 20\,\% to the front and 34\,\% to the back. Neither has a right MCA split in the model, H1 has no left posterior communicating artery in its scan, and its inlets are small, so its wall stress is 6.9~Pa against 4.3~Pa in H2. Two patients and two healthy people are not enough for a general conclusion.
+  \item \issue{Two healthy models only, and they differ.} The second daughter of the right MCA is only about 1~mm wide in both (as the scans show it), so with 0~Pa outlets it takes 3--4\,\% of the blood: H2's MCAs get 37\,\% instead of about 50\,\%, H1 sends 23\,\% to the front and 36\,\% to the back. H1 has no left posterior communicating artery in its scan, its inlets are small (wall stress 7.3~Pa against 4.5~Pa in H2), and in H2 two of the five branch-flow checks fail (the right ICA end and the left MCA split), in H1 one (the left ICA end), so those flow splits are not used. H2's right MCA split is narrow (54$^\circ$) with a slow parent, which inflates its relative stress (2.61). Two patients and two healthy people are not enough for a general conclusion.
   \item \issue{Flat map:} the strips of two people line up only roughly around the vessel, so differences are read per segment; D2 has no left PCom and H2 no right M2s, so those segments cannot be compared.
   \item \issue{Different sources and processing:} the patients come from IntrA, H1 and H2 from two different MRAs; H2 needed hand edits and calibre smoothing, H1 a 30~mm cut instead of 45~mm and a rebuild of the whole surface, which the patients did not need; smoothing and cut positions can look like a healthy-versus-diseased difference.
 \end{enumerate}
@@ -285,7 +287,7 @@ Basilar tip & 75 & 4.9 (1.52) & 73 & 2.4 (0.75) & 109 & 10.3 (1.34) & 127 & 3.9 
   \item \textbf{Mesh test:} is a three-level refinement of one model enough for the course?
   \item \textbf{Inflow sharing:} should we keep sharing by inlet size (patient~1 gets little blood at the back) or use fixed shares from healthy measurements?
   \item \textbf{Angles:} is our centreline angle (2--4~mm past the junction) a reasonable definition, or should we follow a specific paper's method?
-  \item \textbf{Healthy controls:} H2's MCAs get less blood than expected (few MCA branches in its MRA) and H1's front and back shares are off (30~mm cut). Is reporting this as a limitation enough, or should we prescribe the outlet flow split in all models?
+  \item \textbf{Healthy controls:} the second right MCA daughter is only about 1~mm wide in both, so it takes 3--4\,\% of the blood, H2's MCAs get 37\,\% and H1's back gets 36\,\%. Is reporting this as a limitation enough, or should we prescribe the outlet flow split in all models?
 \end{enumerate}
 
 \section{Next steps}
@@ -310,8 +312,8 @@ D1\_A & 413\,901 & 0.022 & 85 & 5.3 & 9.1 & 25 / 63 / 12 \\
 D1\_R & 413\,693 & 0.100 & 84 & 5.3 & 10.4 & 25 / 63 / 12 \\
 D2\_A & 432\,785 & 0.004 & 81 & 4.2 & 7.0 & 21 / 52 / 27 \\
 D2\_R & 420\,176 & 0.003 & 80 & 4.2 & 8.5 & 21 / 52 / 27 \\
-H1 & 177\,813 & 0.10$^\dagger$ & 95 & 6.9 & & 20 / 46 / 34 \\
-H2 & 213\,497 & 0.11$^\dagger$ & 104 & 4.3 & & 31 / 41 / 28 \\
+H1 & 247\,266 & 0.11$^\dagger$ & 165 & 7.3 & & 23 / 41 / 36 \\
+H2 & 262\,502 & 0.12$^\dagger$ & 106 & 4.5 & & 34 / 37 / 30 \\
 \midrule
 Healthy & & & & 3.8~\citep{Abdelmohsen2026} & & 24--28 / 50--52 / 22--24 \\
 \bottomrule
