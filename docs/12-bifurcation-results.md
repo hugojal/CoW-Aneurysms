@@ -82,6 +82,7 @@ The figures are in `results/comparison/cow_map/`, together with the per-model gr
 - Point-to-point differences between different anatomies are noisy (the circumferential reference only roughly aligns), so read them at segment scale.
 - Segments missing in a model are drawn as dotted grey lines. Checked on the centreline network (14/11/2026):
   - **D2's left PCom is absent** already in the input surface (`0_input`), so the pipeline did not lose it. The path from the left ICA end to the basilar tip goes round through the AComm and the right PCom (82 mm).
+  - **H1's left PCom is absent** in its MRA (docs/05 limitations); the AComm and the right PCom are in the model.
   - **The AComm is very short in D1 and D2** (1.7 and 0.8 mm: the A1s almost meet). The A segments now stay on their own side of the midline, so the AComm is mapped.
   - **H2's AComm** was hidden by its fused A2 outlet. After the A2 split (14/11, docs/10 I-16) it is mapped.
   - **H2 has no right M2s** (one MCA_R outlet; the side branch is about 1.0 mm).
