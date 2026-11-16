@@ -1,0 +1,107 @@
+\section{Results}
+\subsection{Models and verification}
+The six models are shown in Fig.~\ref{fig:models}. All simulations converged in 80--165 iterations with a net mass imbalance below $10^{-9}$~kg\,s$^{-1}$ (Table~\ref{tab:models}). The Reynolds numbers of the parent arteries lay between 125 and 438, so the laminar assumption is consistent. The cross-sections of the straight parts of the vessels had a ratio of peak to mean velocity of 1.5--1.8 (median over the bifurcation parents 1.66, range 1.47--3.31): the profiles are blunter than the parabola of Newtonian Poiseuille flow (2.0) because blood is shear-thinning, and more skewed in the tortuous carotids of D2 (up to 3.3 at its right ICA end). The mean velocity in the ICAs was 0.29~m\,s$^{-1}$ in D1, 0.24 in D2, 0.34 in H1 and 0.23 in H2 (the same 9.9~mL\,s$^{-1}$ enters through different inlet areas).
+
+The outflow was divided between the anterior, middle and posterior territories as shown in Fig.~\ref{fig:split} and Table~\ref{tab:models}. D2 lies closest to the healthy range reported for 4D-flow MRI \citep{Luo2025} (21/52/27\,\% against 24--28/50--52/22--24\,\%); D1 sends only 12\,\% to the posterior territory because its basilar artery is about 2~mm wide where it is cut. Both healthy models send too little blood to the middle territory (37\,\% in H2, 41\,\% in H1), because the second right M2 branch is only about 1~mm wide in both scans and, with 0~Pa outlets, the flow follows the outlet size (the whole right MCA takes 12\,\% of the inflow in H2 and 20\,\% in H1). Removing the aneurysm does not change the outflow split of either patient.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{figures/fig_aneurysm_location.png}\hfill
+\includegraphics[width=0.49\textwidth]{figures/H1_surface-remesh_preview_mca-split_20261116.png}\\[2pt]
+\includegraphics[width=0.49\textwidth]{figures/fig_flow_split_20261116.png}\hfill
+\includegraphics[width=0.49\textwidth]{figures/H2_surface-remesh_preview_mca-split_20261116.png}
+\caption{The six models. Top left: the two patients with the aneurysm (red) and the wall rebuilt after removal (orange), each turned so that the aneurysm faces the viewer. Right: surfaces of the healthy models H1 (top) and H2 (bottom), seen from the top, the front and the side. Bottom left: outflow by territory for the six models (hatched = with aneurysm; shaded = healthy range).}
+\label{fig:models}\label{fig:split}
+\end{figure}
+
+\subsection{Wall shear stress, pressure and velocity on the standard map}
+Figures~\ref{fig:mapwss}--\ref{fig:mapvel} show the three wall variables of the six models on the standard map, with one colour family per variable and the same scale in every panel. The three maps share one pattern in every model: the carotid and basilar arteries are low (WSS mostly below 6~Pa, near-wall speed 0.1--0.3~m\,s$^{-1}$), and the MCAs, the anterior segments and the posterior cerebral arteries are high. The two maps agree closely at the scale of a segment: across the 89 vessel segments of the six models the Spearman correlation between the mean WSS and the mean near-wall speed is 0.86 (0.75--0.97 within a model). The wall pressure (Fig.~\ref{fig:mappressure}) falls from the inlets towards the outlets, which are at 0~Pa; its absolute level differs between models (inlet static pressure 0.5--2.1~kPa) because it depends on the size of the outlets, so pressure is compared inside a model rather than between models.
+
+Averaged over the M1 and M2 segments, the WSS is 1.7 times the model mean in both patients and 1.2 and 1.3 times in H1 and H2 (Fig.~\ref{fig:maprel}): the patients load their MCAs more than either healthy model. The difference maps (Fig.~\ref{fig:mapdiff}) show it as orange along the MCAs in the four patient-minus-healthy panels, whereas the A-minus-R maps are almost white away from the aneurysm: the aneurysm changes the wall WSS of the neighbouring vessels only. D1's aneurysm maps onto the carotid at the origin of the left PCom rather than onto the centre of the ICA split. H1 and D2 lack the left PCom (dotted lines), and H1's posterior cerebral arteries are its most loaded vessels (WSS up to 25~Pa).
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_map_wss_20261116.png}
+\caption{Wall shear stress on the standard Circle of Willis map (top view, anterior up; the left of the patient is drawn on the right). Each vessel is a strip: along it, the vessel from start to end; across it, the way round the vessel, with the wall facing the ring centre in the middle. Colour: WSS, yellow--orange--red, the same scale in every panel. Red circle: aneurysm site. Dotted: segment absent from the model.}
+\label{fig:mapwss}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_map_pressure_20261116.png}
+\caption{Wall static pressure (gauge, outlets at 0~Pa) on the standard map; green--blue scale, the same in every panel.}
+\label{fig:mappressure}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_map_velocity_20261116.png}
+\caption{Near-wall velocity on the standard map: mean speed in the shell $0.55R<r<0.95R$ of each of 18 cross-sections per segment, resolved by angle around the vessel; purple--pink scale, the same in every panel.}
+\label{fig:mapvel}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_map_wssrel_20261116.png}
+\caption{WSS relative to each model's mean wall WSS (purple--orange diverging scale centred on 1): orange regions carry more shear than the model average.}
+\label{fig:maprel}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig_map_diff_20261116.png}
+\caption{Differences of relative WSS between models (same scale for all panels): patients with the aneurysm removed minus the healthy models (top and middle row) and with minus without the aneurysm (bottom row). Orange: the first model is more loaded.}
+\label{fig:mapdiff}
+\end{figure}
+\FloatBarrier
+
+\subsection{Velocity, pressure and shear along the vessels}
+Along the route ICA\,$\to$\,M1\,$\to$\,M2 (Fig.~\ref{fig:routes}) the mean velocity rises from 0.2--0.4~m\,s$^{-1}$ in the carotid to 0.4--0.7~m\,s$^{-1}$ in the M2 branches, the static pressure falls monotonically by 0.8--2.2~kPa towards the 0~Pa outlets, and the WSS rises from about 2--5~Pa to 8--15~Pa. The models differ in level rather than in shape. H1 has local peaks of WSS of about 25~Pa in the carotid siphon of its right side and in its posterior cerebral arteries, where the vessels narrow. In the basilar route the velocity increases towards the P1/P2 segments in H1 and H2 (to 0.9~m\,s$^{-1}$ on the left in H1), whereas it stays at 0.2--0.4~m\,s$^{-1}$ in the patients. The static pressure drops are larger in H1 and D1 than in D2 and H2, which reflects the different sizes of their outlets.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_routes_20261116.png}
+\caption{Mean velocity (top), static pressure (middle) and wall shear stress (bottom) along four fixed routes. Dashed: with aneurysm. The gaps are segments absent from a model.}
+\label{fig:routes}
+\end{figure}
+
+\subsection{Variables at the five bifurcations}
+Table~\ref{tab:sites} and Fig.~\ref{fig:bifvars} give the variables at the bifurcations; the full set is in Table~\ref{tab:master}. Location explains most of the variation. The MCA bifurcations carry the fastest impingement jets (median over the R and healthy models 0.48~m\,s$^{-1}$ on the left and 0.65~m\,s$^{-1}$ on the right), the ICA ends 0.25--0.31~m\,s$^{-1}$ and the basilar tip 0.23~m\,s$^{-1}$ (0.56 in H1). The mean WSS of the apex region follows the same order (median 11.5 and 9.4~Pa at the MCA bifurcations, 7.4--7.9~Pa at the ICA ends, 4.4~Pa at the basilar tip). The MCA splits are the narrowest parents with the fastest flow (parent velocity 0.33--0.62~m\,s$^{-1}$).
+
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{The two aneurysm sites and the same bifurcation in the other models. $\star$ = aneurysm site of the R model. Angle between the daughters; $d_\mathrm{dau}/d_\mathrm{par}$ = mean daughter over parent diameter; WSS mean and relative to the parent artery, and 99th percentile of the WSS gradient in the apex region; static and total pressure and speed $v_\mathrm{imp}$ at the impingement point; $v_\mathrm{imp}/U$ = jet speed over the mean velocity of the parent; $U_\mathrm{dau}/U_\mathrm{par}$ = velocity ratio across the bifurcation. Top: left ICA end (D1); bottom: right MCA bifurcation (D2).}
+\label{tab:sites}
+\input{tab_sites}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_bifurcation_variables_20261116.png}
+\caption{Eight variables at the five main bifurcations of the six models (bars coloured by anatomy; hatched = with aneurysm; $*$ = aneurysm site).}
+\label{fig:bifvars}
+\end{figure}
+
+The smaller-angle daughter carried the higher mean WSS in 24 of the 30 bifurcations, and, where the flow check was passed, the larger share of the flow in 20 of 22. The velocity falls across the MCA bifurcations (daughter-to-parent velocity ratio 0.49--0.93, except 1.15 in H2's right split) and rises across the ICA ends (0.99--1.47) and, except in D2, across the basilar tip (0.96--1.10; D2: 0.68--0.69). A comparison of the angle at three measuring distances (Table~\ref{tab:reach}) shows a spread of 18$^\circ$ (median over the bifurcations), up to 43$^\circ$, so angle differences below about 20$^\circ$ are not interpreted.
+
+\subsection{Do the aneurysm sites stand out?}
+Figure~\ref{fig:rank} ranks the aneurysm sites among the five bifurcations of their model for each variable, next to the same bifurcation in the healthy models.
+
+\textbf{D2, right MCA bifurcation.} In D2\_R the site is the highest of the five bifurcations for the mean and 99th-percentile WSS, the WSS relative to the parent artery (1.12), the WSS gradient and the jet speed (0.69~m\,s$^{-1}$), and the second for the angle (132$^\circ$). Its static and total pressure are among the lowest (rank 4), and the velocity ratio across the bifurcation is the lowest (rank 5). In the healthy models the same bifurcation ranks first for the mean and 99th-percentile WSS and for the jet speed as well (H1 and H2), first or second for the gradient, and has a similarly low velocity ratio in H1 (rank 5): its angle is 142$^\circ$ in H1 and 54$^\circ$ in H2. The apex WSS is 9.2~Pa in D2\_R, against 15.8~Pa in H1 and 11.1~Pa in H2, and the relative WSS 1.12 against 1.10 and 2.61 (the high value of H2 comes from a wide, slow parent opening into two narrow daughters). The signature of D2's site, the highest shear and the fastest jet of its tree, is shared by the same bifurcation of both healthy models.
+
+\textbf{D1, left ICA end.} The site is not a hot spot of shear. Its mean WSS ranks fourth of five, and its WSS relative to the parent artery (0.60) is the lowest of all bifurcations; in H1 and H2 the same bifurcation also ranks fourth for the mean WSS, with relative values of 0.97 and 1.13. The angle (142$^\circ$) ranks first in D1 (143$^\circ$ in H2, 109$^\circ$ in H1), the WSS gradient and the jet speed second (55~Pa\,mm$^{-1}$ and 0.27~m\,s$^{-1}$); the absolute gradient is higher than in H1 (29) and H2 (10) because D1 is loaded everywhere. The secondary-flow index of the parent carotid (0.33) ranks second in D1, first in H1 and second in H2.
+
+\textbf{With and without the aneurysm.} At the apex region the removal of the aneurysm changes the mean WSS by $+3$\,\% (D1: 10.4 with, 10.2~Pa without) and $-10$\,\% (D2: 8.2 and 9.2~Pa), the WSS gradient by $-9$ and $-13$\,\%, and the jet speed by $+11$ and $+4$\,\%; total pressure changes by 2\,\%. The wall of the sac itself, on the other hand, is a low-stress pocket: the mean WSS is 0.85~Pa in D1 and 3.9~Pa in D2 (0.05 and 0.49 times the parent artery), against 5.4 and 11.8~Pa on the rebuilt wall at the same place.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_site_ranking_20261116.png}
+\caption{Rank of the aneurysm site (D1 R: left ICA end; D2 R: right MCA bifurcation) among the five bifurcations of its model, and of the same bifurcation in the healthy models, for twelve variables (1 = highest). Yellow = high rank, dark blue = low rank.}
+\label{fig:rank}
+\end{figure}
+
+\subsection{Relationships between the variables}
+Across the 30 bifurcations of the six models (Fig.~\ref{fig:rel}), the mean WSS of the apex region is associated with the mean velocity of the parent artery (Spearman $\rho=0.79$), with the Reynolds number (0.77) and with the WSS gradient (0.75), and moderately with the jet speed (0.47). The jet speed relative to the parent velocity increases when the daughters are narrow (diameter ratio, $\rho=-0.54$). The angle shows no clear association with the WSS ($\rho=0.31$), the relative WSS ($-0.25$) or the jet speed ($-0.08$), but it is associated with the secondary flow in the parent artery (0.65). The static and total pressure at the impingement point agree ($\rho=0.95$) and show a moderate association with the relative WSS (0.39 and 0.47). These correlations are exploratory: the bifurcations of one model are not independent.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_relationships_20261116.png}
+\caption{Left: Spearman rank correlations between the variables at the 30 bifurcations. Right: the apex WSS against the jet speed relative to the parent velocity.}
+\label{fig:rel}
+\end{figure}

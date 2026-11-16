@@ -1,0 +1,58 @@
+\section{Methods}
+\subsection{Study design and geometries}
+Six models were built from four anatomies (Fig.~\ref{fig:workflow}, Table~\ref{tab:models}). Two anatomies came from the public IntrA dataset of intracranial aneurysms \citep{Yang2020intra}: D1 (case AN208, aneurysm at the end of the internal carotid artery, ICA) and D2 (case AN213, aneurysm at the middle cerebral artery, MCA, bifurcation). Each was used with the aneurysm (state A) and with the aneurysm digitally removed (state R). The expert annotation of IntrA, which marks the dome and the neck line, was transferred to our surfaces; the dome was deleted and the neck closed with a smooth patch (hole filling followed by fairing of the patch only), so that everything away from the neck is identical in A and R. The two healthy anatomies were segmented from time-of-flight magnetic resonance angiograms: H1 from a participant of the IXI database (subject IXI072) and H2 from a 58-year-old healthy volunteer (dataset citation and licence to be completed, see the checklist). Because only the binary segmentation of H2 was available, its surface could not be re-thresholded.
+
+All surfaces were repaired, cropped, and given flat inlets and outlets with straight extensions (5 diameters for inlets, 3 for outlets), and remeshed at 0.4~mm with the same scripts. The models share a ring frame (origin at the centroid of the two ICA termini and the basilar tip, ring plane $x$--$y$). Each model has three inlets (both ICAs and the basilar artery); the patient models have nine outlets and the healthy models eight. The distal branches are cut 45~mm from the ring in D1, D2 and H2, and 30~mm in H1, whose distal vessels are too thin in the scan to survive a longer cut. Left and right labels are assigned by position and were not verified against the images.
+
+Four defects of the healthy surfaces were found by checking the results against their segmentations and corrected: a closed second branch of the left MCA of H2, the two anterior cerebral arteries (A2) of H2 merged into one outlet, thin non-CoW vessels fused to the first segments of the posterior cerebral arteries of H2, and the loss of the right MCA bifurcation in both healthy models. The two M2 branches of H1 were fainter than the segmentation threshold and had been dropped with the disconnected pieces of the segmentation; they were recovered with a lower threshold (0.20 instead of 0.25 of the normalised intensity) applied only inside a box around the right MCA. In H2 the 45~mm cut had fallen exactly on the fork and closed it; both daughters were rebuilt from the segmentation. In both models the smaller right M2 is only about 1~mm wide, as the scans show it. The H1 surface was rebuilt from its centrelines with a smoothed radius to remove abrupt changes in vessel width (points deviating by more than 25\,\% from the local median calibre: 40 before and 4 after). H1 has no left posterior communicating artery (PCom): in its scan a 3.9~mm gap of background separates the left ICA from the left posterior cerebral artery at every threshold down to 0.08; D2 has none either. The anterior communicating artery (AComm) and the right PCom of H1 are present.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=0.25cm, box/.style={draw,rounded corners=2pt,align=center,font=\scriptsize,minimum height=1.25cm,text width=1.85cm,inner sep=3pt,fill=blue!6}, arr/.style={-{Stealth[length=2mm]},thick}]
+  \node[box] (a) {Surface from IntrA or MRA, repaired and cut};
+  \node[box,right=of a,fill=orange!12] (b) {Aneurysm removed (R models)};
+  \node[box,right=of b] (c) {Mesh: 3 wall layers, tetrahedra};
+  \node[box,right=of c] (d) {Steady Carreau CFD, parabolic inlets};
+  \node[box,right=of d] (e) {Sections, wall fields, bifurcation metrics};
+  \node[box,right=of e,fill=green!10] (f) {Standard 2D map, ranking};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\x)--(\y);
+\end{tikzpicture}
+\caption{Workflow. Every step after the surfaces is a script, applied identically to the six models.}
+\label{fig:workflow}
+\end{figure}
+
+\subsection{Mesh and flow model}
+Each surface was meshed in Fluent Meshing (ANSYS Fluent 2026 R1, student licence) with three uniform prism layers at the wall and tetrahedra in the core, at most 500{,}000 cells (Table~\ref{tab:models}). The patient meshes were converted to polyhedra before solving; the healthy meshes were solved on tetrahedra because the conversion lowered their quality. The cell size is at least 0.3~mm (0.45~mm for the patients) and at most 1.2~mm, with a first prism height of 0.04--0.05~mm.
+
+Blood was modelled as an incompressible Carreau fluid, $\mu(\dot\gamma)=\mu_\infty+(\mu_0-\mu_\infty)[1+(\lambda\dot\gamma)^2]^{(n-1)/2}$, with $\rho=1060$~kg\,m$^{-3}$, $\mu_0=0.056$~Pa\,s, $\mu_\infty=0.0035$~Pa\,s, $\lambda=3.313$~s and $n=0.3568$ \citep{Boniforti2024}. The flow was steady and laminar, the walls rigid with no slip. A total inflow of 9.9~mL\,s$^{-1}$ \citep{Vikstrom2024} was divided among the three inlets by their areas (the same mean velocity at each) with a parabolic velocity profile, and every outlet was a pressure outlet at 0~Pa gauge \citep{Guo2023,Yang2024CoW}. A steady inflow equal to the cycle average reproduces the time-averaged WSS closely \citep{Li2022,Bruneau2024}; it gives no oscillatory shear index. The pressure-based coupled solver used second-order discretisation for momentum and pressure. A run was accepted when all scaled residuals fell below $10^{-5}$ and the net mass imbalance was below $10^{-9}$~kg\,s$^{-1}$.
+
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{The six models and their simulations. Cells are as written by Fluent Meshing; quality is the minimum orthogonal quality ($\dagger$ tetrahedra, not converted to polyhedra); the outlet split is the share of the inflow leaving through the anterior, middle and posterior cerebral arteries.}
+\label{tab:models}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Model & Anatomy and state & Cells & Quality & Iterations & Wall WSS mean (Pa) & ACA / MCA / PCA (\%) \\
+\midrule
+D1\_A & IntrA AN208, ICA end, aneurysm & 413\,901 & 0.022 & 85 & 5.3 & 25 / 63 / 12 \\
+D1\_R & same, aneurysm removed & 413\,693 & 0.100 & 84 & 5.3 & 25 / 63 / 12 \\
+D2\_A & IntrA AN213, MCA bifurcation, aneurysm & 432\,785 & 0.004 & 81 & 4.2 & 21 / 52 / 27 \\
+D2\_R & same, aneurysm removed & 420\,176 & 0.003 & 80 & 4.2 & 21 / 52 / 27 \\
+H1 & IXI072 MRA, healthy & 247\,266 & 0.11$^\dagger$ & 165 & 7.3 & 23 / 41 / 36 \\
+H2 & MRA, healthy, 58 years & 262\,502 & 0.12$^\dagger$ & 106 & 4.5 & 34 / 37 / 30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Variables and their definitions}
+\paragraph{Bifurcations and geometry.} Five bifurcations were located automatically on the vessel centrelines (voxel skeleton of the surface at 0.3~mm): both ICA termini (parent ICA, daughters MCA and anterior cerebral artery A1), both MCA bifurcations (parent M1, daughters the two M2) and the basilar tip (parent basilar artery, daughters the two P1). The bifurcation angle is the angle between the directions of the two daughter centrelines, each measured over the 3~mm that follow one parent radius past the junction; the diameters are twice the median inscribed radius between 1 and 4~mm along each vessel. The daughter-to-parent diameter ratio is the mean daughter diameter divided by the parent diameter, the area ratio is $(d_1^2+d_2^2)/d_p^2$, and the asymmetry is the smaller over the larger daughter diameter. The angle depends on the distance at which it is measured, by up to about 20$^\circ$, so only clear differences are interpreted.
+
+\paragraph{Wall shear stress and pressure.} The apex region is the wall within 1.5 parent diameters of the apex. In it we report the mean and the 99th percentile of WSS, the 99th percentile of the surface gradient of WSS (Pa\,mm$^{-1}$) and the WSS relative to the mean WSS of the wall of the parent artery. Static and total pressure, and the speed, were sampled at the impingement point, 0.5 parent radii in front of the apex against the bisector of the daughters, together with the mass flow through planes in the parent (2 radii upstream) and in each daughter (1 parent radius plus 3 daughter radii downstream). The flow check accepts a split only when the daughter flows add up to the parent flow within 10\,\%.
+
+\paragraph{Velocity along the vessels.} Eighteen cross-sections, perpendicular to the centreline and equally spaced, were cut in every vessel segment (between 252 and 288 per model). Only the connected piece of each cut that holds the vessel was kept. In each section we computed the mean through-flow velocity $U=Q/A$, the equivalent diameter $D=2\sqrt{A/\pi}$, the peak speed and the ratio of peak to mean velocity (2 for a parabolic profile), the area-weighted static pressure and the flow-weighted total pressure, the Reynolds number $\mathrm{Re}=\rho U D/\mu_c$ with the Carreau viscosity $\mu_c$ at the Poiseuille wall shear rate $8U/D$, and a secondary-flow index (root-mean-square in-plane speed divided by $|U|$, zero in straight developed flow). The near-wall speed is the mean speed in the shell $0.55R<r<0.95R$, resolved by angle around the vessel. The velocity ratio of a bifurcation is the mean velocity in the first 40\,\% of the daughters divided by the mean velocity in the last 40\,\% of the parent; the impingement velocity is also expressed relative to the parent velocity.
+
+\subsection{Standard two-dimensional map of the Circle of Willis}
+Every vessel segment (ICA, M1, M2, A, AComm, PCom, basilar artery, P) was found as the shortest skeleton path between fixed landmarks, and its wall was unrolled into a strip, along the vessel and around it (zero angle: the wall facing the centre of the ring). The strips are drawn on one fixed template (top view, anterior up), so anatomies that differ in shape and size can be compared and subtracted segment by segment; segments absent from a model are drawn as dotted lines. Each variable has its own colour family, and the colour scale is the same in every panel, so that colour can be compared across models: WSS in a yellow--orange--red scale, wall pressure in green--blue, near-wall velocity in purple--pink, and quantities relative to a reference (WSS divided by the model mean, A minus R, patient minus healthy) in a purple--orange diverging scale centred on the reference. Line and bar charts use a colour-blind-safe palette with one colour per anatomy.
+
+\subsection{Comparisons and statistics}
+With two anatomies per class the comparison is descriptive and no significance tests were made. For each model the aneurysm site (D1: left ICA end; D2: right MCA bifurcation) and the same bifurcation in the healthy models were ranked among the five bifurcations of the model for every variable (rank 1 is the highest value). Associations between variables across all bifurcations of the six models were summarised by Spearman rank correlation, which is treated as exploratory because the bifurcations of one model are not independent.

@@ -1,0 +1,71 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{lineno}
+\usepackage{setspace}
+\usepackage{longtable}
+\usepackage{rotating}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{4pt}
+\bibliographystyle{unsrtnat}
+\newcommand{\todo}[1]{\textbf{\textcolor{red!70!black}{[#1]}}}
+\linenumbers
+\onehalfspacing
+
+\title{\textbf{Wall shear stress, pressure and velocity at the bifurcations of the Circle of Willis before and after aneurysm formation: a six-model computational study}}
+\author{Jinane Hammouchi, Hugo Jal, Iker Mateos, Gemma Otero, Natalia P\'erez and David R\'ios\\[3pt]
+\small Modelling of Organs and Systems, Universitat Pompeu Fabra, Barcelona, Spain\\
+\small \todo{affiliations, ORCID iDs and corresponding author to be completed}}
+\date{\small Draft manuscript of 16/11/2026 \quad (not yet submitted; results are preliminary, see the checklist at the end)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background.} Intracranial aneurysms form at the bifurcations of the Circle of Willis (CoW), where wall shear stress (WSS), pressure and velocity are thought to initiate wall remodelling. It is unclear whether the site where an aneurysm formed already stood out haemodynamically before the aneurysm, and whether healthy anatomies show the same signature at the same bifurcation.\\
+\textbf{Methods.} We built six steady, rigid-wall, non-Newtonian CFD models from four anatomies: two patients (IntrA AN208, aneurysm at the ICA end; AN213, aneurysm at the right MCA bifurcation), each with the aneurysm and with it digitally removed, and two healthy participants (MRA). We compared WSS (mean, 99th percentile, relative to the parent artery, surface gradient), static and total pressure, velocity at the impingement point and along every vessel (18 cross-sections per segment), flow division, bifurcation angle and diameter ratio at the five main bifurcations, and mapped every model onto one standard two-dimensional CoW.\\
+\textbf{Results.} All simulations converged (Reynolds numbers 125--438). WSS, near-wall velocity and wall pressure were mapped on one standard Circle of Willis, one colour family per variable. Location organised the variables: the MCA bifurcations carried the fastest impingement jets (median 0.65~m\,s$^{-1}$ on the right) and the highest apex WSS (median 11.5~Pa), the basilar tip the lowest (4.4~Pa); the apex WSS followed the parent velocity (Spearman 0.79). In patient~2 the aneurysm site, the right MCA bifurcation, ranked first of five bifurcations for WSS, WSS gradient and jet speed, but so did the same bifurcation in both healthy models. In patient~1 the site (left ICA end) was not a shear hot spot (relative WSS 0.60, the lowest of its model). The sac wall was a low-stress pocket (0.85 and 3.9~Pa) while the rebuilt wall carried 5.4 and 11.8~Pa. The bifurcation angle was unrelated to WSS and jet speed and varied by a median of 18$^\circ$ with the measuring distance.\\
+\textbf{Conclusions.} In two patients and two healthy people, velocity, WSS and pressure at the CoW bifurcations depended mainly on location, and no variable separated an aneurysm site from the same bifurcation in healthy anatomy. A larger set of anatomies, resistance outlets, pulsatile flow and a mesh-independence study are needed before generalising.\\[4pt]
+\textbf{Keywords:} intracranial aneurysm; Circle of Willis; computational fluid dynamics; wall shear stress; velocity; bifurcation geometry; virtual aneurysm removal
+\end{abstract}
+
+\input{sec_intro}
+\input{sec_methods}
+\input{sec_results}
+\input{sec_discussion}
+
+\section*{Declarations}
+\noindent\textbf{Data availability.} The geometries of D1 and D2 derive from the public IntrA dataset \citep{Yang2020intra}; the H1 scan is subject IXI072 of the IXI database (\url{https://brain-development.org/ixi-dataset/}); the source of H2 is \todo{dataset, licence and citation to be confirmed}. The surfaces, meshes, Fluent set-up scripts, post-processing scripts and result tables are in the project repository \todo{repository DOI or URL to be added at submission}; the solved Fluent case and data files are large and available on request.\\
+\textbf{Ethics.} \todo{statement on the use of the public datasets and the licence conditions of IntrA, IXI and the source of H2 to be completed; no patient identifiers were used and all data are anonymous}\\
+\textbf{Funding.} \todo{to be completed}\quad \textbf{Competing interests.} \todo{to be completed}\\
+\textbf{Author contributions.} \todo{to be completed by the authors (CRediT)}\\
+\textbf{Acknowledgements.} We thank Manal Barrouhou for supervising the project and for the design of the comparison. \todo{confirm wording}\\
+\textbf{Use of AI.} An AI assistant (Claude, Anthropic) was used to write analysis and post-processing scripts, to draft text and figures, and to check the models against their segmentations. All results were reviewed by the authors, who take responsibility for the content. \todo{adapt to the journal's policy and to the institutional manual before submission}
+
+\FloatBarrier
+{\small
+\bibliography{references}}
+
+\clearpage
+\appendix
+\input{sec_supplement}
+
+\clearpage
+\section*{Pre-submission checklist (remove before submission)}
+\input{sec_checklist}
+\end{document}
