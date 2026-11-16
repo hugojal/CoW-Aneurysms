@@ -1,0 +1,151 @@
+\documentclass[11pt,twocolumn,a4paper]{extarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=1.3cm,bottom=1.3cm,left=1.35cm,right=1.35cm,columnsep=0.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[font=scriptsize,labelfont=bf,skip=2pt,belowskip=0pt,aboveskip=2pt]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[compact]{titlesec}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\small\bfseries}{}{0em}{}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+\titlespacing*{\subsection}{0pt}{3pt}{1pt}
+\setlist{nosep,leftmargin=1em}
+\setlength{\parskip}{1.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\textfloatsep}{4pt plus 1pt minus 1pt}
+\setlength{\floatsep}{4pt plus 1pt minus 1pt}
+\setlength{\intextsep}{4pt plus 1pt minus 1pt}
+\setlength{\dblfloatsep}{4pt plus 1pt minus 1pt}
+\setlength{\dbltextfloatsep}{4pt plus 1pt minus 1pt}
+\setlength{\bibsep}{0.5pt}
+\bibliographystyle{unsrtnat}
+\renewcommand{\bibfont}{\scriptsize}
+\widowpenalty=10000\clubpenalty=10000
+
+\title{\vspace{-0.9cm}\textbf{\large Velocity, wall shear stress and pressure at the bifurcations of the Circle of Willis before and after aneurysm formation: a six-model CFD study}}
+\author{\small Jinane Hammouchi, Hugo Jal, Iker Mateos, Gemma Otero, Natalia P\'erez and David R\'ios\\[-1pt]
+\scriptsize Modelling of Organs and Systems, Universitat Pompeu Fabra, Barcelona \quad (final report, 16/11/2026; results are preliminary)}
+\date{}
+
+\begin{document}
+\twocolumn[
+\maketitle\vspace{-0.9cm}
+\begin{abstract}
+\noindent\small Intracranial aneurysms form at the bifurcations of the Circle of Willis (CoW). We asked whether the site of an aneurysm already stood out haemodynamically before the aneurysm existed, and whether healthy anatomies show the same signature at the same bifurcation. We simulated six steady Carreau-blood models from four anatomies: two patients (IntrA AN208, aneurysm at the ICA end; AN213, at the right MCA bifurcation), each with the aneurysm and with it digitally removed, and two healthy participants. At the five main bifurcations we compared WSS (mean, gradient, relative to the parent), static and total pressure, jet speed and velocity along 18 cross-sections per vessel, flow division, angle and diameter ratio, and mapped every model on one standard 2D CoW. Location organised the variables: MCA bifurcations had the fastest jets (median 0.65~m/s) and highest apex WSS (11.5~Pa); apex WSS followed parent velocity (Spearman 0.79). Patient~2's site ranked first of five for WSS, gradient and jet speed, but so did the same bifurcation in both healthy models; patient~1's site was not a shear hot spot (relative WSS 0.60, lowest of its model). The angle was unrelated to WSS and jet speed and varied by a median of 18$^\circ$ with its definition.
+\end{abstract}\vspace{-2pt}
+]
+
+\section{Introduction}
+Aneurysms form where the blood strikes the flow divider of a CoW bifurcation, and wall shear stress (WSS), pressure and velocity are thought to initiate the wall remodelling \citep{Guo2023,Csippa2025}. As the sac changes the flow it was created by, studies remove it digitally and analyse the rebuilt parent artery \citep{Guo2023,Csippa2025,Yang2023paraclinoid}. They report higher stress at the initiation site than on the dome, wider bifurcations at aneurysm sites \citep{Guo2023}, aneurysms leaning towards the daughter with the smaller angle \citep{Gao2022} and amplified secondary flow \citep{Csippa2025}; but high-stress spots also occur in arteries that never formed an aneurysm \citep{Yang2023paraclinoid}, and no WSS threshold is validated. We therefore ask (i)~whether an aneurysm site stands out \emph{within its own tree} before the aneurysm exists, and (ii)~whether healthy trees show the same signature at the same bifurcation. Velocity, which links jet, apex pressure and near-wall shear, is the variable least reported in such comparisons.
+
+\section{Methods}
+\textbf{Models.} Six models from four anatomies (Table~\ref{tab:models}): IntrA \citep{Yang2020intra} cases D1 (AN208, ICA end) and D2 (AN213, right MCA bifurcation), each with the aneurysm (A) and with it removed (R: expert dome label, dome deleted, neck closed by a smoothed patch; the rest is identical), and two healthy MRA segmentations (H1: IXI subject 072; H2: 58-year-old, source to be cited). All surfaces were repaired, cut (45~mm from the ring; 30~mm in H1, whose distal vessels are thin), given flat inlets and outlets with straight extensions and remeshed at 0.4~mm by the same scripts. Checks against the segmentations led to corrections in the healthy models: H2's closed left M2, merged A2s and non-CoW vessels fused to the PCAs; and in both models the lost right MCA split (H1: M2 branches below the threshold, recovered with a local threshold of 0.20; H2: the cut fell on the fork). The smaller right M2 is only about 1~mm wide in both. H1 and D2 have no left posterior communicating artery in the data.
+
+\textbf{CFD.} Fluent 2026 R1: steady, laminar, rigid walls, Carreau blood ($\rho=1060$~kg/m$^3$, $\mu_0=0.056$, $\mu_\infty=0.0035$~Pa\,s, $\lambda=3.313$~s, $n=0.3568$) \citep{Boniforti2024}; 9.9~mL/s \citep{Vikstrom2024} divided over the three inlets by area, parabolic profile; all outlets at 0~Pa \citep{Guo2023,Yang2024CoW}. A cycle-averaged steady inflow reproduces the time-averaged WSS \citep{Li2022,Bruneau2024} (no oscillatory index). Three wall prism layers and tetrahedra ($\le$500k cells); residuals $<10^{-5}$ and mass imbalance $<10^{-9}$~kg/s.
+
+\textbf{Variables.} Five bifurcations were found on the centrelines (both ICA ends, both MCA splits, basilar tip). \emph{Geometry}: angle between the daughters (direction over 3~mm, one parent radius past the junction), daughter/parent diameter ratio. \emph{Wall}: in the apex region (wall within 1.5 parent diameters of the apex) the mean WSS, WSS relative to the parent artery and the 99th percentile of the WSS gradient. \emph{Pressure and velocity}: static and total pressure and speed at the impingement point (0.5 parent radius in front of the apex); flow through planes in the parent and daughters (a split is used only if the daughters add to the parent within 10\,\%). \emph{Sections}: 18 planes per vessel segment, perpendicular to the centreline (252--288 per model), giving mean velocity $U=Q/A$, peak speed, Reynolds number (Carreau viscosity at $8U/D$), secondary-flow index and near-wall speed ($0.55<r/R<0.95$). Sites (D1: left ICA end; D2: right MCA split) and the same bifurcation in the healthy models were ranked among the five bifurcations of their model (1 = highest); associations use Spearman correlation (exploratory, descriptive, no tests).
+
+\textbf{Standard map.} Each vessel segment is the skeleton path between landmarks, its wall unrolled into a strip (along $\times$ around the vessel) on one fixed template, so anatomies are compared segment by segment. One colour family per variable, one absolute scale per row: WSS yellow--red, near-wall speed purple--pink, pressure green--blue.
+
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Models and runs. OQ: minimum orthogonal quality ($\dagger$ tetrahedra). Split: ACA/MCA/PCA share of the outflow.}
+\label{tab:models}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrcc@{}}
+\toprule
+Model & Cells & OQ & Iter. & WSS (Pa) & Split (\%) \\
+\midrule
+D1 A / R & 413\,901 / 413\,693 & 0.02 / 0.10 & 85 / 84 & 5.3 & 25/63/12 \\
+D2 A / R & 432\,785 / 420\,176 & 0.004 / 0.003 & 81 / 80 & 4.2 & 21/52/27 \\
+H1 & 247\,266 & 0.11$^\dagger$ & 165 & 7.3 & 23/41/36 \\
+H2 & 262\,502 & 0.12$^\dagger$ & 106 & 4.5 & 34/37/30 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig0_models.png}
+\caption{The six models. (a) D1 and D2 with the aneurysm (red) and the wall rebuilt after removal (orange). (b, c) The healthy models H1 and H2 (top, front and side views). (d) Share of the inflow leaving through the anterior, middle and posterior territories (band: healthy range from 4D-flow MRI \citep{Luo2025}); A and R models share the same split.}
+\label{fig:models}
+\end{figure*}
+
+\section{Results}
+\textbf{Verification.} All runs converged (80--165 iterations); parent-artery Reynolds numbers were 125--438; the peak-to-mean velocity ratio was 1.5--1.8 in most sections (blunter than the Newtonian parabola, 2.0; 3.3 in D2's tortuous right ICA). D2's outflow split lies closest to the healthy range (Fig.~\ref{fig:models}d); D1's basilar artery (2~mm) gets 12\,\%; both healthy models send too little to the MCAs (the thin second right M2 takes 3--4\,\% with 0~Pa outlets). Removing the aneurysm leaves the split unchanged. The flow check (daughters add to the parent within 10\,\%) failed at 8 of the 30 bifurcations (e.g.\ the basilar tip of D2, the left ICA end of H1 and the right ICA end of H2, probably where a communicating artery carries flow between the planes); those splits are listed but not interpreted. Static pressure at the impingement point ranged from 157 to 1\,444~Pa and total pressure from 239 to 1\,612~Pa across the 30 bifurcations; both are highest in H1 at the basilar tip and lowest at the MCA splits of the patients, which are close to their 0~Pa outlets.
+
+\textbf{Maps.} In all models (Fig.~\ref{fig:maps}) the carotid and basilar arteries are low and the MCAs, anterior segments and PCAs high, and WSS and near-wall speed agree at segment scale (Spearman 0.86 over 89 segments). Wall pressure falls from the inlets to the 0~Pa outlets, but its level (0.5--2.1~kPa at the inlets) depends on the outlet sizes, so it is compared within a model. Over the M1 and M2 segments the WSS is 1.7 times the model mean in both patients and 1.2--1.3 in the healthy models. A and R maps differ only next to the aneurysm. Along the right ICA$\to$M1$\to$M2 route (Fig.~\ref{fig:rel}c,d) the mean velocity rises from 0.2--0.4 to 0.4--0.7~m/s and the static pressure falls by 0.8--2.2~kPa towards the outlets, in every model.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_maps.png}
+\caption{Standard CoW maps of the two patients without the aneurysm (D1 R, D2 R; red circle = site) and the two healthy models. Rows: wall shear stress (yellow--red), near-wall speed (purple--pink) and wall static pressure (green--blue), each on one scale for all models. Top view, anterior up, patient left on the right; each vessel is a strip (along $\times$ around it); dotted = vessel absent.}
+\label{fig:maps}
+\end{figure*}
+
+\textbf{Bifurcations.} Location explains most of the variation (Fig.~\ref{fig:bif}, Table~\ref{tab:sites}; all values in Table~\ref{tab:all}): the MCA splits carry the fastest jets (median over R and healthy models 0.48~m/s left, 0.65 right) and the highest apex WSS (9.4 and 11.5~Pa), the ICA ends 0.25--0.31~m/s and 7.4--7.9~Pa, the basilar tip 0.23~m/s and 4.4~Pa; they are the narrowest parents with the fastest flow (0.33--0.62~m/s). Velocity falls across the MCA splits (ratio 0.49--0.93, 1.15 in H2 right) and rises across the ICA ends (0.99--1.47). The smaller-angle daughter carried the higher WSS in 24 of 30 bifurcations and the larger flow in 20 of 22 valid splits. The angle itself depends on the measuring distance (Table~\ref{tab:sites}): the site of D2 goes from 155$^\circ$ (2~mm) to 114$^\circ$ (5~mm), the same split of H1 from 122$^\circ$ to 148$^\circ$; over all bifurcations the spread has a median of 18$^\circ$ and reaches 43$^\circ$.
+
+\textbf{Do the sites stand out?} D2's site (right MCA split) is the highest of five in D2~R for mean and p99 WSS, relative WSS (1.12), gradient and jet speed (0.69~m/s), and second for angle (132$^\circ$); but the same bifurcation ranks first for WSS and jet speed in H1 (15.8~Pa, 0.71~m/s, 142$^\circ$) and H2 (11.1~Pa, 0.61~m/s, 54$^\circ$), against 9.2~Pa in D2~R (Fig.~\ref{fig:bif}). D1's site (left ICA end) is not a shear hot spot: mean WSS ranks 4th and relative WSS (0.60) is the lowest, as in H1/H2 (4th; 0.97, 1.13); its angle (142$^\circ$) ranks first (H2 143$^\circ$, H1 109$^\circ$), and the secondary flow of the parent carotid ranks 2nd (H1 1st, H2 2nd). Removing the aneurysm changes the apex mean WSS by $+3$\,\% (D1) and $-10$\,\% (D2) and the jet speed by $+11$ and $+4$\,\%, whereas the sac wall is a low-stress pocket (0.85 and 3.9~Pa, against 5.4 and 11.8~Pa on the rebuilt wall).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_bifurcations.png}
+\caption{Top: six variables at the five bifurcations (R and healthy models; * = aneurysm site; the A models differ little). Bottom: rank of the two aneurysm sites among the five bifurcations of the model, and of the same bifurcation in the healthy models, for twelve variables (yellow = highest).}
+\label{fig:bif}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Aneurysm sites ($\star$) and the same bifurcation in the other models. Angle between the daughters measured over 3~mm (text), 2 and 5~mm; diameter ratio daughter/parent; apex WSS, WSS relative to the parent, WSS gradient (p99); total pressure and speed at the impingement point; jet speed over parent velocity; velocity ratio daughters/parent. Top: left ICA end (D1); bottom: right MCA split (D2).}
+\label{tab:sites}
+\input{tab_sites}
+\end{table*}
+
+\textbf{Relationships.} Across the 30 bifurcations (Fig.~\ref{fig:rel}) the apex WSS follows the parent velocity (Spearman 0.79), the Reynolds number (0.77) and the gradient (0.75), and moderately the jet speed (0.47); the jet speed relative to the parent velocity rises with narrow daughters (diameter ratio $-0.54$). The angle was unrelated to WSS (0.31), relative WSS ($-0.25$) and jet speed ($-0.08$), but related to the parent's secondary flow (0.65). Total and static pressure agree (0.95) and correlate moderately with relative WSS (0.4--0.5).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_relationships.png}
+\caption{(a) Spearman correlations between variables at the 30 bifurcations. (b) Apex WSS against jet speed over parent velocity (colours: D1, D2, H1, H2 as in Fig.~\ref{fig:bif}; circle = ICA end, square = MCA split, triangle = basilar tip; hollow = with aneurysm; large = aneurysm site). (c, d) Mean velocity and static pressure along the right ICA$\to$M1$\to$M2 route (colours as in b).}
+\label{fig:rel}
+\end{figure*}
+
+\section{Discussion and limitations}
+The signature of the places where aneurysms formed is mostly one of location. D2's aneurysm sits at the bifurcation of highest shear and speed of its tree, but so does the same bifurcation in both healthy models, and D1's site is not a hot spot, so neither the high-stress \citep{Guo2023} nor the wide-angle \citep{Guo2023} signature separates a site from healthy anatomy here; this agrees with high-stress regions occurring where no aneurysm forms \citep{Yang2023paraclinoid}. The sac wall being a low-stress pocket, and the rebuilt wall at the same place carrying 3--6 times more shear, reproduces the removal studies \citep{Guo2023}. Both aneurysms point towards the larger-angle daughter, unlike \citet{Gao2022}'s majority (two cases only), and D1's parent-carotid secondary flow is not distinctive \citep{Csippa2025}. Velocity links the variables: WSS follows parent velocity and near-wall speed (as expected in laminar flow), and a narrow daughter concentrates the jet; the angle, in contrast, is unrelated to them and depends on its definition (spread 18$^\circ$ median, up to 43$^\circ$, over 2--5~mm).
+
+\emph{Implications.} Judging a site against the other bifurcations of the same tree removes most of the difference in flow between people, and shows that a bifurcation is not marked by its shear alone: the MCA splits are the narrowest, fastest parents everywhere, so any screening based on WSS or jet speed must be normalised by location. Jet speed over parent velocity and the velocity ratio across the bifurcation are cheap to obtain from the same simulation and add a view of how the daughters are fed that the angle does not give. With a larger set of anatomies of the two site types (many more are in IntrA), the ranks used here would become a statistical comparison.
+
+\emph{Limitations.}
+\begin{enumerate}
+\item Two patients and two healthy people allow description only; correlations treat the bifurcations of one model as independent.
+\item Flow is steady with rigid walls and all outlets at 0~Pa, so the flow follows the outlet size (the thin right M2 of the healthy models takes 3--4\,\%) and absolute pressures are not comparable between models; no resistance-outlet or pulsatile check was made.
+\item No mesh-independence study; D1~A and D2~A/R have minimum orthogonal quality below 0.1.
+\item The pre-aneurysm shape is a script fill and the parent may have remodelled; the angle changes by a median of 18$^\circ$ with its measuring distance.
+\item The healthy models are imperfect references (H1: 30~mm cut, no left PCom; H2: several corrections) and differ in source and processing from IntrA, so smoothing or cutting can mimic a healthy-versus-diseased difference.
+\item Section metrics near junctions use oblique planes; the secondary-flow index is therefore ranked only in the parents. Left and right labels are by position.
+\end{enumerate}
+
+\textbf{Conclusions.} In two patients and two healthy people, velocity, WSS and pressure at CoW bifurcations depended mainly on location and no variable separated an aneurysm site from its healthy counterpart; more anatomies, resistance outlets, pulsatile flow and a mesh study are needed before generalising.
+
+\begin{table*}[t]
+\centering\scriptsize\setlength{\tabcolsep}{2.2pt}
+\caption{All variables at all bifurcations. Ang.: angle ($^\circ$); $d_\mathrm{d}/d_\mathrm{p}$: daughter/parent diameter; WSS: apex mean (Pa); Rel.: relative to the parent; Grad.: p99 gradient (Pa/mm); $p_\mathrm{t}$: total pressure (Pa) and $v$: speed (m/s) at the impingement point; $U_\mathrm{p}$: parent mean velocity (m/s); Chk: flow check passed (y/n); $\star$: aneurysm site.}
+\label{tab:all}
+\begin{minipage}[t]{0.49\textwidth}\centering\input{tab_all_left}\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering\input{tab_all_right}\end{minipage}
+\end{table*}
+
+{\scriptsize\textbf{Data/ethics/AI:} IntrA and IXI are public datasets, the source of H2 is to be cited; no patient identifiers were used. An AI assistant (Claude) helped write analysis scripts and drafts; the authors reviewed all results. Supervisor: M.~Barrouhou.}
+
+\clearpage
+\bibliography{references}
+\end{document}
