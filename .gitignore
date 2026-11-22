@@ -18,3 +18,11 @@ models/*/3_fluent-setup/*.cas.h5
 
 # Fluent Meshing workflow scratch folders
 *_workflow_files/
+
+# Fluent crash logs written in the working folder
+fluent-*-error.log
+
+# Flow analysis: large outputs that the scripts regenerate (see results/comparison/flow/README.md)
+results/comparison/flow/volume/
+results/comparison/flow/streamlines_*.npz
+results/comparison/flow/video/frames/

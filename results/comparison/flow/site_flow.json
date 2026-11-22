@@ -1,0 +1,252 @@
+{
+ "H1": {
+  "ICA terminus L": {
+   "site_flux_share": 0.22390810278066287,
+   "site_flux_by_inlet": {
+    "ICA_R": 0.0,
+    "ICA_L": 0.22390810278066287,
+    "BA": 0.0
+   },
+   "impinging_flux_share": 0.05513527948246254,
+   "impinging_flux_by_inlet": {
+    "ICA_R": 0.0,
+    "ICA_L": 0.05513527948246254,
+    "BA": 0.0
+   },
+   "impinging_speed_m_s": 0.2301118695034368,
+   "impinging_over_site": 0.24624066211874546,
+   "destination_of_site_flux": {
+    "ACA": 0.11874145922091986,
+    "MCA L": 0.10396431138352094
+   }
+  },
+  "MCA bifurcation R": {
+   "site_flux_share": 0.20691251358742882,
+   "site_flux_by_inlet": {
+    "ICA_R": 0.20691251358742882,
+    "ICA_L": 0.0,
+    "BA": 0.0
+   },
+   "impinging_flux_share": 0.052041957931536945,
+   "impinging_flux_by_inlet": {
+    "ICA_R": 0.052041957931536945,
+    "ICA_L": 0.0,
+    "BA": 0.0
+   },
+   "impinging_speed_m_s": 0.6293072428991292,
+   "impinging_over_site": 0.25151672573706924,
+   "destination_of_site_flux": {
+    "MCA R": 0.20691251358742882
+   }
+  }
+ },
+ "H2": {
+  "ICA terminus L": {
+   "site_flux_share": 0.23722656285808158,
+   "site_flux_by_inlet": {
+    "ICA_R": 0.0,
+    "ICA_L": 0.23722656285808158,
+    "BA": 0.0
+   },
+   "impinging_flux_share": 0.009635225294130294,
+   "impinging_flux_by_inlet": {
+    "ICA_R": 0.0,
+    "ICA_L": 0.009635225294130294,
+    "BA": 0.0
+   },
+   "impinging_speed_m_s": 0.0803082217083593,
+   "impinging_over_site": 0.0406161315918676,
+   "destination_of_site_flux": {
+    "MCA L": 0.15690649110946847,
+    "ACA": 0.07999055023091092
+   }
+  },
+  "MCA bifurcation R": {
+   "site_flux_share": 0.06556742529738341,
+   "site_flux_by_inlet": {
+    "ICA_R": 0.06556742529738341,
+    "ICA_L": 0.0,
+    "BA": 0.0
+   },
+   "impinging_flux_share": 0.02152917312578839,
+   "impinging_flux_by_inlet": {
+    "ICA_R": 0.02152917312578839,
+    "ICA_L": 0.0,
+    "BA": 0.0
+   },
+   "impinging_speed_m_s": 0.4384014474349871,
+   "impinging_over_site": 0.3283516628591416,
+   "destination_of_site_flux": {
+    "MCA R": 0.06556742529738341
+   }
+  }
+ },
+ "D1_R": {
+  "ICA terminus L": {
+   "site_flux_share": 0.46343263774496457,
+   "site_flux_by_inlet": {
+    "ICA_R": 0.0,
+    "ICA_L": 0.46343263774496457,
+    "BA": 0.0
+   },
+   "impinging_flux_share": 0.008470686611726442,
+   "impinging_flux_by_inlet": {
+    "ICA_R": 0.0,
+    "ICA_L": 0.008470686611726442,
+    "BA": 0.0
+   },
+   "impinging_speed_m_s": 0.11975324968561173,
+   "impinging_over_site": 0.018278139953509305,
+   "destination_of_site_flux": {
+    "ACA": 0.14737285930195948,
+    "MCA L": 0.31120255279382514
+   }
+  },
+  "MCA bifurcation R": {
+   "site_flux_share": 0.20503799002566567,
+   "site_flux_by_inlet": {
+    "ICA_R": 0.20503799002566567,
+    "ICA_L": 0.0,
+    "BA": 0.0
+   },
+   "impinging_flux_share": 0.02659947940308725,
+   "impinging_flux_by_inlet": {
+    "ICA_R": 0.02659947940308725,
+    "ICA_L": 0.0,
+    "BA": 0.0
+   },
+   "impinging_speed_m_s": 0.2813285781401432,
+   "impinging_over_site": 0.1297295169532127,
+   "destination_of_site_flux": {
+    "MCA R": 0.19456960792579472
+   }
+  }
+ },
+ "D1_A": {
+  "ICA terminus L": {
+   "site_flux_share": 0.48469917977278165,
+   "site_flux_by_inlet": {
+    "ICA_R": 0.0,
+    "ICA_L": 0.48469917977278165,
+    "BA": 0.0
+   },
+   "impinging_flux_share": 0.006099108144954501,
+   "impinging_flux_by_inlet": {
+    "ICA_R": 0.0,
+    "ICA_L": 0.006099108144954501,
+    "BA": 0.0
+   },
+   "impinging_speed_m_s": 0.12086067201657412,
+   "impinging_over_site": 0.012583285467521637,
+   "destination_of_site_flux": {
+    "ACA": 0.15986875800183314,
+    "MCA L": 0.31878791117279637
+   },
+   "site_flux_entering_sac": 0.033866575651647836
+  },
+  "MCA bifurcation R": {
+   "site_flux_share": 0.256210164658165,
+   "site_flux_by_inlet": {
+    "ICA_R": 0.256210164658165,
+    "ICA_L": 0.0,
+    "BA": 0.0
+   },
+   "impinging_flux_share": 0.020925958917946436,
+   "impinging_flux_by_inlet": {
+    "ICA_R": 0.020925958917946436,
+    "ICA_L": 0.0,
+    "BA": 0.0
+   },
+   "impinging_speed_m_s": 0.24054368135935403,
+   "impinging_over_site": 0.08167497548688515,
+   "destination_of_site_flux": {
+    "MCA R": 0.24238479100096633
+   },
+   "site_flux_entering_sac": 0.0
+  }
+ },
+ "D2_R": {
+  "ICA terminus L": {
+   "site_flux_share": 0.20424366789914405,
+   "site_flux_by_inlet": {
+    "ICA_R": 0.0,
+    "ICA_L": 0.20424366789914405,
+    "BA": 0.0
+   },
+   "impinging_flux_share": 0.0245181149552316,
+   "impinging_flux_by_inlet": {
+    "ICA_R": 0.0,
+    "ICA_L": 0.0245181149552316,
+    "BA": 0.0
+   },
+   "impinging_speed_m_s": 0.21321189476378785,
+   "impinging_over_site": 0.1200434520561915,
+   "destination_of_site_flux": {
+    "MCA L": 0.11976226974738721,
+    "ACA": 0.08403598036096702
+   }
+  },
+  "MCA bifurcation R": {
+   "site_flux_share": 0.261632082475429,
+   "site_flux_by_inlet": {
+    "ICA_R": 0.261632082475429,
+    "ICA_L": 0.0,
+    "BA": 0.0
+   },
+   "impinging_flux_share": 0.021454159228732544,
+   "impinging_flux_by_inlet": {
+    "ICA_R": 0.021454159228732544,
+    "ICA_L": 0.0,
+    "BA": 0.0
+   },
+   "impinging_speed_m_s": 0.5074706013664138,
+   "impinging_over_site": 0.08200125544904224,
+   "destination_of_site_flux": {
+    "MCA R": 0.25974698157165066
+   }
+  }
+ },
+ "D2_A": {
+  "ICA terminus L": {
+   "site_flux_share": 0.19928363865776694,
+   "site_flux_by_inlet": {
+    "ICA_R": 0.0,
+    "ICA_L": 0.19928363865776694,
+    "BA": 0.0
+   },
+   "impinging_flux_share": 0.016175930822302103,
+   "impinging_flux_by_inlet": {
+    "ICA_R": 0.0,
+    "ICA_L": 0.016175930822302103,
+    "BA": 0.0
+   },
+   "impinging_speed_m_s": 0.19689497385229296,
+   "impinging_over_site": 0.08117039076188937,
+   "destination_of_site_flux": {
+    "MCA L": 0.11925751538413809,
+    "ACA": 0.07905187065226292
+   },
+   "site_flux_entering_sac": 0.0
+  },
+  "MCA bifurcation R": {
+   "site_flux_share": 0.22723103341306977,
+   "site_flux_by_inlet": {
+    "ICA_R": 0.22723103341306977,
+    "ICA_L": 0.0,
+    "BA": 0.0
+   },
+   "impinging_flux_share": 0.018431268787493064,
+   "impinging_flux_by_inlet": {
+    "ICA_R": 0.018431268787493064,
+    "ICA_L": 0.0,
+    "BA": 0.0
+   },
+   "impinging_speed_m_s": 0.5201999822223207,
+   "impinging_over_site": 0.08111246298822203,
+   "destination_of_site_flux": {
+    "MCA R": 0.2235335621714148
+   },
+   "site_flux_entering_sac": 0.4657141906816238
+  }
+ }
+}
