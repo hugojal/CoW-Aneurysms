@@ -206,3 +206,17 @@ Compared with round 3: **D2's split is now close to healthy** (ACA 15 → 21 %, 
 | D2_R | 741,156 | 0.0018 | 99 | 4.51 / 74.1 | 9.9 / 34.3 | 14.9 / 57.2 / 27.9 |
 
 Aneurysm region = wall within 6 mm of the aneurysm centre (includes the dome in A models). Literature comparison: [11](11-results-vs-literature.md).
+
+## 17/11/2026 - streamlines of the six models (analysis only, nothing solved)
+- Fluent opened the saved case and data of the six valid runs (D1_A, D1_R, D2_A, D2_R round 4 of 01/11; H1 tube-rebuild mca-split 16/11; H2 mca-split 16/11) read-only and exported the node velocity (EnSight Gold) with `tools/fluent-setup/export_volume_field.py` to `results/comparison/flow/volume/` (about 100 MB per model, do not commit).
+- `tools/postproc/flow_paths.py` traces steady streamlines offline (own tracer; VTK's tracer stopped early on the polyhedral mesh). 98-99.9 % of the flux of each model reaches an outlet; the rest leaves the fluid, stagnates or runs 8000 steps. `flow_paths_figures.py` draws the figures. Outputs in `results/comparison/flow/` (flow_paths.json, fig_flow_*_20261117.png).
+- ParaView renders (18/11): `tools/postproc/pv_flow_figures.py` uses ParaView's stream tracer, which works on the exported node velocity. `pv_site_video.py` animates the flow at both sites; `site_video_encode.py` encodes the videos.
+
+## 18/11/2026 - flow reaching the aneurysm sites (analysis only, nothing solved)
+- `tools/postproc/site_flow.py` uses the inlet-seeded paths of 17/11, at the ICA end L (D1 site) and the MCA split R (D2 site) in all six models.
+- **Site flux:** the share of the inflow that crosses the parent artery 2.5 mm before the bifurcation point:
+  - ICA end L: H1 22 %, H2 24 %, D1 46-49 %, D2 20 %;
+  - MCA split R: H1 21 %, H2 7 %, D1 21-26 %, D2 23-26 %.
+- **Origin:** all of it comes from the same-side ICA.
+- **Into the sac:** 47 % of the D2 site flux enters the sac; 3 % at D1.
+- **D1 sac location:** the sac centroid is 11 mm from the left ICA end point (docs/05 limitations).
