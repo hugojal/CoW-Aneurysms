@@ -39,7 +39,7 @@
 ]
 
 \section{Introduction}
-The Circle of Willis (CoW) is an arterial ring at the base of the brain that connects the carotid and vertebrobasilar circulations (Fig.~\ref{fig:flow}). Intracranial aneurysms are focal arterial dilations that can rupture and cause subarachnoid haemorrhage. Clinical care uses imaging to detect and monitor aneurysms, then balances rupture risk against treatment risks such as endovascular coiling or surgical clipping. Decisions depend on features including size, location, shape, growth and patient history; many aneurysms are monitored rather than treated. Imaging and clinical risk scores cannot directly show how local flow interacts with vessel geometry. Computational models can estimate these local conditions and compare an aneurysm-bearing anatomy with a reconstructed pre-aneurysm shape and healthy controls.
+The Circle of Willis (CoW) is an arterial ring at the base of the brain that connects the carotid and vertebrobasilar circulations. Intracranial aneurysms are focal arterial dilations that can rupture and cause subarachnoid haemorrhage. Clinical care uses imaging to detect and monitor aneurysms, then balances rupture risk against treatment risks such as endovascular coiling or surgical clipping. Decisions depend on features including size, location, shape, growth and patient history; many aneurysms are monitored rather than treated. Imaging and clinical risk scores cannot directly show how local flow interacts with vessel geometry. Computational models can estimate these local conditions and compare an aneurysm-bearing anatomy with a reconstructed pre-aneurysm shape and healthy controls.
 
 CFD solves the equations of fluid motion in a three-dimensional vascular model. It can estimate velocity, pressure and wall shear stress (WSS), the tangential force per unit area exerted by blood on a vessel wall. Local flow impingement and WSS have been proposed as contributors to aneurysm initiation and remodelling, but available studies do not support a validated WSS threshold for clinical prediction. A high-WSS region alone is not specific to aneurysms; therefore, we compare locations and controls rather than treating one value as diagnostic.
 
@@ -153,14 +153,9 @@ WSS (mean and gradient), velocity and flow division were compared at five major 
 
 \subsection{Results and limitations}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.96\textwidth]{figures/fig_wss_all_models.png}
-\caption{Wall shear stress mapped onto the standard Circle of Willis template. Panels include D1\_A, D1\_R, D2\_A, D2\_R and both healthy controls H1 and H2; red circles mark the selected patient sites. One colour scale is used across all models.}
-\label{fig:wss}
-\end{figure*}
 
-All six steady simulations converged in 80--165 iterations. Cell counts ranged from about 247,000 to 433,000. Minimum orthogonal quality was 0.003--0.10 for patient models and 0.11--0.12 for healthy tetrahedral meshes; the lowest patient values indicate that quantitative results should be treated as preliminary. No mesh-independence study has yet been completed.
+
+All six steady simulations converged in 80--165 iterations. Cell counts ranged from about 247,000 to 433,000. Minimum orthogonal quality was 0.003--0.10 for patient models and 0.11--0.12 for healthy tetrahedral meshes; the lowest patient values indicate that quantitative results should be treated as preliminary. No mesh-independence study has yet been completed. The whole-CoW WSS map (Fig.~\ref{fig:wss}) gives global context for the site-level values below.
 
 
 
@@ -187,34 +182,49 @@ H2, right MCA split & 11.1 & 2.61 & 0.61\\
 
 At the D2 right MCA split, the patient site ranked highest among five model bifurcations for WSS and jet speed, but the same split also ranked highest in both healthy controls. D1's nearby left ICA-terminal site was not a WSS hotspot. Across models, the D1 site received 46--49\% of total inflow, compared with 20--24\% in the controls. Virtual removal changed apex mean WSS by about +3\% in D1 and -10\% in D2, while jet speed changed by +11\% and +4\%, respectively. Streamlines show flow direction and distribution in the steady solutions (Fig.~\ref{fig:flow}); companion ParaView animations release particle pulses every 25~ms and play them 100 times slower. They visualise transport through a steady velocity field and do not represent a pulsatile cardiac cycle.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig_flow_streamlines_all.png}
-\caption{Velocity-coloured streamlines in the six simulated CoW models. Patient models are shown with and without virtual aneurysm removal; H1 and H2 are healthy controls.}
-\label{fig:flow}
-\end{figure}
+
 
 
 
 The pathway plot (Fig.~\ref{fig:flowpaths}) traces trajectories reaching each selected site and colours them by inlet of origin: right ICA, left ICA or basilar artery. The patient panels show that trajectories reaching the D1 and D2 sites originate predominantly from the ipsilateral ICA. Black trajectories identify paths reaching the neck-patch segment, the same parent-vessel stretch in each aneurysm-present/removed pair. The plot shows pathway origin; the flow fractions are quantified separately above.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig_flow_paths.png}
-\caption{Flow trajectories reaching the selected sites in D1, D2, H1 and H2. Colours indicate inlet origin; black paths reach the neck-patch segment used for the A/R comparison.}
-\label{fig:flowpaths}
-\end{figure}
+
 
 The sac-focused views (Fig.~\ref{fig:sacflow}) show velocity-coloured streamlines entering and bending through the D1 and D2 aneurysm cavities. The cut-plane panels add in-plane velocity vectors, making local circulation within each sac visible. In the aneurysm-removed geometries, flow follows the smoothed parent-vessel reconstruction without the sac. These are steady-flow snapshots; they do not represent pulsatile filling and emptying.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth,trim=0.12cm 0.08cm 0.12cm 0.08cm,clip]{figures/fig_flow_in_aneurysm_sacs.png}
-\caption{Velocity in the aneurysm regions. Rows show D1 (top) and D2 (bottom). In each row, the first two panels compare streamlines with the aneurysm and after virtual removal; the last two show speed and in-plane velocity vectors on cut planes.}
-\label{fig:sacflow}
-\end{figure}
+
 
 These findings are descriptive because there are only two patient anatomies and two controls, the healthy and diseased images have different sources, outlets use a simplified zero-gauge condition, and rigid walls and steady flow omit wall motion and pulsatility. Low-quality patient cells and absent mesh-independence verification add uncertainty. We therefore report no causal inference or clinical threshold. WSS is complemented by velocity and trajectories, as local flow patterns vary by anatomical site.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=0.95\linewidth,height=0.40\textheight,keepaspectratio]{figures/fig_wss_all_models.png}
+\captionof{figure}{Whole-CoW WSS map on a shared scale; circles mark the patient sites.}
+\label{fig:wss}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=0.95\linewidth,height=0.40\textheight,keepaspectratio]{figures/fig_flow_streamlines_all.png}
+\captionof{figure}{Velocity streamlines in D1, D2 and the two healthy models.}
+\label{fig:flow}
+\end{minipage}
+
+\vspace{0.4em}
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=0.95\linewidth,height=0.40\textheight,keepaspectratio]{figures/fig_flow_paths.png}
+\captionof{figure}{Trajectories to each site coloured by inlet origin; black paths pass the neck-patch segment.}
+\label{fig:flowpaths}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\includegraphics[width=0.95\linewidth,height=0.40\textheight,keepaspectratio,trim=0.12cm 0.08cm 0.12cm 0.08cm,clip]{figures/fig_flow_in_aneurysm_sacs.png}
+\captionof{figure}{Top: D1; bottom: D2. Streamlines compare aneurysm and removed models; cut planes show speed and vectors.}
+\label{fig:sacflow}
+\end{minipage}
+\end{figure*}
 
 \FloatBarrier
 \bibliography{references}
