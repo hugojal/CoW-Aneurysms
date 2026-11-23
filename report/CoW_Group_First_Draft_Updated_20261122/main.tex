@@ -189,6 +189,15 @@ H2, right MCA split & 11.1 & 2.61 & 0.61\\
 
 At the D2 right MCA split, the patient site ranked highest among five model bifurcations for WSS and jet speed, but the same split also ranked highest in both healthy controls. D1's nearby left ICA-terminal site was not a WSS hotspot. Across models, the D1 site received 46--49\% of total inflow, compared with 20--24\% in the controls. Virtual removal changed apex mean WSS by about +3\% in D1 and -10\% in D2, while jet speed changed by +11\% and +4\%, respectively. Streamlines show flow direction and distribution in the steady solutions (Fig.~\ref{fig:flow}); companion ParaView animations release particle pulses every 25~ms and play them 100 times slower. They visualise transport through a steady velocity field and do not represent a pulsatile cardiac cycle.
 
+The sac-focused views (Fig.~\ref{fig:sacflow}) show velocity-coloured streamlines entering and bending through the D1 and D2 aneurysm cavities. The cut-plane panels add in-plane velocity vectors, making local circulation within each sac visible. In the aneurysm-removed geometries, flow follows the smoothed parent-vessel reconstruction without the sac. These are steady-flow snapshots; they do not represent pulsatile filling and emptying.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig_flow_in_aneurysm_sacs.png}
+\caption{Velocity in the aneurysm regions. For each patient, the left panels compare streamlines with the aneurysm and after its virtual removal; the right panels show speed and in-plane velocity vectors on cut planes.}
+\label{fig:sacflow}
+\end{figure*}
+
 These findings are descriptive because there are only two patient anatomies and two controls, the healthy and diseased images have different sources, outlets use a simplified zero-gauge condition, and rigid walls and steady flow omit wall motion and pulsatility. Low-quality patient cells and absent mesh-independence verification add uncertainty. We therefore report no causal inference or clinical threshold. WSS is complemented by velocity and trajectories, as local flow patterns vary by anatomical site.
 
 \FloatBarrier
