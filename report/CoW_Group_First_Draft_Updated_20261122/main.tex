@@ -20,6 +20,7 @@
 \setlength{\parskip}{3pt}
 \bibliographystyle{unsrtnat}
 \setlength{\bibsep}{1pt}
+\renewcommand{\bibsection}{\section*{\refname}\vspace{-1.2ex}}
 
 \title{\vspace{-0.6cm}\textbf{Haemodynamic Analysis of Circle of Willis Bifurcations\\ and Their Relationship with Intracranial Aneurysm Formation}\\[2pt]
 \large Updated report: methods and preliminary results}
@@ -191,12 +192,12 @@ At the D2 right MCA split, the patient site ranked highest among five model bifu
 
 The sac-focused views (Fig.~\ref{fig:sacflow}) show velocity-coloured streamlines entering and bending through the D1 and D2 aneurysm cavities. The cut-plane panels add in-plane velocity vectors, making local circulation within each sac visible. In the aneurysm-removed geometries, flow follows the smoothed parent-vessel reconstruction without the sac. These are steady-flow snapshots; they do not represent pulsatile filling and emptying.
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/fig_flow_in_aneurysm_sacs.png}
-\caption{Velocity in the aneurysm regions. For each patient, the left panels compare streamlines with the aneurysm and after its virtual removal; the right panels show speed and in-plane velocity vectors on cut planes.}
+\includegraphics[width=\columnwidth,trim=0.12cm 0.08cm 0.12cm 0.08cm,clip]{figures/fig_flow_in_aneurysm_sacs.png}
+\caption{Velocity in the aneurysm regions. Rows show D1 (top) and D2 (bottom). In each row, the first two panels compare streamlines with the aneurysm and after virtual removal; the last two show speed and in-plane velocity vectors on cut planes.}
 \label{fig:sacflow}
-\end{figure*}
+\end{figure}
 
 These findings are descriptive because there are only two patient anatomies and two controls, the healthy and diseased images have different sources, outlets use a simplified zero-gauge condition, and rigid walls and steady flow omit wall motion and pulsatility. Low-quality patient cells and absent mesh-independence verification add uncertainty. We therefore report no causal inference or clinical threshold. WSS is complemented by velocity and trajectories, as local flow patterns vary by anatomical site.
 
