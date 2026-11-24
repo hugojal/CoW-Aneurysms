@@ -5,3 +5,9 @@
 *.bib text eol=lf
 *.json text eol=lf
 .githooks/* text eol=lf
+# ParaView and media files: never convert line endings
+*.vtu binary
+*.vtp binary
+*.vti binary
+*.vtk binary
+*.mp4 binary
