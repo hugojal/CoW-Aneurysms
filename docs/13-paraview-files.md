@@ -6,6 +6,7 @@ Every model has its solved flow in `models/<ID>/4_results/paraview/`. These are 
 |---|---|---|
 | `<ID>_flow-volume_<run>.vtu` | The whole fluid volume (Fluent polyhedral cells). Point array **`Velocity`** (vector, m/s). Coordinates are in metres. | volume: streamlines, slices, glyphs |
 | `<ID>_wall_<run>.vtp` | The vessel wall. Cell arrays **`WSS`** (Pa) and `Pressure` (Pa, static, relative to the 0 Pa outlets). Same frame as the volume. | wall colour maps, a translucent vessel outline |
+| `<ID>_ensight_<run>.zip` | **The Fluent EnSight export itself** (`<ID>.encas`, `.case`, `.geo`, `.vel`; node `Velocity`). Unzip it so all four files sit in one folder, then *File → Open* `<ID>.encas` (reader "EnSight"). The zip keeps the files under the 50 MB limit (D1/D2 30-32 MB, H1/H2 3 MB). It holds the same field as the `.vtu`, so use either one. | as Fluent wrote it |
 | `<ID>_seed-points.vtp` | Labelled points for placing seeds. The point array `Label` is a number; the field array `LabelNames` gives the names (see the table below). | where to put the stream-tracer seeds |
 
 The runs are the ones in the reports: D1_A, D1_R, D2_A and D2_R round 4 (01/11/2026); H1 tube-rebuild mca-split and H2 mca-split (16/11/2026). They are steady. In steady flow, streamlines and pathlines are the same, so a video shows how fluid is carried along, not a heartbeat.
@@ -22,7 +23,7 @@ File sizes: D1/D2 volumes 43–45 MB each (polyhedral meshes), H1/H2 volumes 3�
 Each inlet point sits 1 mm inside its inlet. The exact names are in `LabelNames`: open the file and look in the *Information* panel, or in the spreadsheet view. D1's sac lies on the left ICA about 11 mm before the ICA end, not at the bifurcation (docs/05). The R models keep the A model's neck and sac points, so A and R can be seeded at the same place.
 
 ## Streamlines (GUI)
-1. *File → Open* the `.vtu` and the `.vtp` wall. Click *Apply*.
+1. *File → Open* the `.vtu` (or the unzipped `<ID>.encas`) and the `.vtp` wall. Click *Apply*. With the `.encas`, add *Merge Blocks* before the stream tracer.
 2. Wall: set *Opacity* 0.15 and *Solid Color* light grey. This gives the translucent vessel.
 3. Select the `.vtu`, then *Filters → Stream Tracer*:
    - *Vectors* = `Velocity`;

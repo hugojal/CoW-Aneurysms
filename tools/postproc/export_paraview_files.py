@@ -10,9 +10,11 @@ Output: models/<M>/4_results/paraview/
   <M>_wall_<run>.vtp          wall surface, cell arrays WSS (Pa) and Pressure (Pa, static, relative to the 0 Pa outlets).
   <M>_seed-points.vtp         labelled points (point array Label, field data names) for seeding: inlet centres 1 mm inside,
                               the ICA end L and MCA split R bifurcation points, and in D1/D2 the aneurysm neck and sac centre.
+  <M>_ensight_<run>.zip       the original Fluent EnSight Gold export (<M>.encas, .case, .geo, .vel; node Velocity only), LZMA-zipped
+                              (30-31 MB for D1/D2). Unzip into one folder and open <M>.encas in ParaView. --ensight-only writes just this.
 Same steady runs as the reports: D1/D2 round 4 (01/11/2026), H1 tube-rebuild mca-split and H2 mca-split (16/11/2026).
 """
-import argparse, glob, json, os
+import argparse, glob, json, os, zipfile
 from pathlib import Path
 import numpy as np
 import pyvista as pv
@@ -25,11 +27,16 @@ RUN = {"D1_A": "round4_20261101", "D1_R": "round4_20261101", "D2_A": "round4_202
 OPEN = {"D1_A": "D1_A/1_surface/D1_A_openings_20261020.json", "D1_R": "D1_A/1_surface/D1_A_openings_20261020.json",
         "D2_A": "D2_A/1_surface/D2_A_openings_aca2-open_20261101.json", "D2_R": "D2_R/1_surface/D2_R_openings_aca2-open_20261101.json",
         "H1": "H1/1_surface/H1_openings_tube-rebuild_mca-split_20261116.json", "H2": "H2/1_surface/H2_openings_mca-split_20261116.json"}
-ap = argparse.ArgumentParser(); ap.add_argument("--models", nargs="+", default=list(RUN)); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--models", nargs="+", default=list(RUN)); ap.add_argument("--ensight-only", action="store_true"); a = ap.parse_args()
 FR = json.loads((REPO / "results/comparison/flow/sac_frame.json").read_text())
 
 for m in a.models:
     out = REPO / "models" / m / "4_results" / "paraview"; out.mkdir(parents=True, exist_ok=True)
+    # EnSight set as exported by Fluent, zipped (the .geo alone is 7-98 MB)
+    with zipfile.ZipFile(out / f"{m}_ensight_{RUN[m]}.zip", "w", zipfile.ZIP_LZMA) as zf:
+        for ext in (".encas", ".case", ".geo", ".vel"): zf.write(VOL / f"{m}{ext}", arcname=f"{m}{ext}")
+    print(m, "ensight zip", round(os.path.getsize(out / f"{m}_ensight_{RUN[m]}.zip") / 1e6, 1), "MB", flush=True)
+    if a.ensight_only: continue
     # volume
     g = pv.get_reader(str(VOL / f"{m}.case")).read().combine()
     g.point_data["Velocity"] = np.asarray(g.point_data["Velocity"], np.float32)
