@@ -14,6 +14,8 @@ Analysis of the six solved steady runs (D1_A, D1_R, D2_A, D2_R round 4; H1, H2 o
 | `video/site_flow_d1_*.mp4`, `video/site_flow_d2_*.mp4` (+ stills) | ParaView flow at the D1 and D2 sites in H1, H2, R and A | `tools/postproc/pv_site_video.py` + `site_video_encode.py` |
 
 ## Not in git (regenerate)
+The solved flow of each model **is** in git in a smaller form for ParaView: `models/<ID>/4_results/paraview/` (docs/13). The ParaView scripts read those files. The EnSight exports below are only needed to rebuild them or to rerun `flow_paths.py`.
+
 | Folder / file | Size | Command (from the Project folder) |
 |---|---|---|
 | `volume/<MODEL>.case` (+ `.geo`, `.vel`) | about 430 MB | for each model: `../mcp/.venv/Scripts/python.exe tools/fluent-setup/export_volume_field.py <solved case.cas.h5> results/comparison/flow/volume/<MODEL>` (needs the case **and** data files, Fluent; one session at a time) |

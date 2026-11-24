@@ -26,6 +26,12 @@ unit = lambda a: [x / math.sqrt(sum(y * y for y in a)) for x in a]
 cross = lambda a, b: [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]
 
 
+def open_flow(m):
+    """the model's velocity field: the per-model ParaView file in git (models/<M>/4_results/paraview/), else the local EnSight export"""
+    import glob
+    f = sorted(glob.glob(ROOT + f"models/{m}/4_results/paraview/{m}_flow-volume_*.vtu"))
+    return MergeBlocks(Input=XMLUnstructuredGridReader(FileName=[f[-1]]) if f else EnSightReader(CaseFileName=VOL + f"{m}.case"))
+
 def render_model(site, b, m, scale, tmax):
     out = ROOT + f"results/comparison/flow/video/frames/{site}/{m}/"; os.makedirs(out, exist_ok=True)
     A = json.load(open(ANG + f"angles_{m.replace('_A', '_R')}_reach3.json"))["bifurcations"][b]   # A uses its R frame: same seeds and camera
@@ -39,7 +45,7 @@ def render_model(site, b, m, scale, tmax):
         # 3 mm upstream of the aneurysm neck along the parent flow and centre the view on the sac, seen side-on (sac_frame.json); same for R and A
         S = FR["sac"][m[:2] + "_A"]; n = S["normal"]; up = S["e2_dome"]
         seed_c = S["neck_centre_m"]; bp = S["centre_m"]; both = True   # seeds at the neck, traced both ways (the pulse phase uses travel time, so it stays continuous)
-    fl = MergeBlocks(Input=EnSightReader(CaseFileName=VOL + f"{m}.case"))
+    fl = open_flow(m)
     v = CreateView("RenderView"); v.ViewSize = [800, 800]; v.Background = [1, 1, 1]; v.UseColorPaletteForBackground = 0; v.OrientationAxesVisibility = 0
     w = ExtractSurface(Input=fl); w = Clip(Input=w); w.ClipType = "Sphere"; w.ClipType.Center = bp; w.ClipType.Radius = 1.6 * scale; w.Invert = 1
     w = SurfaceNormals(Input=Triangulate(Input=ExtractSurface(Input=w)))

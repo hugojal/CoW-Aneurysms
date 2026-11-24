@@ -65,7 +65,10 @@ def camera(v, focal, look, up, scale):
 
 
 def reader(m):
-    return MergeBlocks(Input=EnSightReader(CaseFileName=VOL + f"{m}.case"))
+    """the model's velocity field: the per-model ParaView file in git (models/<M>/4_results/paraview/), else the local EnSight export"""
+    import glob
+    f = sorted(glob.glob(ROOT + f"models/{m}/4_results/paraview/{m}_flow-volume_*.vtu"))
+    return MergeBlocks(Input=XMLUnstructuredGridReader(FileName=[f[-1]]) if f else EnSightReader(CaseFileName=VOL + f"{m}.case"))
 
 
 if WHICH in ("overview", "all"):

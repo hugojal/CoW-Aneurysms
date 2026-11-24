@@ -12,7 +12,7 @@ models/<MODEL>/
   1_surface/             CFD-ready surface + zone STLs + openings JSON   <- input of meshing
   2_volume-mesh/         volume mesh for Fluent                          <- input of Fluent
   3_fluent-setup/        Fluent case (small files; big ones on the team drive)
-  4_results/             tables and figures
+  4_results/             tables and figures; paraview/ = solved flow for ParaView (volume .vtu, wall .vtp, seed points; docs/13)
 ```
 
 Cross-model comparison goes to `../results/comparison/`.
