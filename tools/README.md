@@ -20,3 +20,5 @@ Other programs used by hand: **Meshmixer** (surface repair, optional neck fill),
 
 Scripts find the repo root from their own location, so run them from anywhere, for example
 `python tools/aneurysm-removal/finish_removed.py AN208 <in.stl> models/D1_R/1_surface meshmixer-fill_YYYYMMDD`.
+
+ParaView videos and captures for the six models: run `tools/postproc/paraview_videos_por_modelo.py` with ParaView's `pvbatch`; `tools/postproc/lanzar_paraview_videos.bat` is the Windows launcher. Outputs go to `results/paraview_videos_y_capturas/`. The folder's `.gitignore` keeps AVI originals and individual frames local while allowing MP4 videos, captures, and summaries to be committed.

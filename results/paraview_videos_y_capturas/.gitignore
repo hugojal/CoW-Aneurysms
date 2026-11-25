@@ -1,0 +1,5 @@
+# Los videos MP4 (1-4 MB) SI se suben a GitHub.
+# Solo se excluyen los .avi originales (55-90 MB, superan el limite de 50 MB del repo) y los fotogramas sueltos.
+*/video/*.avi
+*/video/frames_*/
+log_pvbatch.txt

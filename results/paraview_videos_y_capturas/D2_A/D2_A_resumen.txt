@@ -1,0 +1,15 @@
+D2 with aneurysm (D2_A)
+volumen: D2_A_flow-volume_round4_20261101.vtu
+pared:   D2_A_wall_round4_20261101.vtp
+
+Zona d2: right MCA bifurcation (D2 aneurysm site)
+  centro (m): [-0.04052, -0.01373, 0.00518], esfera de radio 4 mm
+  video: D2_A_d2_flujo.avi
+  wss_medio_pared_Pa: 4.199
+  wss_zona_medio_Pa: 5.200
+  wss_zona_p99_Pa: 29.924
+  wss_zona_min_Pa: 0.139
+  vel_max_modelo_m_s: 0.785
+  vel_zona_media_m_s: 0.120
+  vel_zona_max_m_s: 0.635
+  pct_nodos_lentos_zona: 38.053

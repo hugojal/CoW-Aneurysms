@@ -1,0 +1,15 @@
+D1 without aneurysm (reconstructed) (D1_R)
+volumen: D1_R_flow-volume_round4_20261101.vtu
+pared:   D1_R_wall_round4_20261101.vtp
+
+Zona d1: left ICA (D1 aneurysm site)
+  centro (m): [0.01187, 0.0004, -0.00263], esfera de radio 4 mm
+  video: D1_R_d1_flujo.avi
+  wss_medio_pared_Pa: 5.849
+  wss_zona_medio_Pa: 5.518
+  wss_zona_p99_Pa: 23.199
+  wss_zona_min_Pa: 0.079
+  vel_max_modelo_m_s: 1.051
+  vel_zona_media_m_s: 0.117
+  vel_zona_max_m_s: 0.533
+  pct_nodos_lentos_zona: 40.136

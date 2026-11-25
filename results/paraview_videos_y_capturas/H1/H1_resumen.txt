@@ -1,0 +1,27 @@
+H1 healthy (H1)
+volumen: H1_flow-volume_tube-rebuild_mca-split_20261116.vtu
+pared:   H1_wall_tube-rebuild_mca-split_20261116.vtp
+
+Zona d1: left ICA (D1 aneurysm site)
+  centro (m): [0.0135, -0.0045, 0.0], esfera de radio 4 mm
+  video: H1_d1_flujo.avi
+  wss_medio_pared_Pa: 9.554
+  wss_zona_medio_Pa: 11.077
+  wss_zona_p99_Pa: 27.027
+  wss_zona_min_Pa: 0.301
+  vel_max_modelo_m_s: 1.421
+  vel_zona_media_m_s: 0.163
+  vel_zona_max_m_s: 0.708
+  pct_nodos_lentos_zona: 43.723
+
+Zona d2: right MCA bifurcation (D2 aneurysm site)
+  centro (m): [-0.0435, -0.0045, -0.0045], esfera de radio 4 mm
+  video: H1_d2_flujo.avi
+  wss_medio_pared_Pa: 9.554
+  wss_zona_medio_Pa: 15.873
+  wss_zona_p99_Pa: 44.436
+  wss_zona_min_Pa: 0.390
+  vel_max_modelo_m_s: 1.421
+  vel_zona_media_m_s: 0.213
+  vel_zona_max_m_s: 0.890
+  pct_nodos_lentos_zona: 37.239
