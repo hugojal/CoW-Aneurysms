@@ -10,3 +10,15 @@
 
 The current files are in `models/H2/` (README there). Do not use these for CFD.
 - `superseded/H1/`: H1 thr025 volume meshes and setup-only case of 15/11/2026, replaced by the tube rebuild (docs/10 I-19).
+- `superseded/report/` (moved 26/11/2026): earlier report versions, kept for traceability:
+  - the first draft (26/10);
+  - the preliminary results draft;
+  - the four preliminary reports (01/11, 13/11, 14/11, 16/11);
+  - the Seminar 2 deck;
+  - supervisor-update deck v1 (with pressure figures) and its `build.js`.
+  Current versions are in `report/`; see docs/STATUS.md.
+- `superseded/results/comparison/` (moved 26/11/2026): figures not from the latest analysis. Their data files (`.json`, `.npz`) stay in `results/comparison/`, because scripts read them. The figures are:
+  - the 01/11 round-4 and fluent-meshing figures;
+  - the 14/11 CoW maps (replaced by the 16/11 ones);
+  - the pressure, Spearman-correlation, routes and with-pressure ranking figures (supervisor 18/11: flow, not pressure);
+  - the matplotlib sac figure (replaced by the ParaView close-ups in `results/comparison/flow/pv/`).

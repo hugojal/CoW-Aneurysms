@@ -7,7 +7,7 @@ Analysis of the six solved steady runs (D1_A, D1_R, D2_A, D2_R round 4; H1, H2 o
 |---|---|---|
 | `flow_paths.json` | per model: share of each inlet's flow reaching each outlet, sac/neck metrics | `tools/postproc/flow_paths.py` |
 | `fig_flow_paths_*.png`, `fig_flow_territories_*.png`, `fig_flow_sac_*.png` | streamlines by inlet, territories, neck patch A vs R | `tools/postproc/flow_paths_figures.py` |
-| `fig_flow_sac_detail_*.png` | cut-plane vectors and pathlines in the sacs (matplotlib) | `tools/postproc/flow_sac_detail.py` |
+| (archived) `fig_flow_sac_detail_*.png` | cut-plane vectors and pathlines in the sacs, matplotlib; replaced by `pv/`, now in `archive/superseded/` | `tools/postproc/flow_sac_detail.py` |
 | `sac_frame.json` | sac centre, neck, flow direction and view frame of D1_A, D2_A | `tools/postproc/sac_frame.py` |
 | `pv/` | ParaView streamtubes of the six models and sac close-ups (A and R) | `tools/postproc/pv_flow_figures.py` (pvbatch) |
 | `site_flow.json`, `fig_site_flow_*.png` | flux through each aneurysm site by inlet, flux hitting the apex, destination | `tools/postproc/site_flow.py` |
