@@ -47,9 +47,8 @@ def wss_grid(cells, fname, w_pt=372, h_pt=300):
     fig.savefig(OUT / fname, facecolor="white"); plt.close(fig)
 
 
-VARS = [("angle_deg", "Bifurcation angle"), ("diameter_ratio", "Daughter / parent diameter"), ("wss_mean_pa", "WSS (mean)"),
-        ("wss_relative", "WSS / parent artery"), ("wss_grad_p99_pa_mm", "WSS gradient"), ("v_imp_m_s", "Speed at the apex"),
-        ("v_imp_over_U", "Jet / parent velocity"), ("U_ratio", "Daughter / parent velocity")]
+VARS = [("angle_deg", "Bifurcation angle"), ("wss_mean_pa", "WSS (mean)"), ("wss_relative", "WSS / parent artery"),
+        ("v_imp_m_s", "Speed at the apex")]   # basics only (27/11/2026: gradient, diameter and velocity ratios dropped)
 R = json.loads((REPO / "results/comparison/velocity/site_ranking.json").read_text())
 RANKMAP = ListedColormap(["#176C73", "#4E9A9E", "#8CC0C1", "#C4DFDF", "#EEF5F5"])
 
@@ -144,7 +143,7 @@ fig.savefig(RF / "fig10_wss3d_sites.png", facecolor="white"); plt.close(fig)
 
 cols = [("H1", L), ("H2", L), ("D1_R", L), ("D1_A", L), ("H1", M), ("H2", M), ("D2_R", M), ("D2_A", M)]
 G = np.array([[R[m][k]["ranks"].get(b, np.nan) for (m, b) in cols] for k, _ in VARS], float)
-fig, ax = plt.subplots(figsize=(17.4 * CM, 5.6 * CM)); fig.subplots_adjust(left=0.19, right=0.99, top=0.80, bottom=0.03)
+fig, ax = plt.subplots(figsize=(17.4 * CM, 3.6 * CM)); fig.subplots_adjust(left=0.19, right=0.99, top=0.72, bottom=0.04)
 ax.imshow(G, cmap=RANKMAP, vmin=0.5, vmax=5.5, aspect="auto")
 for i in range(G.shape[0]):
     for j in range(G.shape[1]):
@@ -155,8 +154,8 @@ for t, (m, _) in zip(ax.get_xticklabels(), cols): t.set_color(COL(m))
 ax.set_xticks(np.arange(-0.5, len(cols)), minor=True); ax.set_yticks(np.arange(-0.5, len(VARS)), minor=True)
 ax.grid(which="minor", color="white", lw=1.5); ax.tick_params(which="both", length=0); ax.spines[:].set_visible(False)
 ax.axvline(3.5, color=TXT, lw=1.2)
-fig.text(0.19 + 0.81 * 0.25, 0.965, "Left ICA end", ha="center", fontsize=8.5, fontweight="bold")
-fig.text(0.19 + 0.81 * 0.75, 0.965, "Right MCA split", ha="center", fontsize=8.5, fontweight="bold")
+fig.text(0.19 + 0.81 * 0.25, 0.95, "Left ICA end", ha="center", fontsize=8.5, fontweight="bold")
+fig.text(0.19 + 0.81 * 0.75, 0.95, "Right MCA split", ha="center", fontsize=8.5, fontweight="bold")
 fig.savefig(RF / "fig11_site_ranks.png", facecolor="white"); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(8.4 * CM, 6.0 * CM)); fig.subplots_adjust(left=0.13, right=0.99, top=0.80, bottom=0.17)
