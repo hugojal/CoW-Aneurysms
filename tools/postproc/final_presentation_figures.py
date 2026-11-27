@@ -175,3 +175,82 @@ h, l = ax.get_legend_handles_labels(); h.append(plt.Rectangle((0, 0), 1, 1, fc="
 fig.legend(h, l, loc="upper center", ncol=4, fontsize=6.5, frameon=False, bbox_to_anchor=(0.55, 0.99), handlelength=1.0, columnspacing=0.8)
 fig.savefig(RF / "fig12_neck_inflow.png", facecolor="white"); plt.close(fig)
 print("wrote report figures", RF)
+
+# ---- slide designs v2 (27/11/2026): one full-width figure per slide, a different layout for each message
+plt.rcParams.update({"font.family": "Garamond", "font.size": 11})
+RANKC = {1: "#176C73", 2: "#4E9A9E", 3: "#8CC0C1", 4: "#C4DFDF", 5: "#EEF5F5"}
+SV = [("angle_deg", "Angle"), ("wss_mean_pa", "WSS"), ("wss_relative", "Rel. WSS"), ("v_imp_m_s", "Speed")]
+W_PT, H_PT = 837, 306
+
+
+def chips(ax, m, b, fs=10.5):
+    """row of rank chips for one model at one site"""
+    ax.set_xlim(0, len(SV)); ax.set_ylim(0, 1.6); ax.set_axis_off()
+    for i, (k, lab) in enumerate(SV):
+        r = int(R[m][k]["ranks"][b])
+        ax.add_patch(plt.Rectangle((i + 0.06, 0.55), 0.88, 0.95, color=RANKC[r], lw=0))
+        ax.text(i + 0.5, 1.02, str(r), ha="center", va="center", fontsize=fs + 3, fontweight="bold", color="white" if r <= 2 else TXT)
+        ax.text(i + 0.5, 0.22, lab, ha="center", va="center", fontsize=fs - 1.5, color=GREY)
+
+
+# slide 10: spotlight row
+fig = plt.figure(figsize=(W_PT * PT, H_PT * PT))
+gs = fig.add_gridspec(2, 5, height_ratios=[4.3, 1], width_ratios=[1, 1, 1, 1, 0.05], wspace=0.08, hspace=0.04, left=0.005, right=0.955, top=0.92, bottom=0.02)
+for c, m in enumerate(["H1", "H2", "D2_R", "D2_A"]):
+    ax = fig.add_subplot(gs[0, c]); ax.imshow(imread(FL / "site_wss" / f"wss3d_d2_{m}.png")); ax.set_axis_off()
+    ax.set_title(LAB[m], fontsize=13, color=COL(m), pad=3)
+    chips(fig.add_subplot(gs[1, c]), m, M)
+cax = fig.add_subplot(gs[0, 4]); cb = fig.colorbar(plt.cm.ScalarMappable(cmap=YLORRD, norm=plt.Normalize(0, 16)), cax=cax)
+cb.set_ticks([0, 8, 16]); cb.ax.tick_params(labelsize=9.5, length=2); cb.outline.set_visible(False); cb.set_label("WSS (Pa)", fontsize=10)
+fig.text(0.958, 0.05, "rank" + "\n" + "1-5", ha="left", va="bottom", fontsize=9, color=GREY)
+fig.savefig(OUT / "slide10_spotlight.png", facecolor="white"); plt.close(fig)
+
+# slide 11: hero view + rank ladder
+fig = plt.figure(figsize=(W_PT * PT, H_PT * PT))
+gs = fig.add_gridspec(2, 4, width_ratios=[1.35, 0.45, 0.04, 1.7], height_ratios=[1, 1], wspace=0.05, hspace=0.1, left=0.0, right=0.985, top=0.93, bottom=0.12)
+ax = fig.add_subplot(gs[:, 0]); ax.imshow(imread(FL / "site_wss" / "wss3d_d1_D1_A.png")); ax.set_axis_off(); ax.set_title("D1 with aneurysm", fontsize=13, color=BURG, pad=3)
+for r, m in enumerate(["H1", "H2"]):
+    a2 = fig.add_subplot(gs[r, 1]); a2.imshow(imread(FL / "site_wss" / f"wss3d_d1_{m}.png")); a2.set_axis_off(); a2.set_title(LAB[m], fontsize=10, color=TEAL, pad=1)
+cax = fig.add_subplot(gs[:, 2]); cb = fig.colorbar(plt.cm.ScalarMappable(cmap=YLORRD, norm=plt.Normalize(0, 16)), cax=cax)
+cb.set_ticks([0, 8, 16]); cb.ax.tick_params(labelsize=9, length=2); cb.outline.set_visible(False); cb.set_label("WSS (Pa)", fontsize=9.5)
+ax = fig.add_subplot(gs[:, 3]); fig.subplots_adjust(wspace=0.05)
+pos = ax.get_position(); ax.set_position([pos.x0 + 0.07, pos.y0 + 0.02, pos.width - 0.07, pos.height - 0.02])
+ax.axhspan(3.5, 5.5, color="#F3E7EA", zorder=0); ax.text(3.45, 5.3, "low in its model", ha="right", va="center", fontsize=9.5, color=BURG, style="italic")
+mk = {"H1": ("o", TEAL), "H2": ("s", TEAL), "D1_R": ("D", "#B86572"), "D1_A": ("o", BURG)}
+off = {"H1": -0.24, "H2": -0.08, "D1_R": 0.08, "D1_A": 0.24}
+for m, (sym, c) in mk.items():
+    ys = [R[m][k]["ranks"][L] for k, _ in SV]
+    ax.scatter(np.arange(len(SV)) + off[m], ys, marker=sym, s=95 if m == "D1_A" else 60, color=c, zorder=3,
+               edgecolor="white", lw=1, label=LAB[m])
+ax.set_ylim(5.5, 0.5); ax.set_yticks([1, 2, 3, 4, 5]); ax.set_yticklabels(["1 highest", "2", "3", "4", "5 lowest"], fontsize=10)
+ax.set_xticks(range(len(SV))); ax.set_xticklabels([l for _, l in SV], fontsize=11); ax.set_xlim(-0.5, len(SV) - 0.5)
+ax.spines[["top", "right"]].set_visible(False); ax.spines[["left", "bottom"]].set_color("#9AA3A9"); ax.tick_params(length=0)
+ax.grid(axis="y", color="#E4E7E8", lw=0.8); ax.set_axisbelow(True)
+ax.set_title("Rank of the left ICA end within each model", fontsize=11.5, color=TXT, pad=4, loc="left")
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=4, fontsize=9.5, frameon=False, handletextpad=0.2, columnspacing=0.9)
+fig.savefig(OUT / "slide11_ladder.png", facecolor="white"); plt.close(fig)
+
+# slide 12: before/after pairs + slope charts
+fig = plt.figure(figsize=(W_PT * PT, H_PT * PT))
+gs = fig.add_gridspec(2, 4, height_ratios=[1.75, 1], wspace=0.06, hspace=0.18, left=0.01, right=0.99, top=0.92, bottom=0.08)
+for g, (pat, site, b) in enumerate((("D1", "d1", L), ("D2", "d2", M))):
+    for j, m in enumerate([pat + "_A", pat + "_R"]):
+        ax = fig.add_subplot(gs[0, 2 * g + j]); ax.imshow(imread(FL / "site_wss" / f"wss3d_{site}_{m}.png")); ax.set_axis_off()
+        ax.set_title(LAB[m], fontsize=12, color=BURG, pad=2)
+    x0 = 0.01 + (2 * g + 1) * 0.98 / 4
+    fig.text(x0, 0.64, "\u2192", ha="center", va="center", fontsize=26, color=TXT)
+    ax = fig.add_subplot(gs[1, 2 * g:2 * g + 2])
+    for i, (k, lab) in enumerate(SV):
+        ra, rr = R[pat + "_A"][k]["ranks"][b], R[pat + "_R"][k]["ranks"][b]
+        same = ra == rr; c = TEAL if same else "#B86572"
+        ax.plot([i - 0.22, i + 0.22], [ra, rr], color=c, lw=2.2, solid_capstyle="round")
+        ax.scatter([i - 0.22], [ra], s=40, color=BURG, zorder=3); ax.scatter([i + 0.22], [rr], s=40, color="white", edgecolor=BURG, lw=1.5, zorder=3)
+    ax.set_ylim(5.5, 0.5); ax.set_yticks([1, 3, 5]); ax.set_yticklabels(["1", "3", "5"], fontsize=9.5)
+    ax.set_xticks(range(len(SV))); ax.set_xticklabels([l for _, l in SV], fontsize=10.5); ax.set_xlim(-0.6, len(SV) - 0.4)
+    ax.spines[["top", "right"]].set_visible(False); ax.spines[["left", "bottom"]].set_color("#9AA3A9"); ax.tick_params(length=0)
+    ax.grid(axis="y", color="#E4E7E8", lw=0.8); ax.set_axisbelow(True)
+fig.text(0.5, 0.005, "\u25CF with aneurysm   \u25CB removed   \u2014 rank of the site in its model (teal = unchanged)", ha="center", fontsize=9.5, color=GREY)
+cax = fig.add_axes([0.493, 0.50, 0.012, 0.36]); cb = fig.colorbar(plt.cm.ScalarMappable(cmap=YLORRD, norm=plt.Normalize(0, 16)), cax=cax)
+cb.set_ticks([0, 8, 16]); cb.ax.tick_params(labelsize=8.5, length=2); cb.outline.set_visible(False); cb.ax.set_title("WSS (Pa)", fontsize=8.5, pad=3)
+fig.savefig(OUT / "slide12_pairs.png", facecolor="white"); plt.close(fig)
+print("wrote slide designs v2")

@@ -65,6 +65,16 @@ def two_cards(sl, card_l, lab_l, card_r, lab_r, txt_l, txt_r, img_l, img_r):
     sl.shapes.add_picture(str(FIG / img_r), Pt(466), Pt(178), Pt(430), Pt(300))
 
 
+def one_card(sl, card, lab, other_card, other_lab, txt, img):
+    """one full-width card with one figure (v2 layouts, 27/11/2026)"""
+    S = shapes(sl)
+    place(S[card], 49, 145, 857, 345); white(S[card])
+    place(S[lab], 66, 154, 820, 18.7); set_text(S[lab], txt)
+    for i in (other_card, other_lab):
+        el = S[i]._element; el.getparent().remove(el)
+    sl.shapes.add_picture(str(FIG / img), Pt(59), Pt(176), Pt(837), Pt(306))
+
+
 def notes(sl, text):
     sl.notes_slide.notes_text_frame.text = text
 
@@ -80,7 +90,7 @@ S = shapes(s10)
 set_text(S[238], "D2: the right MCA split is loaded in every model")
 set_text(S[239], "Within each model it ranks first for WSS and apex speed – with or without the aneurysm, and in both healthy controls.")
 delete(s10, list(range(244, 260)) + list(range(262, 268)))
-two_cards(s10, 242, 243, 260, 261, "WSS ON THE WALL · RIGHT MCA SPLIT", "RANK OF THE SITE WITHIN EACH MODEL", "wss3d_d2.png", "rank_d2.png")
+one_card(s10, 242, 243, 260, 261, "WSS ON THE WALL AT THE RIGHT MCA SPLIT · RANK OF THE SITE IN ITS OWN MODEL (1 = HIGHEST OF 5)", "slide10_spotlight.png")
 notes(s10, "~50 s. Left: WSS on the 3D wall at the right MCA split, same 0–16 Pa scale in all four. Point to the bright band on the daughters next to the apex. "
            "Right: each cell ranks this bifurcation among the five of its own model (1 = highest), so models are not compared on absolute values. "
            "It ranks 1 for WSS and apex speed in D2 with and without the aneurysm, and also in H1 and H2: a loaded site, but not specific to the aneurysm.")
@@ -90,7 +100,7 @@ S = shapes(s11)
 set_text(S[274], "D1: the left ICA site is not a WSS hotspot")
 set_text(S[275], "Within each model the left ICA end ranks low for WSS – in D1 with and without the aneurysm, and in the healthy controls.")
 delete(s11, list(range(280, 298)) + [300, 301, 302])
-two_cards(s11, 278, 279, 298, 299, "WSS ON THE WALL · LEFT ICA", "RANK OF THE LEFT ICA END WITHIN EACH MODEL", "wss3d_d1.png", "rank_d1.png")
+one_card(s11, 278, 279, 298, 299, "WSS ON THE WALL AT THE LEFT ICA · WHERE THE SITE RANKS IN EACH MODEL", "slide11_ladder.png")
 notes(s11, "~45 s. Left: WSS on the 3D wall of the left ICA (healthy: ICA end; D1: around the aneurysm), same 0–16 Pa scale. "
            "The D1 sac itself is low-WSS (pale), the parent artery carries the load. Right: within each model the left ICA end ranks 4–5 of 5 for WSS, "
            "in D1 as in H1 and H2. So this site is not a WSS maximum in any model.")
@@ -100,7 +110,7 @@ S = shapes(s12)
 set_text(S[309], "Virtual removal barely changes how each site ranks")
 set_text(S[310], "WSS at the site moves by about 1 Pa or less, in opposite directions in D1 and D2; its WSS and speed ranks do not change.")
 delete(s12, [316, 317, 318, 319, 320, 322, 323, 324, 325, 326, 327, 328])
-two_cards(s12, 313, 315, 314, 321, "WSS WITH AND WITHOUT THE ANEURYSM", "RANK OF THE SITE WITHIN EACH MODEL", "wss3d_removal.png", "rank_removal.png")
+one_card(s12, 313, 315, 314, 321, "WITH AND WITHOUT THE ANEURYSM · SAME VIEW, SAME SCALE · RANK OF THE SITE BEFORE AND AFTER", "slide12_pairs.png")
 notes(s12, "~45 s. Left: the same camera with and without the aneurysm (D1 top, D2 bottom), same 0–16 Pa scale. The sac is low-WSS; "
            "removing it changes the wall near the neck only. Right: the WSS ranks of the site do not move between A and R. "
            "Takeaway: aneurysm presence alone does not explain the local WSS pattern. Do not claim that removal always raises wall stress.")
