@@ -213,21 +213,21 @@ for r, m in enumerate(["H1", "H2"]):
     a2 = fig.add_subplot(gs[r, 1]); a2.imshow(imread(FL / "site_wss" / f"wss3d_d1_{m}.png")); a2.set_axis_off(); a2.set_title(LAB[m], fontsize=10, color=TEAL, pad=1)
 cax = fig.add_subplot(gs[:, 2]); cb = fig.colorbar(plt.cm.ScalarMappable(cmap=YLORRD, norm=plt.Normalize(0, 16)), cax=cax)
 cb.set_ticks([0, 8, 16]); cb.ax.tick_params(labelsize=9, length=2); cb.outline.set_visible(False); cb.set_label("WSS (Pa)", fontsize=9.5)
-ax = fig.add_subplot(gs[:, 3]); fig.subplots_adjust(wspace=0.05)
-pos = ax.get_position(); ax.set_position([pos.x0 + 0.07, pos.y0 + 0.02, pos.width - 0.07, pos.height - 0.02])
-ax.axhspan(3.5, 5.5, color="#F3E7EA", zorder=0); ax.text(3.45, 5.3, "low in its model", ha="right", va="center", fontsize=9.5, color=BURG, style="italic")
-mk = {"H1": ("o", TEAL), "H2": ("s", TEAL), "D1_R": ("D", "#B86572"), "D1_A": ("o", BURG)}
-off = {"H1": -0.24, "H2": -0.08, "D1_R": 0.08, "D1_A": 0.24}
-for m, (sym, c) in mk.items():
-    ys = [R[m][k]["ranks"][L] for k, _ in SV]
-    ax.scatter(np.arange(len(SV)) + off[m], ys, marker=sym, s=95 if m == "D1_A" else 60, color=c, zorder=3,
-               edgecolor="white", lw=1, label=LAB[m])
-ax.set_ylim(5.5, 0.5); ax.set_yticks([1, 2, 3, 4, 5]); ax.set_yticklabels(["1 highest", "2", "3", "4", "5 lowest"], fontsize=10)
-ax.set_xticks(range(len(SV))); ax.set_xticklabels([l for _, l in SV], fontsize=11); ax.set_xlim(-0.5, len(SV) - 0.5)
-ax.spines[["top", "right"]].set_visible(False); ax.spines[["left", "bottom"]].set_color("#9AA3A9"); ax.tick_params(length=0)
-ax.grid(axis="y", color="#E4E7E8", lw=0.8); ax.set_axisbelow(True)
-ax.set_title("Rank of the left ICA end within each model", fontsize=11.5, color=TXT, pad=4, loc="left")
-ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=4, fontsize=9.5, frameon=False, handletextpad=0.2, columnspacing=0.9)
+ax = fig.add_subplot(gs[:, 3])
+pos = ax.get_position(); ax.set_position([pos.x0 + 0.1, pos.y0 + 0.08, pos.width - 0.1, pos.height - 0.16])
+cols11 = ["H1", "H2", "D1_R", "D1_A"]
+G = np.array([[R[m][k]["ranks"][L] for m in cols11] for k, _ in SV], float)
+ax.imshow(G, cmap=RANKMAP, vmin=0.5, vmax=5.5, aspect="auto")
+for i in range(G.shape[0]):
+    for j in range(G.shape[1]):
+        ax.text(j, i, f"{int(G[i, j])}", ha="center", va="center", fontsize=15, fontweight="bold", color="white" if G[i, j] <= 2 else TXT)
+ax.set_yticks(range(len(SV))); ax.set_yticklabels([l for _, l in SV], fontsize=12)
+ax.set_xticks(range(len(cols11))); ax.xaxis.tick_top()
+ax.set_xticklabels(["H1\nhealthy", "H2\nhealthy", "D1\nremoved", "D1\nwith aneurysm"], fontsize=11)
+for t_, m in zip(ax.get_xticklabels(), cols11): t_.set_color(COL(m))
+ax.set_xticks(np.arange(-0.5, len(cols11)), minor=True); ax.set_yticks(np.arange(-0.5, len(SV)), minor=True)
+ax.grid(which="minor", color="white", lw=2.5); ax.tick_params(which="both", length=0); ax.spines[:].set_visible(False)
+fig.text(pos.x0 + 0.1, 0.03, "Rank of the left ICA end among the 5 bifurcations of each model (1 = highest)", fontsize=9.5, color=GREY)
 fig.savefig(OUT / "slide11_ladder.png", facecolor="white"); plt.close(fig)
 
 # slide 12: before/after pairs + slope charts
