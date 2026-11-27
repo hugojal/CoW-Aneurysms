@@ -1,0 +1,267 @@
+% Final report, rebuilt on 27/11/2026 from the final PDF (main_3_final_v2.pdf, 25/11/2026) because its Overleaf source was not in the repo.
+% Changes against that PDF: "11 mm" proxy sentences removed (Table 3 and Fig. 6 captions, results, conclusion); D1 site described by its rank
+% within its own model; new Figs. 10-11 (3D wall WSS and within-model ranks at the two sites; inlet feeding the aneurysm neck) and their text; second-draft comment 9 wording;
+% inflow source cited (Vikstrom2024). The 3D WSS views and the within-model ranks form one combined figure. Figures 1-9 are the images of the final PDF (figures/fig1..fig9); Figs. 10-12 come from
+% tools/postproc/final_presentation_figures.py.
+\documentclass[10pt,twocolumn,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1.9cm,columnsep=0.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}\renewcommand{\dbltopfraction}{0.9}\renewcommand{\dblfloatpagefraction}{0.85}
+\setcounter{topnumber}{3}\setcounter{dbltopnumber}{2}\setcounter{totalnumber}{5}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.3em}
+\setlength{\parskip}{3pt}
+\bibliographystyle{unsrtnat}
+\setlength{\bibsep}{1pt}
+\renewcommand{\bibsection}{\section*{\refname}\vspace{-1.2ex}}
+
+\title{\vspace{-0.6cm}\textbf{Haemodynamic Analysis of Circle of Willis Bifurcations\\ and Their Relationship with Intracranial Aneurysm Formation}}
+\author{Jinane Hammouchi, Hugo Jal, Iker Mateos, Gemma Otero, Natalia P\'erez and David R\'ios\\[2pt]
+\small Modelling of Organs and Systems, Universitat Pompeu Fabra}
+\date{\small 01/12/2026}
+
+\begin{document}
+
+\twocolumn[
+\maketitle
+\begin{abstract}
+\noindent Intracranial aneurysms generally occur near cerebral artery bifurcations, but no validated wall-shear-stress threshold identifies where they form. We compared steady computational fluid dynamics (CFD) in six Circle of Willis (CoW) models: two healthy anatomies and two IntrA patient anatomies, each simulated with the aneurysm and after virtual removal. Results show that flow and wall shear stress (WSS) depend strongly on bifurcation location. The right middle cerebral artery (MCA) split had the highest site WSS and jet speed in one patient, but the same pattern appeared in both healthy controls. The other aneurysm site, on the left internal carotid artery (ICA), was not a local WSS maximum. In both patients, the flow crossing the aneurysm neck came from a single ICA, the largest inflow branch of that model. These small-sample results describe flow patterns; they do not establish causes or clinical thresholds.
+\end{abstract}
+\vspace{4pt}
+]
+
+\section{Introduction}
+The Circle of Willis (CoW) is an arterial ring at the base of the brain that connects the carotid and vertebrobasilar circulations. Intracranial aneurysms are focal arterial dilations that can rupture and cause subarachnoid haemorrhage. Clinical care uses imaging to detect and monitor aneurysms, then balances rupture risk against treatment risks such as endovascular coiling or surgical clipping. Decisions depend on features including size, location, shape, growth and patient history; many aneurysms are monitored rather than treated. Imaging and clinical risk scores cannot directly show how local flow interacts with vessel geometry. Computational models can estimate these local conditions and compare an aneurysm-bearing anatomy with a reconstructed pre-aneurysm shape and healthy controls. An idealized view of the complete CoW and its main branches is shown in Fig.~\ref{fig:cow}; actual anatomy varies between people.
+
+CFD solves the equations of fluid motion in a three-dimensional vascular model. It can estimate velocity, pressure and wall shear stress (WSS), the tangential force per unit area exerted by blood on a vessel wall. Local flow impingement and WSS have been proposed as contributors to aneurysm initiation and remodelling, but available studies do not support a validated WSS threshold for clinical prediction. A high-WSS region alone is not specific to aneurysms; therefore, we compare locations and controls rather than treating one value as diagnostic.
+
+\subsection{State of the art}
+A study of 80 patients with aneurysms and 80 controls found differences in WSS, pressure and bifurcation angle. Pressure was highest where the flow hits the bifurcation wall, WSS was lowest, and most aneurysms leaned towards the daughter branch forming the smaller angle with the parent artery \citep{Guo2023}. Other studies removed the aneurysm virtually to rebuild the artery as it was before \citep{Csippa2025,Zheng2023,Yang2023paraclinoid}. They suggest that aneurysm formation depends on both local flow and vessel geometry, but a high-WSS region alone cannot predict an aneurysm, because high-WSS regions also appear in arteries that never formed one \citep{Yang2023paraclinoid}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\columnwidth]{figures/fig1_cow_schematic.png}
+\caption{Idealized Circle of Willis with the arterial branches and segments considered in this study. Created by the authors with generative AI assistance; schematic and not to scale.}
+\label{fig:cow}
+\end{figure}
+
+Recent work also shows that the extent of the vascular model and its boundary conditions can change CFD results: using half of the CoW gave a 62\,\% WSS error in one of five cases \citep{Yang2024CoW}, and a steady simulation with the average flow gave WSS close to the pulsatile one \citep{Li2022}, although patient-specific conditions change results more \citep{Li2022,Yang2023visc}. Blood is shear-thinning: its apparent viscosity increases at lower shear rates, which can occur in slow or recirculating regions of an aneurysm sac. A Newtonian constant-viscosity model can therefore predict a different local velocity field and WSS distribution from a shear-dependent model. Aneurysm CFD comparisons report differences particularly in low-shear regions, although their magnitude varies between cases \citep{Lyu2025,Boniforti2024}. Because this project compares local WSS and flow patterns, we use the Carreau model to represent this shear dependence \citep{Yang2023visc,Boniforti2024}. Given the lack of consensus in recent literature on how WSS should be evaluated, and the absence of a validated threshold for aneurysm prediction, we use the same main simulation settings across models and focus on relative comparisons between regions. We interpret WSS together with local speed and flow paths rather than as a stand-alone sign.
+
+\section{Objectives}
+\textbf{Main objective.} To compare steady haemodynamics at five selected Circle of Willis (CoW) sites across aneurysm-bearing models, their virtual-removal reconstructions and healthy controls, and explore how the observed flow patterns relate to aneurysm location.
+
+\textbf{Specific objectives.}
+\begin{itemize}
+  \item Prepare six vascular models from four anatomies: two healthy controls and two aneurysm cases, each represented with and without its aneurysm.
+  \item Run steady CFD simulations using the same main settings across all six models.
+  \item Evaluate wall shear stress (WSS), local velocity and flow paths at the left and right ICA ends, the left and right MCA bifurcations, and the basilar tip.
+  \item Compare each aneurysm model with its virtual-removal reconstruction and with the corresponding sites in the healthy controls, describing associations without inferring causation.
+\end{itemize}
+
+\section{Methods}
+\subsection{Models and geometry}
+In this study, we used six models from four anatomies (Table~\ref{tab:models}). Both healthy models were segmented from IXI MRA data \citep{IXI}: H1 is a healthy 67-year-old, and H2 is a healthy 58-year-old. The diseased geometries are cases AN208 (ICA region) and AN213 (MCA bifurcation) from the IntrA dataset \citep{Yang2020intra}. Because the healthy controls (IXI) and aneurysm cases (IntrA) come from different datasets, direct patient-to-control comparisons are limited. Each patient anatomy was simulated with its aneurysm (A) and after virtual removal (R). Together with H1 and H2, these pairs give six steady simulations: two controls and two within-anatomy A/R comparisons. We modelled the connected vessels visible in each scan, using the left and right ICA and basilar artery as the three inlets. The remaining distal ends present in each geometry were pressure outlets; their number depended on which branches could be segmented. Branches absent or too small in a scan were not added. Figure~\ref{fig:workflow} shows the whole workflow.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{The six models and simulation status on 22/11/2026.}
+\label{tab:models}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Model & Description & Status \\
+\midrule
+H1 & healthy volunteer, IXI 072 & simulated \\
+H2 & healthy volunteer, IXI, 58 y & simulated \\
+D1\_A / D1\_R & AN208: aneurysm / removed & simulated \\
+D2\_A / D2\_R & AN213: aneurysm / removed & simulated \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=0.22cm,
+  box/.style={draw,rounded corners=2pt,align=center,font=\scriptsize,minimum height=0.62cm,text width=4.4cm,inner sep=2pt,fill=blue!6},
+  arr/.style={-{Stealth[length=1.6mm]},thick}]
+  \node[box] (a) {Prepare surfaces (segmentation / IntrA)};
+  \node[box,below=of a,fill=orange!12] (b) {Remove aneurysms (two models)};
+  \node[box,below=of b] (c) {Volume mesh (Fluent Meshing)};
+  \node[box,below=of c] (d) {CFD in Fluent (steady, Carreau)};
+  \node[box,below=of d] (e) {Measure WSS, $p$, $v$, geometry};
+  \node[box,below=of e,fill=green!10] (f) {Compare regions and models};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\x)--(\y);
+\end{tikzpicture}
+\caption{Overview of the workflow. Healthy models skip the aneurysm-removal step.}
+\label{fig:workflow}
+\end{figure}
+
+Surfaces were prepared in Meshmixer and with Python scripts: holes were closed, thin branches and vertebral arteries were removed, distal branches were cropped, and flat inlet/outlet cuts with short extensions were made. Surfaces were remeshed at 0.4~mm, placed in a common reference frame and assigned consistent boundary names (Fig.~\ref{fig:models}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig3_processed_surfaces.png}
+\caption{Processed surfaces of AN208 (top) and AN213 (bottom) in three views. Green markers are inlets, yellow markers outlets.}
+\label{fig:models}
+\end{figure}
+
+\subsection{Virtual aneurysm removal}
+In both diseased models, the aneurysm was removed and the vessel wall rebuilt (Fig.~\ref{fig:removal}). The removal region was defined using the expert aneurysm labels in IntrA. We generated a smooth patch with a script and manually refined areas that needed improvement in Meshmixer. These models estimate the artery before aneurysm formation, but cannot recover its true historical shape because the vessel may have changed as the aneurysm developed \citep{Csippa2025}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig4_aneurysm_removal.png}
+\caption{Aneurysm geometries (red) and the reconstructed versions without the aneurysm (blue). Red circles mark the aneurysm and reconstruction regions for easier comparison.}
+\label{fig:removal}
+\end{figure}
+
+\subsection{Meshing and CFD}
+The six volume meshes were generated in ANSYS Fluent Meshing 2026 R1 (student licence), with three thin prism layers next to the vessel wall. We chose this method after tests on D1\_A: Gmsh could not mesh the prepared surface, TetGen rejected its self-intersections, and fTetWild altered the surface. Fluent Meshing could generate the volume mesh and the near-wall layers needed for WSS. The versions used for the unsuccessful trial tools were not recorded. Mesh quality was checked before each run.
+
+For the CFD analysis, we used ANSYS Fluent 2026 R1 (student licence) with a pressure-based, steady and laminar solver. The six runs were steady-state calculations: the solver iterated to convergence, so there was no physical time step or number of cardiac cycles. Convergence was checked using residuals below $10^{-5}$ and mass imbalance below 0.1\%. Vessel walls were treated as rigid, with no slip (the fluid velocity is zero at the wall). Blood was modelled as a non-Newtonian fluid using the Carreau model to define its viscosity,
+\begin{equation}
+\mu(\dot\gamma)=\mu_\infty+(\mu_0-\mu_\infty)\,[1+(\lambda\dot\gamma)^2]^{(n-1)/2},
+\end{equation}
+where $\dot\gamma$ is the shear rate, $\mu_0=0.056$~Pa\,s, $\mu_\infty=0.0035$~Pa\,s, $\lambda=3.313$~s, $n=0.3568$ \citep{Boniforti2024}.
+
+\subsection{Boundary conditions}
+The same boundary-condition setup was applied to all six models: velocity inlets at the left and right ICAs and the basilar artery, and 0~Pa gauge-pressure outlets at distal branch ends. The number and location of outlets depended on the branches present in each geometry.
+
+\textbf{Inlets.} The two internal carotid arteries and the basilar artery receive a total steady inflow of 9.9~mL/s, the mean total cerebral inflow measured in healthy subjects with 4D flow MRI \citep{Vikstrom2024}, distributed in proportion to inlet area so that all three have the same mean velocity, approximately 0.24--0.25~m/s. This value is calculated by dividing the total flow rate by the sum of the measured areas of the three inlet faces, $\bar U = Q_\mathrm{total}/\sum_{k=1}^{3} A_{\mathrm{inlet},k}$. At each inlet, the prescribed velocity is parabolic and normalized to preserve its assigned flow rate. For a circular section, this is $u(r)=2\bar U[1-(r/R)^2]$, where $\bar U=Q/A$ and $R$ is the radius. The implemented profiles use distance to the rim and are normalized over each actual inlet face; the ideal circular parabola is therefore an approximation for non-circular sections. It is also a Newtonian fully developed profile used here with the Carreau model for the blood properties, so the shape is a modelling approximation, while flow rate is held constant across models. Figure~\ref{fig:profiles} shows the assigned face velocities in the four patient geometries and the ideal parabola.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig5a_inlet_profiles_D1.png}\\[1pt]
+\includegraphics[width=0.92\columnwidth]{figures/fig5b_inlet_profiles_D2.png}
+\caption{Parabolic inlet velocity profiles assigned to the four patient models. Dots show one value per inlet face; the solid curve is the ideal circular Poiseuille profile and the dotted line shows the uniform profile used in earlier rounds. Healthy-model profiles are not shown.}
+\label{fig:profiles}
+\end{figure}
+
+\textbf{Outlets and walls.} All distal outlets are pressure outlets at 0~Pa gauge, consistent with common cerebral CFD setups \citep{Guo2023,Yang2024CoW,Yang2023visc}. Vessel walls are rigid with no slip. The runs are steady, so they do not represent pulsatile inflow or wall motion. These shared conditions support relative comparisons but do not reproduce each patient's measured physiology (Table~\ref{tab:settings}).
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Simulation settings used in all six models.}
+\label{tab:settings}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Setting & Choice \\
+\midrule
+Flow & steady, laminar \\
+Vessel walls & rigid, no slip \\
+Blood model & Carreau, $\rho=1060$~kg/m$^3$ \citep{Boniforti2024} \\
+Inflow & 9.9~mL/s, area-split parabolic profile \citep{Vikstrom2024} \\
+Outlets & 0~Pa gauge \citep{Guo2023,Yang2024CoW,Yang2023visc} \\
+Mesh size & up to 500\,000 cells per model \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{Analysis and comparison}
+We compared mean apex WSS, relative WSS, jet speed, flow division and flow paths at five selected sites: the left and right ICA ends, the left and right MCA bifurcations, and the basilar tip. In each diseased case, we compared the aneurysm and virtual-removal models and, where the corresponding site was present, the healthy controls. Because absolute values depend on each model's geometry and inflow, each site was also ranked among the five bifurcations of its own model (1 = highest), so that sites are compared within a model rather than across models. Direct patient-specific WSS validation is difficult in clinical settings, and experimental validation is limited; accordingly, no clinical WSS threshold has been established \citep{Yang2024CoW,Yang2023visc}. We interpret WSS alongside local speed and flow paths rather than on its own. Pressure and geometry were also reviewed but are not emphasized; the results focus on flow and trajectories. To see which inlet feeds each aneurysm, streamlines seeded at the three inlets (weighted by the local inflow) were traced through each steady velocity field, and the paths crossing the parent-artery segment next to each aneurysm neck were identified. With only four anatomies, the comparisons describe patterns in this small sample and do not estimate the probability of aneurysm formation.
+
+\subsection{Results and limitations}
+
+All six simulations reached a stable solution after 80--165 iterations. Mesh size ranged from about 247,000 to 433,000 cells. Some cells in the patient meshes were poorly shaped, so the local values, especially WSS, should be treated with care. Figure~\ref{fig:wss} shows WSS across the CoW and marks the sites measured below.
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{Preliminary WSS and speed at the selected sites.}
+\label{tab:site_results}
+\resizebox{0.96\columnwidth}{!}{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Site & Mean apex WSS (Pa) & Relative WSS & Jet speed (m/s)\\
+\midrule
+D1\_A, left ICA end & 10.4 & 0.64 & 0.30\\
+D1\_R, left ICA end & 10.2 & 0.60 & 0.27\\
+H1, left ICA end & 9.8 & 0.97 & 0.45\\
+H2, left ICA end & 5.3 & 1.13 & 0.11\\
+D2\_A, right MCA split & 8.2 & 1.04 & 0.71\\
+D2\_R, right MCA split & 9.2 & 1.12 & 0.69\\
+H1, right MCA split & 15.8 & 1.10 & 0.71\\
+H2, right MCA split & 11.1 & 2.61 & 0.61\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig6_wss_maps.png}
+\caption{Whole-CoW WSS maps on a shared 0--16~Pa scale. Red circles mark the aneurysm locations in D1 and D2.}
+\label{fig:wss}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig7_streamlines_all.png}
+\caption{Three-dimensional velocity streamlines for D1\_A, D1\_R, D2\_A, D2\_R, H1 and H2. One shared colour scale shows velocity magnitude from 0 to 0.8~m/s. These are the converged steady-state solutions, not a particular point in the cardiac cycle.}
+\label{fig:flow}
+\end{figure*}
+
+At the right MCA split, D2 has high WSS and speed. H1 and H2 also have high values at this site, so these measurements alone do not distinguish the aneurysm model from the healthy models. Within each model, the right MCA split ranks first of the five bifurcations for mean WSS and apex speed in D2 with and without the aneurysm, and also in both healthy controls (Fig.~\ref{fig:wss3d}). The left ICA end behaves differently: within D1 it ranks fourth of five for mean WSS and last for relative WSS, and it ranks similarly low in H1 and H2, so it is not a local WSS maximum in any model. A larger share of the inflow passes through this site in D1 (46--49\%) than in the controls (20--24\%). The different vessel shapes and branches may help explain this.
+
+After virtual aneurysm removal, WSS changes in opposite directions: it falls slightly in D1 (10.4 to 10.2~Pa) and rises in D2 (8.2 to 9.2~Pa). Speed falls slightly in both models, from 0.30 to 0.27~m/s in D1 and from 0.71 to 0.69~m/s in D2. The effect is therefore different in the two anatomies, but the WSS and speed ranks of each site within its model do not change. In the three-dimensional views (Fig.~\ref{fig:wss3d}) the sacs themselves are low-WSS, while the parent artery next to them carries the higher values. Figure~\ref{fig:flow} compares the converged steady flow patterns across all six models; it does not show a particular cardiac phase. Figures~\ref{fig:wss} and~\ref{fig:flow} are complementary views of these solutions: one maps WSS on the vessel wall and the other shows the three-dimensional velocity paths. Together they help relate the wall patterns to the flow through each region, although this is a qualitative comparison rather than a point-by-point correlation.
+
+Figure~\ref{fig:flowpaths} shows where the flow reaching each site comes from. In the patient models, most paths enter from the ICA on the same side. Black paths mark the vessel segment next to the aneurysm neck, the same stretch of parent artery in the model with and without the aneurysm. The colours identify the inlet. All black paths come from a single inlet, and in both patients it is the largest inflow branch of the model (Fig.~\ref{fig:neck}): in D1 the left ICA carries 52\% of the total inflow (right ICA 40\%, basilar 7\%), and 14--16\% of its flow crosses the neck segment; in D2 the right ICA carries 43\% (left ICA 34\%, basilar 24\%), and 43--50\% of its flow crosses it. Because the inflow is split by inlet area, the largest branch is also the widest inlet in our setup.
+
+Figure~\ref{fig:sacflow} gives a closer three-dimensional view of the velocity streamlines in the aneurysm and virtual-removal models. In the removal models, the sac is absent and the flow follows the reconstructed vessel. The panels use the same streamline representation and shared 0--0.6~m/s colour scale; these steady-flow results do not show the sac filling and emptying during a heartbeat. These results are preliminary because we studied only two patient anatomies and two healthy controls. The healthy and patient models also come from different image sources. In addition, the simulations use fixed vessel walls, steady flow and outlets set to 0~Pa. Some cells in the patient meshes are poorly shaped, and we have not tested mesh independence. For these reasons, we cannot conclude that flow caused the aneurysms or define a clinical WSS threshold. We can describe only the patterns seen in these models.
+
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\columnwidth]{figures/fig8_flow_paths.png}
+\caption{Trajectories to each site coloured by inlet origin; black paths cross the parent-artery segment next to the aneurysm neck.}
+\label{fig:flowpaths}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig9_sac_streamlines.png}
+\caption{Three-dimensional velocity streamlines in the D1 and D2 aneurysm and virtual-removal models. A single shared colour scale shows velocity magnitude from 0 to 0.6~m/s.}
+\label{fig:sacflow}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig10_wss3d_sites.png}\\[2pt]
+\includegraphics[width=0.94\textwidth]{figures/fig11_site_ranks.png}
+\caption{Top: wall shear stress on the three-dimensional vessel wall at the two aneurysm sites, on one shared 0--16~Pa scale (upper row: right MCA split, healthy controls at the split and D2 around its aneurysm; lower row: left ICA, healthy controls at the ICA end and D1 around its aneurysm; each model with and without the aneurysm is seen from the same viewpoint). Bottom: rank of each site among the five bifurcations of its own model (1 = highest, 5 = lowest) for geometry and flow variables; left block: left ICA end, right block: right MCA split.}
+\label{fig:wss3d}
+\end{figure*}
+
+
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig12_neck_inflow.png}
+\caption{Share of the total inflow carried by each inlet. The black-outlined bar is the inlet from which all paths crossing the aneurysm neck segment come (black paths in Fig.~\ref{fig:flowpaths}); the number above it is the share of that inlet's flow that crosses the segment.}
+\label{fig:neck}
+\end{figure}
+
+\section{Conclusion}
+Taken together, the models suggest that local anatomy and bifurcation location shape the haemodynamic patterns more consistently than the presence of an aneurysm alone. The high-shear, fast-jet pattern at the right MCA bifurcation in D2 was also seen at the same location in the healthy controls, so it cannot be treated as an aneurysm-specific signature. The left ICA end in D1 was not a local WSS maximum within its model, and this was also true in the healthy controls. In both patients, the flow crossing the aneurysm neck came from a single ICA, the largest inflow branch of the model. Virtual removal also produced different changes across the patient models, giving no single consistent haemodynamic response.
+
+These findings support CFD as a way to examine local flow and compare regions, but not as a standalone method to predict aneurysm formation or establish a clinical WSS threshold. The limited number of anatomies, differences in image sources, steady flow, rigid walls, simplified outlets and lack of mesh-independence assessment mean that the results should be treated as exploratory. Further work with a broader set of anatomies, patient-specific outlet conditions, pulsatile flow and mesh-independence testing is needed to determine whether these patterns hold more generally.
+
+\FloatBarrier
+\bibliography{references}
+
+\end{document}

@@ -220,3 +220,10 @@ Aneurysm region = wall within 6 mm of the aneurysm centre (includes the dome in 
 - **Origin:** all of it comes from the same-side ICA.
 - **Into the sac:** 47 % of the D2 site flux enters the sac; 3 % at D1.
 - **D1 sac location:** the sac centroid is 11 mm from the left ICA end point (docs/05 limitations).
+
+## 27/11/2026 - which inlet feeds the aneurysm neck (analysis only, nothing solved)
+- `tools/postproc/final_presentation_figures.py` uses the inlet-seeded paths of 17/11 (`streamlines_<M>.npz`, neck region = R-mesh nodes within 1.5 mm of the sac).
+- **Origin:** in all four patient models every path crossing the neck segment comes from one inlet. D1_A/D1_R: left ICA, carrying 52.4 / 52.9 % of the total inflow; 13.9 / 15.6 % of its flow crosses the neck. D2_A/D2_R: right ICA, 42.6 / 42.8 %; 43.2 / 50.2 %.
+- **Neck flux** as a share of the total inflow: D1 7.3 / 8.3 %, D2 18.4 / 21.4 %.
+- Output: `results/comparison/final_presentation/neck_inflow.json`.
+- 3D wall-WSS views at the two sites: `tools/postproc/pv_site_wss.py` -> `results/comparison/flow/site_wss/`.
