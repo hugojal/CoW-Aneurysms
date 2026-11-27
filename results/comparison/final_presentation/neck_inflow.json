@@ -1,0 +1,92 @@
+{
+ "D1_A": {
+  "inflow_share": {
+   "BA": 0.0734726723870071,
+   "ICA_R": 0.40243451620390247,
+   "ICA_L": 0.5240928114090904
+  },
+  "neck_flux_share_of_total": 0.07299356953118138,
+  "neck_origin": {
+   "BA": 0.0,
+   "ICA_R": 0.0,
+   "ICA_L": 1.0
+  },
+  "inlet_flow_through_neck": {
+   "BA": 0.0,
+   "ICA_R": 0.0,
+   "ICA_L": 0.1392760364999643
+  },
+  "feeding_inlet": "ICA_L"
+ },
+ "D1_R": {
+  "inflow_share": {
+   "BA": 0.07262439005386867,
+   "ICA_R": 0.39798540100829927,
+   "ICA_L": 0.5293902089378322
+  },
+  "neck_flux_share_of_total": 0.08269100438017495,
+  "neck_origin": {
+   "BA": 0.0,
+   "ICA_R": 0.0,
+   "ICA_L": 1.0
+  },
+  "inlet_flow_through_neck": {
+   "BA": 0.0,
+   "ICA_R": 0.0,
+   "ICA_L": 0.1562004793138998
+  },
+  "feeding_inlet": "ICA_L"
+ },
+ "D2_A": {
+  "inflow_share": {
+   "ICA_R": 0.42626735662344456,
+   "ICA_L": 0.33564608037330607,
+   "BA": 0.23808656300324935
+  },
+  "neck_flux_share_of_total": 0.18435342404704688,
+  "neck_origin": {
+   "ICA_R": 1.0,
+   "ICA_L": 0.0,
+   "BA": 0.0
+  },
+  "inlet_flow_through_neck": {
+   "ICA_R": 0.4324830911457777,
+   "ICA_L": 0.0,
+   "BA": 0.0
+  },
+  "feeding_inlet": "ICA_R"
+ },
+ "D2_R": {
+  "inflow_share": {
+   "ICA_R": 0.42757224237918884,
+   "ICA_L": 0.3349601509693974,
+   "BA": 0.23746760665141384
+  },
+  "neck_flux_share_of_total": 0.21446136964635665,
+  "neck_origin": {
+   "ICA_R": 1.0,
+   "ICA_L": 0.0,
+   "BA": 0.0
+  },
+  "inlet_flow_through_neck": {
+   "ICA_R": 0.5015792616775234,
+   "ICA_L": 0.0,
+   "BA": 0.0
+  },
+  "feeding_inlet": "ICA_R"
+ },
+ "H1": {
+  "inflow_share": {
+   "BA": 0.33535204249495343,
+   "ICA_L": 0.33203187796562295,
+   "ICA_R": 0.3326160795394236
+  }
+ },
+ "H2": {
+  "inflow_share": {
+   "BA": 0.18608112491641882,
+   "ICA_L": 0.35388784222800557,
+   "ICA_R": 0.4600310328555756
+  }
+ }
+}
