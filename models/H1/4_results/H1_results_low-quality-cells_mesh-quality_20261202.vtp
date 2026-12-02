@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<VTKFile type="PolyData" version="0.1" byte_order="LittleEndian" header_type="UInt32" compressor="vtkZLibDataCompressor">
+  <PolyData>
+    <Piece NumberOfPoints="13" NumberOfVerts="13" NumberOfLines="0" NumberOfStrips="0" NumberOfPolys="0">
+      <PointData Scalars="fluent_cell_id">
+        <DataArray type="Int64" Name="fluent_cell_id" format="binary" RangeMin="16355" RangeMax="373248">
+          AQAAAACAAABoAAAAPAAAAA==eF57bM8ABtejIPSmJAh9twZCP6iH0EynIPTRHxC61YIRTCeshNBeVUxgWvcMhNaoYIYo3MQKpgAwwA2M
+        </DataArray>
+        <DataArray type="Int16" Name="fluent_cell_type" format="binary" RangeMin="2" RangeMax="2">
+          AQAAAACAAAAaAAAADAAAAA==eF5jYmDCAQEBhgAb
+        </DataArray>
+        <DataArray type="Float64" Name="wall_distance_mm" format="binary" RangeMin="0.13512153360770462" RangeMax="0.29157328808023714">
+          AQAAAACAAABoAAAAcwAAAA==eF4BaACX/9ao74kZT8Q/QZ0QnkrKzD/1dQ42jqHFPyw9fD2ORdI/NeNb64SbxT+JRiwCI6nSP1e9U2oex8M/GZ3tEp99xT8Vca/c9KvFPzS63rzPacg/IxZlnjpAyT+5xF+XugzDP2RM6pOpS8E/PAkycQ==
+        </DataArray>
+        <DataArray type="UInt8" Name="orthogonal_quality_below_0_15" format="binary" RangeMin="1" RangeMax="1">
+          AQAAAACAAAANAAAACwAAAA==eF5jZEQCAABoAA4=
+        </DataArray>
+        <DataArray type="UInt8" Name="skewness_above_0_85" format="binary" RangeMin="1" RangeMax="1">
+          AQAAAACAAAANAAAACwAAAA==eF5jZEQCAABoAA4=
+        </DataArray>
+        <DataArray type="UInt8" Name="in_any_wss_region" format="binary" RangeMin="0" RangeMax="1">
+          AQAAAACAAAANAAAACwAAAA==eF5jZEACAAAaAAI=
+        </DataArray>
+      </PointData>
+      <CellData>
+      </CellData>
+      <Points>
+        <DataArray type="Float64" Name="Points" NumberOfComponents="3" format="binary" RangeMin="0.00688656129821055" RangeMax="0.04827076324512799">
+          AQAAAACAAAA4AQAAQwEAAA==eF4BOAHH/pOm/9Ddl4o/fNtsZQjQbb+KbkY3OX5QP42TEG6Sk32/TM3cEZZGQL9wUu9ivcV5v36LrPlCYXe/HxeiGLU4NT9H1XoX/Kt6vw6Wm0ssdH2/zrxY8PawOr/w3klp1NJ5v0jk5yzyT32/RVIigx9eQL/mVKByzRR6vzegi5rDhne/gmTtLebxMj9QBS0GSBZ6v1TjNvH/Kai/oAe3wbOSg7/TCbN6b49rv9oHpq2ZdXe/F7D6+lziMD8QyJmOb5l6v5Psl6WXmH2/XPYBxhgIP7+BBz5r2k96v0tKUlRdY2u/7zBFHWdxeD9c7XqjnNZKvzTcuQb01Gu/X6HGUaBReD/yv1obVwpKv2rr6v5rNGy/ik82MFhoeD9/bQ9+S1xMv4BZg0zVwmu/Gt+0+x6IeD/nmi8GkShNvyzjnfs=
+          <InformationKey name="L2_NORM_RANGE" location="vtkDataArray" length="2">
+            <Value index="0">
+              0.0068865612982
+            </Value>
+            <Value index="1">
+              0.048270763245
+            </Value>
+          </InformationKey>
+        </DataArray>
+      </Points>
+      <Verts>
+        <DataArray type="Int64" IdType="1" Name="connectivity" format="binary" RangeMin="0" RangeMax="12">
+          AQAAAACAAABoAAAAJQAAAA==eF4txbcBACAMAKDY6//3OggLEV9ydnF1c/fw9PL28fUDC8gATw==
+        </DataArray>
+        <DataArray type="Int64" Name="offsets" format="binary" RangeMin="1" RangeMax="13">
+          AQAAAACAAABoAAAAJQAAAA==eF4txacBACAAACD39v93DUIhhi85u7i6uXt4enn7+PoBDqAAXA==
+        </DataArray>
+      </Verts>
+      <Lines>
+        <DataArray type="Int64" Name="connectivity" format="binary" RangeMin="1e+299" RangeMax="-1e+299">
+          AAAAAACAAAAAAAAA
+        </DataArray>
+        <DataArray type="Int64" Name="offsets" format="binary" RangeMin="1e+299" RangeMax="-1e+299">
+          AAAAAACAAAAAAAAA
+        </DataArray>
+      </Lines>
+      <Strips>
+        <DataArray type="Int64" Name="connectivity" format="binary" RangeMin="1e+299" RangeMax="-1e+299">
+          AAAAAACAAAAAAAAA
+        </DataArray>
+        <DataArray type="Int64" Name="offsets" format="binary" RangeMin="1e+299" RangeMax="-1e+299">
+          AAAAAACAAAAAAAAA
+        </DataArray>
+      </Strips>
+      <Polys>
+        <DataArray type="Int64" Name="connectivity" format="binary" RangeMin="1e+299" RangeMax="-1e+299">
+          AAAAAACAAAAAAAAA
+        </DataArray>
+        <DataArray type="Int64" Name="offsets" format="binary" RangeMin="1e+299" RangeMax="-1e+299">
+          AAAAAACAAAAAAAAA
+        </DataArray>
+      </Polys>
+    </Piece>
+  </PolyData>
+</VTKFile>
