@@ -1,6 +1,6 @@
 # D2_R
 
-**02/12/2026 stricter quality follow-up.** The 448,317-cell mesh reached minimum orthogonal quality 0.152801 and maximum volume-cell skewness 0.847199. [Meshing settings](2_volume-mesh/NOTES.md)
+**02/12/2026 stricter quality follow-up.** The 448,317-cell mesh reached minimum orthogonal quality 0.152801 and maximum volume-cell skewness 0.847199. [Meshing settings](2_volume-mesh/NOTES.md) · [Converged Fluent run](3_fluent-setup/D2_R_fluent-setup_summary_prism-repair_20261202.json)
 
 **02/12/2026 mesh quality rerun.** The new mesh has 448,317 volume cells, minimum orthogonal quality 0.120005 and maximum volume-cell skewness 0.879995. Fluent converged in 99 iterations. [Meshing settings and artifact](2_volume-mesh/NOTES.md) · [Run summary](3_fluent-setup/D2_R_fluent-setup_summary_mesh-quality_20261202.json)
 

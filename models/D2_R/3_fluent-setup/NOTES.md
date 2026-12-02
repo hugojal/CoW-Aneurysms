@@ -1,5 +1,11 @@
 # D2_R Fluent rerun — 02/12/2026
 
+## 02/12/2026 stricter quality follow-up
+
+The 448,317-cell mesh passed the Fluent mesh check and converged in **97 iterations** with the same steady Carreau setup. The final continuity residual was 9.1139e-06 and the mass imbalance was 0.00002264%. [Run summary](D2_R_fluent-setup_summary_prism-repair_20261202.json)
+
+## First quality rerun
+
 Fluent 2026 R1 solved the [refined volume mesh](../2_volume-mesh/NOTES.md) directly. The round-4 parabolic inflow, steady Carreau model and 0 Pa outlets were used. The solver mesh check passed on 448,317 cells. It converged in **99 iterations**, with a final continuity residual of 9.2733 × 10⁻⁶ and mass imbalance of 0.00000741%. Area-weighted mean wall shear stress was 4.244 Pa and mean wall static pressure was 507.3 Pa. [Run summary](D2_R_fluent-setup_summary_mesh-quality_20261202.json)
 
 ## Round-4 reference — 01/11/2026
