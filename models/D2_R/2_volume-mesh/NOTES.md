@@ -1,5 +1,9 @@
 # D2_R volume mesh
 
+## 02/12/2026 stricter quality follow-up
+
+`D2_R_volume-mesh_fluent-meshing-3layers_prism-repair_20261202.msh.h5` uses the same zoned STL. Fluent Meshing 2026 R1 used `--layers 3 --curv 24 --first 0.04 --rate 1.2 --min 0.43 --max 0.95 --stairstep-exposed-quads --improve-oq 0.16 --report-quality`. It retained **448,317 cells** and reached minimum orthogonal quality **0.152801** and maximum volume-cell skewness **0.847199**.
+
 ## 02/12/2026 mesh quality rerun
 
 `D2_R_volume-mesh_fluent-meshing-3layers_mesh-quality_20261202.msh.h5` uses the round-4 zoned STL. Fluent Meshing 2026 R1 used `--layers 3 --min 0.43 --max 0.95 --curv 24 --first 0.04 --stairstep-exposed-quads --improve-oq 0.12 --report-quality`. Prism growth was 1.2 and tetrahedral growth was 1.3. The mesh contains **448,317 cells**, with minimum orthogonal quality **0.12000516**, maximum volume-cell skewness **0.87999484** and maximum Fluent aspect ratio **63.40408**. The 0.39 mm trial passed the cell-shape criteria but had 515,315 cells.
