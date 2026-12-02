@@ -53,3 +53,5 @@ These three trials used uniform three-layer prisms with a 0.04 mm first height a
 Enabling stair-stepping on exposed prism quadrilaterals removed the need for transition pyramids at those exposed faces. A 0.39 mm minimum surface size passed the cell-shape limits for D1_A, D2_A and D2_R. Those candidates had 502,029, 535,929 and 515,315 cells, respectively, so their surface sizing was adjusted again to meet the cell-count limit. [Fluent volume meshing options](https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/flu_ug/tgd_user_workflow_guided_tasks_vol_mesh_gen.html)
 
 The final report's round-4 flow figures refer to the round-4 solutions. The quality checks above concern the new meshes. A mesh-independence assessment requires a separate refinement series on the same anatomy and a comparison of the selected local flow and WSS metrics.
+
+The [D1_R follow-up](16-d1-r-mesh-quality-sensitivity-20261202.md) records the stricter prism-transition repair and the fixed-region WSS comparison.

@@ -15,6 +15,10 @@ What was meshed and simulated, which runs are valid, and every problem found on 
 
 ## Incidents
 
+### I-23 (02/12/2026): D1_R prism-transition quality and local WSS sensitivity
+
+D1_R was remeshed on the same zoned geometry with stair-stepped prism transitions. The 442,503-cell mesh had no cells below 0.15 orthogonal quality or above 0.85 skewness and converged in 103 Fluent iterations. The [D1_R sensitivity record](16-d1-r-mesh-quality-sensitivity-20261202.md) links the flagged-cell map and fixed-region WSS comparison.
+
 ### I-22 (02/12/2026): mesh quality repair and Fluent reruns
 
 All six models were remeshed on the round-4 zoned geometries. A separate cap on tetrahedral cell length brought H1 and H2 near 480,000 cells. Stair-stepping exposed prism quadrilaterals removed poor transition elements in D1_A, D2_A and D2_R. The six refined meshes passed the limits of 500,000 cells, minimum orthogonal quality above 0.1 and maximum volume-cell skewness below 0.9. All six reruns converged in Fluent 2026 R1. See the [rerun record](15-mesh-quality-rerun-20261202.md) for settings, baseline and rerun measurements, and solver evidence.
