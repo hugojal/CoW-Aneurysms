@@ -1,4 +1,8 @@
-# H2 volume mesh — current: `H2_volume-mesh_fluent-meshing-3layers_sca-removed_20261114.msh.h5`
+# H2 volume mesh
+
+**02/12/2026 mesh quality rerun.** The same zoned STL and right MCA outlets were used for `H2_volume-mesh_fluent-meshing-3layers_mesh-quality_20261202.msh.h5`. Fluent Meshing 2026 R1 used `--layers 3 --min 0.25 --max 0.70 --volume-max 0.48 --growth 1.2 --curv 24 --first 0.04 --improve-oq 0.12 --report-quality`. Prism growth was 1.2. The mesh contains **479,885 cells**, with minimum orthogonal quality **0.12212775**, maximum volume-cell skewness **0.87787225**, and maximum Fluent aspect ratio **27.47211**. The baseline for this comparison is the right-MCA-split mesh of 16/11/2026 (262,502 cells), documented in [simulation incident I-21](../../../docs/10-simulation-log.md#i-21-16112026-the-right-mca-split-restored-in-h1-and-h2).
+
+## Earlier meshes
 
 **14/11/2026 (later)**, from `../1_surface/H2_surface-remesh_sca-removed_20261114.stl`, same chain:
 - Caps within 0.1-1.8 % of the JSON.
