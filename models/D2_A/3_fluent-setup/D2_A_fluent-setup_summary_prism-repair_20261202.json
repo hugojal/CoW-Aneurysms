@@ -1,0 +1,48 @@
+{
+  "model": "D2_A",
+  "case": "D2_A_fluent-setup_steady-carreau_prism-repair_20261202.cas.h5",
+  "transcript": "D2_A_fluent-setup_transcript_prism-repair_20261202.txt",
+  "cells_solved": 466044,
+  "mesh_check_passed": true,
+  "minimum_cell_volume_m3": 5.418632e-14,
+  "fluid_volume_ml": 4.7508859999999995,
+  "iterations": 99,
+  "final_residuals": {
+    "continuity": 9.2573e-06,
+    "x_velocity": 3.1237e-08,
+    "y_velocity": 2.6351e-08,
+    "z_velocity": 2.7223e-08
+  },
+  "inflow_ml_s": 9.90000830188679,
+  "mass_flow_kg_s": {
+    "inlet_ba": 0.0024466183,
+    "inlet_ica_l": 0.0036195344,
+    "inlet_ica_r": 0.0044278561,
+    "outlet_aca_1": -0.0010510472,
+    "outlet_aca_2": -0.0011839298,
+    "outlet_mca_l_1": -0.0010526113,
+    "outlet_mca_l_2": -0.00082616586,
+    "outlet_mca_l_3": -0.00058301242,
+    "outlet_mca_r_1": -0.0012091756,
+    "outlet_mca_r_2": -0.0017176569,
+    "outlet_pca_l_1": -0.0014685739,
+    "outlet_pca_l_2": -0.00023294122,
+    "outlet_pca_r_1": -0.0011688945
+  },
+  "net_mass_imbalance_kg_s": -6.2224964e-11,
+  "mass_imbalance_pct": 5.929570404019483e-07,
+  "wall_shear_stress_pa": {
+    "area_avg": 4.2222212,
+    "facet_max": 66.366684
+  },
+  "wall_static_pressure_pa": {
+    "area_avg": 505.93278,
+    "facet_max": 995.73193
+  },
+  "mesh_quality": {
+    "min_orthogonal_quality": 0.157267,
+    "max_aspect_ratio": 83.0536,
+    "max_cell_skewness": 0.8427326538667469,
+    "skewness_source": "Fluent Meshing volume-cell limits"
+  }
+}
