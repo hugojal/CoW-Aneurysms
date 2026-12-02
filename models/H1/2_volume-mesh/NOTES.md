@@ -1,5 +1,9 @@
 # H1 volume mesh
 
+## 02/12/2026 stricter quality follow-up
+
+`H1_volume-mesh_fluent-meshing-3layers_prism-repair_20261202.msh.h5` uses the same zoned STL. Fluent Meshing 2026 R1 used `--layers 3 --curv 24 --first 0.04 --rate 1.2 --min 0.25 --max 0.65 --volume-max 0.40 --growth 1.2 --improve-oq 0.16 --report-quality`. It retained **485,142 cells** and reached minimum orthogonal quality **0.160436** and maximum volume-cell skewness **0.839564**.
+
 **02/12/2026 mesh quality rerun.** The same zoned STL and right MCA outlets were used for `H1_volume-mesh_fluent-meshing-3layers_mesh-quality_20261202.msh.h5`. Fluent Meshing 2026 R1 used `--layers 3 --min 0.25 --max 0.65 --volume-max 0.40 --growth 1.2 --curv 24 --first 0.04 --improve-oq 0.12 --report-quality`. Prism growth was 1.2. The mesh contains **485,142 cells**, with minimum orthogonal quality **0.12853347**, maximum volume-cell skewness **0.87146653**, and maximum Fluent aspect ratio **29.64825**. The first refinement trial changed the 0.30 mm surface minimum to 0.25 mm alone and produced 254,308 cells, so the accepted refinement also capped the volume cell length.
 
 **16/11/2026 (round-4 reference): right MCA split restored.** Same chain on the new surface, with a smaller minimum size (`watertight_mesh.py --layers 3 --min 0.3 --max 1.2 --curv 24 --first 0.04`) because the second right M2 outlet is only 0.98 mm wide: 247,266 cells, minimum orthogonal quality 0.110, maximum aspect ratio 37.5, tetrahedra. The notes below are of the 16/11 mesh without the right split (superseded, in `archive/superseded/H1/2_volume-mesh/`).
