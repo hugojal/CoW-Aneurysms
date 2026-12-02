@@ -1,6 +1,6 @@
 # H2 — healthy model, 58-year-old MRA
 
-**02/12/2026 mesh quality rerun.** The refined model has 479,885 volume cells, minimum orthogonal quality 0.122128 and maximum volume-cell skewness 0.877872. [Meshing settings and artifact](2_volume-mesh/NOTES.md)
+**02/12/2026 mesh quality rerun.** The refined model has 479,885 volume cells, minimum orthogonal quality 0.122128 and maximum volume-cell skewness 0.877872. Fluent converged in 132 iterations. [Meshing settings and artifact](2_volume-mesh/NOTES.md) · [Run summary](3_fluent-setup/H2_fluent-setup_summary_mesh-quality_20261202.json)
 
 ## Current files (16/11/2026)
 | Step | File | What it is |
