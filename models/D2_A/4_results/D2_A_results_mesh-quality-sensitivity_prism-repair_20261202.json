@@ -1,0 +1,79 @@
+{
+  "quality_thresholds": {
+    "orthogonal_quality_below": 0.15,
+    "skewness_above": 0.85
+  },
+  "reference_mesh": "D2_A_volume-mesh_fluent-meshing-3layers_mesh-quality_20261202.msh.h5",
+  "repaired_mesh": "D2_A_volume-mesh_fluent-meshing-3layers_prism-repair_20261202.msh.h5",
+  "quality_distributions": {
+    "before": {
+      "Orthogonal Quality": {
+        "cell_count": 466044,
+        "minimum": 0.1200107039190149,
+        "maximum": 0.9922060452302593,
+        "mean": 0.729944156883076,
+        "cells_within_flagged_range": 621
+      },
+      "Skewness": {
+        "cell_count": 466044,
+        "minimum": 5.458052014228887e-05,
+        "maximum": 0.8799892960809851,
+        "mean": 0.268241382955991,
+        "cells_within_flagged_range": 618
+      }
+    },
+    "after": {
+      "Orthogonal Quality": {
+        "cell_count": 466044,
+        "minimum": 0.1572673461332531,
+        "maximum": 0.9922060452302593,
+        "mean": 0.7298754392781561,
+        "cells_within_flagged_range": 0
+      },
+      "Skewness": {
+        "cell_count": 466044,
+        "minimum": 5.458052014228887e-05,
+        "maximum": 0.8427326538667469,
+        "mean": 0.2683175666847814,
+        "cells_within_flagged_range": 0
+      }
+    }
+  },
+  "reference_flagged_cell_map": {
+    "file": "D2_A_results_low-quality-cells_mesh-quality_20261202.vtp",
+    "point_units": "m",
+    "position": "arithmetic mean of the cell vertices",
+    "total_unique_cells": 621,
+    "by_cell_type": {
+      "tetrahedron": 172,
+      "pyramid": 348,
+      "prism": 101
+    },
+    "median_distance_to_wall_mm": 0.054918145360721794,
+    "within_0_2_mm_of_wall": 620,
+    "inside_any_wss_sphere": 141,
+    "count_in_each_wss_sphere": {
+      "ICA terminus L": 0,
+      "MCA bifurcation L": 133,
+      "ICA terminus R": 0,
+      "MCA bifurcation R": 0,
+      "Basilar tip": 5,
+      "Aneurysm neck region": 3
+    }
+  },
+  "cap_area_changes_pct": {
+    "outlet_pca_r_1": 0.0,
+    "outlet_pca_l_2": 0.0,
+    "outlet_pca_l_1": 0.0,
+    "outlet_mca_r_2": 0.0,
+    "outlet_mca_r_1": 0.0,
+    "outlet_mca_l_3": 0.0,
+    "outlet_mca_l_2": 0.0,
+    "outlet_mca_l_1": 0.0,
+    "outlet_aca_2": 0.0,
+    "outlet_aca_1": 0.0,
+    "inlet_ica_r": 0.0,
+    "inlet_ica_l": 0.0,
+    "inlet_ba": 0.0
+  }
+}
