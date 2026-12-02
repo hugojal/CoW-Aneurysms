@@ -15,6 +15,10 @@ What was meshed and simulated, which runs are valid, and every problem found on 
 
 ## Incidents
 
+### I-22 (02/12/2026): mesh quality repair and Fluent reruns
+
+All six models were remeshed on the round-4 zoned geometries. A separate cap on tetrahedral cell length brought H1 and H2 near 480,000 cells. Stair-stepping exposed prism quadrilaterals removed poor transition elements in D1_A, D2_A and D2_R. The six refined meshes passed the limits of 500,000 cells, minimum orthogonal quality above 0.1 and maximum volume-cell skewness below 0.9. All six reruns converged in Fluent 2026 R1. See the [rerun record](15-mesh-quality-rerun-20261202.md) for settings, baseline and rerun measurements, and solver evidence.
+
 ### I-21 (16/11/2026): the right MCA split restored in H1 and H2
 - **Problem:** neither healthy model had an MCA bifurcation on the right (one outlet), so the right MCA split of D2 (the aneurysm site) could not be compared with healthy anatomy.
 - **Cause:** H1: both M2 branches are fainter than the 0.25 threshold and were dropped as disconnected pieces (they join the main piece at 0.20 / 0.15); the 30 mm crop also stopped before the fork. H2: the fork lies at about 45 mm along the path, exactly at the cut that closed the model.

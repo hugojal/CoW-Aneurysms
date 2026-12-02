@@ -1,0 +1,44 @@
+{
+  "H1": {
+    "case": "H1_fluent-setup_steady-carreau_preliminary-round4_tube-rebuild_mca-split_20261116.cas.h5",
+    "cells": 247266,
+    "min_orthogonal_quality": 0.1104232204802204,
+    "max_cell_skewness": 0.8895767795197796,
+    "max_aspect_ratio": 37.48752281706636
+  },
+  "H2": {
+    "case": "H2_fluent-setup_steady-carreau_preliminary-round4_mca-split_20261116.cas.h5",
+    "cells": 262502,
+    "min_orthogonal_quality": 0.1199944168072722,
+    "max_cell_skewness": 0.8800055831927278,
+    "max_aspect_ratio": 29.74391152988396
+  },
+  "D1_A": {
+    "case": "D1_A_fluent-setup_steady-carreau_preliminary-round4_20261101.cas.h5",
+    "cells": 496347,
+    "min_orthogonal_quality": 0.02152102991494909,
+    "max_cell_skewness": 0.9784789700850509,
+    "max_aspect_ratio": 133.1682747126488
+  },
+  "D1_R": {
+    "case": "D1_R_fluent-setup_steady-carreau_preliminary-round4_20261101.cas.h5",
+    "cells": 495030,
+    "min_orthogonal_quality": 0.100108066792194,
+    "max_cell_skewness": 0.899891933207806,
+    "max_aspect_ratio": 63.79968536923079
+  },
+  "D2_A": {
+    "case": "D2_A_fluent-setup_steady-carreau_preliminary-round4_20261101.cas.h5",
+    "cells": 514543,
+    "min_orthogonal_quality": 0.003948495980521383,
+    "max_cell_skewness": 0.9960515040194786,
+    "max_aspect_ratio": 520.022441117208
+  },
+  "D2_R": {
+    "case": "D2_R_fluent-setup_steady-carreau_preliminary-round4_20261101.cas.h5",
+    "cells": 506608,
+    "min_orthogonal_quality": 0.003234616310507143,
+    "max_cell_skewness": 0.9967653836895122,
+    "max_aspect_ratio": 659.2253375771492
+  }
+}
