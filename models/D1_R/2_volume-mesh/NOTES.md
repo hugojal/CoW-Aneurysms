@@ -1,5 +1,9 @@
 # D1_R volume mesh
 
+## 02/12/2026 prism-transition repair
+
+`D1_R_volume-mesh_fluent-meshing-3layers_prism-repair_20261202.msh.h5` uses the same zoned STL. Fluent Meshing 2026 R1 used `--layers 3 --min 0.43 --max 0.95 --curv 24 --first 0.04 --stairstep-exposed-quads --improve-oq 0.16 --report-quality`. Prism growth was 1.2 and tetrahedral growth was 1.3. The repair gave **442,503 cells**, minimum orthogonal quality **0.157846**, maximum volume-cell skewness **0.842154** and maximum Fluent aspect ratio **55.5912**. The baseline had 507 cells below 0.15 orthogonal quality and 506 above 0.85 skewness. The repaired mesh had zero at both thresholds.
+
 ## 02/12/2026 mesh quality rerun
 
 `D1_R_volume-mesh_fluent-meshing-3layers_mesh-quality_20261202.msh.h5` uses the round-4 zoned STL. Fluent Meshing 2026 R1 used `--layers 3 --min 0.45 --max 1.2 --curv 24 --first 0.04 --improve-oq 0.12 --report-quality`. Prism growth was 1.2 and tetrahedral growth was 1.3. The mesh contains **416,838 cells**, with minimum orthogonal quality **0.10641502**, maximum volume-cell skewness **0.89358498** and maximum Fluent aspect ratio **59.57426**. The project limit for minimum orthogonal quality is 0.1. The requested improvement target was 0.12.

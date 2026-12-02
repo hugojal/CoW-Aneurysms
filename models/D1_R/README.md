@@ -1,5 +1,7 @@
 # D1_R
 
+**02/12/2026 prism-transition repair.** The follow-up mesh has 442,503 cells, minimum orthogonal quality 0.157846 and maximum volume-cell skewness 0.842154. [Meshing settings](2_volume-mesh/NOTES.md)
+
 **02/12/2026 mesh quality rerun.** The new mesh has 416,838 volume cells, minimum orthogonal quality 0.106415 and maximum volume-cell skewness 0.893585. Fluent converged in 97 iterations. [Meshing settings and artifact](2_volume-mesh/NOTES.md) · [Run summary](3_fluent-setup/D1_R_fluent-setup_summary_mesh-quality_20261202.json)
 
 IntrA AN208 with the aneurysm virtually removed. State **R** (H healthy, A with aneurysm, R aneurysm removed).
