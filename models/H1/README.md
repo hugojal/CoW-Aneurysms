@@ -1,6 +1,6 @@
 # H1
 
-**02/12/2026 stricter quality follow-up.** The 485,142-cell mesh reached minimum orthogonal quality 0.160436 and maximum volume-cell skewness 0.839564. [Meshing settings](2_volume-mesh/NOTES.md)
+**02/12/2026 stricter quality follow-up.** The 485,142-cell mesh reached minimum orthogonal quality 0.160436 and maximum volume-cell skewness 0.839564. [Meshing settings](2_volume-mesh/NOTES.md) · [Converged Fluent run](3_fluent-setup/H1_fluent-setup_summary_prism-repair_20261202.json)
 
 **02/12/2026 mesh quality rerun.** The refined model has 485,142 volume cells, minimum orthogonal quality 0.128533 and maximum volume-cell skewness 0.871467. Fluent converged in 327 iterations. [Meshing settings and artifact](2_volume-mesh/NOTES.md) · [Run summary](3_fluent-setup/H1_fluent-setup_summary_mesh-quality_20261202.json)
 
