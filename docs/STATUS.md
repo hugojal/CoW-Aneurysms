@@ -1,5 +1,7 @@
 # STATUS
 
+**02/12/2026 — stricter mesh-quality follow-up complete.** The five remaining meshes met minimum orthogonal quality >0.15 and maximum skewness <0.85 at their reference cell counts. All five converged. The [six-model record](17-mesh-quality-sensitivity-all-models-20261202.md) links the solver evidence, quality maps and regional WSS comparisons.
+
 **02/12/2026 — D1_R prism-transition follow-up.** The 442,503-cell mesh reached maximum skewness 0.8422 and minimum orthogonal quality 0.1578, then converged in 103 Fluent iterations. Mean WSS varied by up to 2.0% across six fixed regions. Basilar-tip 99th-percentile WSS rose 6.9%. [D1_R sensitivity record](16-d1-r-mesh-quality-sensitivity-20261202.md)
 
 **02/12/2026 — mesh quality rerun (`codex/mesh-quality-rerun`).** All six new meshes pass the project limits and have converged in Fluent. Counts range from 416,838 to 485,142 cells. The [rerun record](15-mesh-quality-rerun-20261202.md) gives the measured values, solver evidence and round-4 references.

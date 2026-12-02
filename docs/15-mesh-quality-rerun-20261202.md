@@ -55,3 +55,5 @@ Enabling stair-stepping on exposed prism quadrilaterals removed the need for tra
 The final report's round-4 flow figures refer to the round-4 solutions. The quality checks above concern the new meshes. A mesh-independence assessment requires a separate refinement series on the same anatomy and a comparison of the selected local flow and WSS metrics.
 
 The [D1_R follow-up](16-d1-r-mesh-quality-sensitivity-20261202.md) records the stricter prism-transition repair and the fixed-region WSS comparison.
+
+The [six-model follow-up](17-mesh-quality-sensitivity-all-models-20261202.md) reports the same checks for the full model set.

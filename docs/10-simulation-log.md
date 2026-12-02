@@ -15,6 +15,10 @@ What was meshed and simulated, which runs are valid, and every problem found on 
 
 ## Incidents
 
+### I-24 (02/12/2026): stricter mesh-quality reruns for the five remaining models
+
+H1, H2, D1_A, D2_A and D2_R met the D1_R pilot thresholds at their existing cell counts and converged in Fluent. Their largest absolute regional mean and 99th-percentile WSS changes were 0.12% and 0.56%. The [six-model record](17-mesh-quality-sensitivity-all-models-20261202.md) links each model's results and ParaView quality map.
+
 ### I-23 (02/12/2026): D1_R prism-transition quality and local WSS sensitivity
 
 D1_R was remeshed on the same zoned geometry with stair-stepped prism transitions. The 442,503-cell mesh had no cells below 0.15 orthogonal quality or above 0.85 skewness and converged in 103 Fluent iterations. The [D1_R sensitivity record](16-d1-r-mesh-quality-sensitivity-20261202.md) links the flagged-cell map and fixed-region WSS comparison.
