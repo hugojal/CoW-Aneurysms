@@ -1,4 +1,10 @@
-# D1_R volume-mesh — 01/11/2026 (round 4, current)
+# D1_R volume mesh
+
+## 02/12/2026 mesh quality rerun
+
+`D1_R_volume-mesh_fluent-meshing-3layers_mesh-quality_20261202.msh.h5` uses the round-4 zoned STL. Fluent Meshing 2026 R1 used `--layers 3 --min 0.45 --max 1.2 --curv 24 --first 0.04 --improve-oq 0.12 --report-quality`. Prism growth was 1.2 and tetrahedral growth was 1.3. The mesh contains **416,838 cells**, with minimum orthogonal quality **0.10641502**, maximum volume-cell skewness **0.89358498** and maximum Fluent aspect ratio **59.57426**. The project limit for minimum orthogonal quality is 0.1. The requested improvement target was 0.12.
+
+## 01/11/2026 round-4 reference
 
 Current mesh: `D1_R_volume-mesh_fluent-meshing-3layers_20261101.msh.h5`: **413,693 cells as written** by Fluent Meshing, **495,030 cells as solved** (after Fluent's conversion to polyhedra, which adds cells here); minimum orthogonal quality after conversion **0.1001**.
 
@@ -21,3 +27,4 @@ How it was made (scripts in `tools/`, see [docs/10](../../../docs/10-simulation-
 Quality after conversion to polyhedra: minimum orthogonal quality **0.0353**, maximum aspect ratio 223. Below the project criterion of 0.1 and above the 500k cell limit (see decision 12 in docs/05, pending); Fluent warns only below 0.01.
 
 Superseded: the round-1 Gmsh BDF (31/10) and the round-2 BDF (`..._gmsh-poly-ready_20261031.bdf`, no prism layers) were removed on 01/11/2026; both are in git history.
+

@@ -1,5 +1,7 @@
 # D1_R
 
+**02/12/2026 mesh quality rerun.** The new mesh has 416,838 volume cells, minimum orthogonal quality 0.106415 and maximum volume-cell skewness 0.893585. [Meshing settings and artifact](2_volume-mesh/NOTES.md)
+
 IntrA AN208 with the aneurysm virtually removed. State **R** (H healthy, A with aneurysm, R aneurysm removed).
 
 Inlet velocity for Fluent: same mean velocity at every inlet (9.9 mL/s split by inlet area), parabolic profile from round 4 ([docs/03](../../docs/03-parameters.md)).
