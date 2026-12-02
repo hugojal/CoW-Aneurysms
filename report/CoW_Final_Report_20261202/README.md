@@ -12,9 +12,11 @@ From the repository root, run the following with NumPy, SciPy, PyVista, Matplotl
 
 ```text
 python tools/postproc/repaired_report_data.py REPORT_DIR WORK_DIR
+python tools/postproc/repaired_report_site_metrics.py WORK_DIR REPORT_DIR
 pvbatch --force-offscreen-rendering tools/postproc/pv_repaired_report.py WORK_DIR
 python tools/postproc/assemble_repaired_report_figures.py WORK_DIR REPORT_DIR/figures
 python tools/postproc/repaired_report_trajectories.py WORK_DIR REPORT_DIR
+python tools/postproc/repaired_report_surfaces.py REPORT_DIR/figures/processed_surfaces.png
 ```
 
 `REPORT_DIR` is `report/CoW_Final_Report_20261202`. The trajectory script accepts `--seeds 1200` for repeating the coarser inlet-sampling check. Send the coarser run to a separate destination with `figures/` and `generated/` directories to keep the report figures from the 2,400-sample run.

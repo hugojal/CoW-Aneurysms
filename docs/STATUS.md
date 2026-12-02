@@ -1,6 +1,6 @@
 # STATUS
 
-**02/12/2026 — revised final report.** The [two-column report](../report/CoW_Final_Report_20261202.pdf) uses the six repaired Fluent solutions. It includes a mesh-quality comparison, regenerated ParaView flow and WSS views, the lumen volumes and inlet-to-sac trajectory estimates. The [report source](../report/CoW_Final_Report_20261202/README.md) records how to regenerate the figures.
+**02/12/2026 — revised final report.** The [two-column report](../report/CoW_Final_Report_20261202.pdf) compares WSS, local speed and flow paths across five sites using the six repaired Fluent solutions. It includes the workflow, prepared surfaces, virtual removals, final mesh-quality values and regenerated flow figures. The [annex](../report/CoW_Final_Report_20261202_Annex.pdf) gives the full five-site results. The [report source](../report/CoW_Final_Report_20261202/README.md) records how to regenerate the figures.
 
 **02/12/2026 — stricter mesh-quality follow-up complete.** The five remaining meshes met minimum orthogonal quality >0.15 and maximum skewness <0.85 at their reference cell counts. All five converged. The [six-model record](17-mesh-quality-sensitivity-all-models-20261202.md) links the solver evidence, quality maps and regional WSS comparisons.
 
