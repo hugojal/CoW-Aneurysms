@@ -1,0 +1,65 @@
+{
+  "fluid_volume_ml": {
+    "H1": 3.056774,
+    "H2": 4.539936,
+    "D1_A": 5.055807,
+    "D1_R": 5.033451,
+    "D2_A": 4.7508859999999995,
+    "D2_R": 4.657946
+  },
+  "seeds_per_inlet": 2400,
+  "trajectory_estimates": {
+    "D1_A": {
+      "inlet_ica_l": {
+        "visiting_fraction": 0.03939331063026523,
+        "visited_count": 112,
+        "traced_weight_fraction": 1.0,
+        "inward_seeds": 2400,
+        "inlet_ml_s": 5.152548773584906,
+        "estimated_sac_ml_s": 0.20297595437542235
+      },
+      "inlet_ica_r": {
+        "visiting_fraction": 0.0,
+        "visited_count": 0,
+        "traced_weight_fraction": 1.0,
+        "inward_seeds": 2400,
+        "inlet_ml_s": 3.96163179245283,
+        "estimated_sac_ml_s": 0.0
+      },
+      "inlet_ba": {
+        "visiting_fraction": 0.0,
+        "visited_count": 0,
+        "traced_weight_fraction": 0.9999788160967746,
+        "inward_seeds": 2293,
+        "inlet_ml_s": 0.7858120283018869,
+        "estimated_sac_ml_s": 0.0
+      }
+    },
+    "D2_A": {
+      "inlet_ica_l": {
+        "visiting_fraction": 0.0,
+        "visited_count": 0,
+        "traced_weight_fraction": 0.9999983192329716,
+        "inward_seeds": 2259,
+        "inlet_ml_s": 3.4146550943396226,
+        "estimated_sac_ml_s": 0.0
+      },
+      "inlet_ica_r": {
+        "visiting_fraction": 0.23732789281837968,
+        "visited_count": 529,
+        "traced_weight_fraction": 0.9999967355776255,
+        "inward_seeds": 2370,
+        "inlet_ml_s": 4.177222735849056,
+        "estimated_sac_ml_s": 0.9913714697320835
+      },
+      "inlet_ba": {
+        "visiting_fraction": 0.0,
+        "visited_count": 0,
+        "traced_weight_fraction": 1.0,
+        "inward_seeds": 2400,
+        "inlet_ml_s": 2.3081304716981133,
+        "estimated_sac_ml_s": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,215 @@
+\documentclass[10pt,twocolumn,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1.85cm,columnsep=0.65cm]{geometry}
+\usepackage{microtype,amsmath,graphicx,booktabs}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\textfloatsep}{9pt plus 3pt minus 2pt}
+\setlength{\dbltextfloatsep}{9pt plus 3pt minus 2pt}
+\setlength{\bibsep}{2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{2}
+\bibliographystyle{unsrtnat}
+
+\title{\vspace{-1em}\textbf{Haemodynamic Analysis of Circle of Willis Bifurcations and Their Relationship with Intracranial Aneurysm Formation}}
+\author{\normalsize Jinane Hammouchi, Hugo Jal, Iker Mateos, Gemma Otero, Natalia P\'erez and David R\'ios\\[2pt]
+\small Modelling of Organs and Systems, Universitat Pompeu Fabra}
+\date{\small 2 December 2026}
+
+\begin{document}
+\twocolumn[{
+\maketitle
+\begin{abstract}
+We used steady computational fluid dynamics to study flow and wall shear stress (WSS) in six Circle of Willis models from four anatomies. One aneurysm arose from the internal carotid artery sidewall and one was near a middle cerebral artery bifurcation. Both were simulated before and after virtual removal. After mesh repair, maximum skewness was 0.839--0.847 and minimum orthogonal quality was 0.153--0.161. Regional mean WSS changed by up to 2.0\% and the 99th percentile by up to 6.9\%. In each aneurysm model, the sampled streams that reached the sac interior came from the internal carotid artery on the same side. High WSS at the right middle cerebral artery bifurcation occurred in both its aneurysm model and the two comparison anatomies.
+\end{abstract}
+\vspace{4pt}
+}]
+
+\section{Introduction}
+The Circle of Willis (CoW) connects the carotid and vertebrobasilar circulations (Fig.~\ref{fig:cow}). An intracranial aneurysm is a local dilation of an artery. Rupture can cause subarachnoid haemorrhage. Imaging shows the shape of the vessel. We used computational fluid dynamics (CFD) to estimate the local velocity and wall shear stress (WSS), the tangential force per unit area that blood exerts on the wall.
+
+Flow can strike the divider at a bifurcation, which may help explain why aneurysms often occur there \citep{Guo2023}. At a sidewall aneurysm the artery continues past the sac opening. Curvature and the direction of the approaching flow may be especially important there \citep{Csippa2025,Yang2023paraclinoid}. Both the vessel geometry and the boundary conditions affect computed WSS \citep{Yang2024CoW,Li2022}.
+
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=0.76\linewidth,height=0.19\textheight,keepaspectratio]{figures/cow_schematic.png}
+\captionof{figure}{Circle of Willis schematic from the previous draft, prepared by the team with generative AI assistance. Vessel sizes are schematic.}
+\label{fig:cow}
+\end{minipage}
+
+\paragraph{Objectives and hypotheses}
+\textbf{O1.} Repair the six meshes and check whether regional mean WSS is less sensitive to mesh changes than the 99th percentile.
+
+\textbf{O2.} Compare five bifurcations and both aneurysm regions. We expected high WSS at the D2 right middle cerebral artery (MCA) bifurcation and a different pattern at the D1 upstream sidewall.
+
+\textbf{O3.} Compare each aneurysm with its virtual removal. We expected the sac to redirect part of the flow and change the local WSS.
+
+\section{Methods}
+\subsection{Source geometries and virtual removal}
+H1 was segmented from IXI MRA \citep{IXI}. H2 was supplied as a processed time-of-flight MRA segmentation labelled healthy. The original scan and dataset attribution were unavailable. The patient anatomies were IntrA AN208 (D1) and AN213 (D2) \citep{Yang2020intra}. Each was simulated with its aneurysm (A) and after virtual removal (R).
+
+We cleaned and smoothed the lumen surfaces, closed holes, cropped distal branches and cut flat inlet and outlet faces after adding extensions. We aligned the surfaces to the same CoW frame. The left posterior communicating artery was omitted in H1 because it was not visible. The supplied H2 geometry had been edited to connect thin communicating arteries. In D1 and D2, the IntrA dome labels guided sac removal. A script filled and smoothed the neck opening (Annex A).
+
+The D1 neck is on the left internal carotid artery (ICA) sidewall, about 10~mm upstream of the ICA terminus. The D2 neck is about 1~mm from the right MCA bifurcation. We measured the D1 neck and ICA terminus separately.
+
+\twocolumn[{
+\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=0.95\textwidth,height=0.245\textheight,keepaspectratio]{figures/inlet_profile.pdf}
+\captionof{figure}{Parabolic inlet profiles used in the four patient models. Each point gives the prescribed normal speed at one Fluent face. The solid line is the ideal circular profile and the dotted line shows a uniform inlet at the same mean speed. The healthy-model profiles are in Annex A.}
+\label{fig:inlet}
+\end{minipage}
+\vspace{7pt}
+}]
+\subsection{Volume meshing and quality comparison}
+We used Ansys Fluent Meshing 2026 R1 to generate tetrahedra with three nominal wall prism layers (first height 0.04~mm, growth 1.2). We tightened sizing for the healthy models and improved the cells near prism transitions. The targets were fewer than 500,000 cells, maximum skewness below 0.85 and minimum orthogonal quality above 0.15. We reran all six simulations. To check how much the repair mattered, we compared WSS with the preceding run using the same solver settings and wall regions. D1\_R gained 6.2\% more cells. The other five kept their cell counts.
+
+\subsection{Flow solver and blood model}
+We used the steady, pressure-based laminar solver in Ansys Fluent 2026 R1 (Student), with coupled pressure and velocity and second-order spatial discretisation. Blood density was $1060\,\mathrm{kg/m^3}$. We used Carreau viscosity \citep{Boniforti2024,Yang2023visc},
+\begin{equation}
+\mu=\mu_\infty+(\mu_0-\mu_\infty)[1+(\lambda\dot\gamma)^2]^{(n-1)/2},
+\end{equation}
+where $\mu_0=0.056$~Pa\,s, $\mu_\infty=0.0035$~Pa\,s, $\lambda=3.313$~s and $n=0.3568$. The four scaled residuals had to fall below $10^{-5}$ and the relative mass imbalance below 0.1\%.
+
+\begin{minipage}{\linewidth}
+\centering\small
+\captionof{table}{Fluent settings used across the six models.}
+\label{tab:settings}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Setting & Value \\
+\midrule
+Flow & 3D, steady, laminar \\
+Inlets & Normal velocity, parabolic \\
+Total inflow & 9.9 mL/s, split by inlet area \\
+Outlets & 0 Pa gauge pressure \\
+Walls & Rigid, no slip \\
+Blood & Carreau viscosity \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+\newpage
+\subsection{Boundary conditions}
+\textbf{Inlets.} We used 9.9~mL/s total flow based on a mean measured in healthy subjects \citep{Vikstrom2024}. The two ICAs and the basilar artery each received a share proportional to inlet area. Thus $Q_k=A_k\overline U$, with $\overline U=Q_{\mathrm{total}}/\sum_k A_k$. For a circular inlet, the fully developed Newtonian profile is
+\begin{equation}
+ u(r)=2\overline U\left[1-(r/R)^2\right].
+\end{equation}
+For the actual cuts, the profile used distance to the rim and was rescaled to preserve $Q_k$ (Fig.~\ref{fig:inlet}). This gave a simple inlet shape for the Carreau runs.
+
+\textbf{Outlets and walls.} Each distal outlet was set to 0~Pa gauge \citep{Guo2023,Yang2024CoW}. The outlet count depended on which branches were present. The walls were rigid and no-slip, so velocity was zero at the wall. The same prescription was used on all six models.
+
+\subsection{Regional analysis and visualisation}
+We measured WSS at the left and right ICA termini, left and right MCA bifurcations and basilar tip. Wall faces were selected within 1.5 parent diameters of the reference apex. At each aneurysm we also used a 4~mm sphere centred on the neck. The mean and 99th percentile were weighted by face area. We visualised the fields in ParaView 6.2.0.
+
+We traced 2,400 equal-area samples per inlet and weighted them by local inward speed. A path reached the sac interior if it came near the annotated sac centre, outside the matching reconstructed lumen and at least 0.8~mm from its closest mesh node. The weighted fraction multiplied by the Fluent inlet rate gives the estimated flow carried by those paths.
+
+\twocolumn[{
+\section{Results}
+\begin{minipage}{\linewidth}
+\centering\footnotesize
+\captionof{table}{Volume-cell quality for the final Fluent runs. Arrows show the change from the preceding mesh to the final mesh. Sk. is skewness, OQ is orthogonal quality and AR is aspect ratio. All models used three nominal wall prism layers, 0.04~mm first height and 1.2 nominal growth.}
+\label{tab:mesh}
+\input{generated/mesh_table.tex}
+\end{minipage}
+\vspace{5pt}
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\textwidth,height=0.265\textheight,keepaspectratio]{figures/overview.png}
+\captionof{figure}{Velocity streamlines in the six converged steady solutions. Seeds are placed near the three model inlets. Speeds above 0.8~m/s share the upper endpoint colour.}
+\label{fig:overview}
+\end{minipage}
+\vspace{8pt}
+}]
+\subsection{Mesh checks and WSS sensitivity}
+The six meshes retained 442,503--485,142 cells and had zero flagged cells. Solutions converged in 97--326 iterations with a mass imbalance of at most 0.000053\%.
+
+Mean and 99th-percentile WSS changed by at most 0.12\% and 0.56\% in five models. In D1\_R the former-neck mean rose by 1.99\% and the basilar-tip 99th percentile by 6.87\% (15.83 to 16.92~Pa).
+
+\subsection{Volume of the computational lumen}
+Healthy-model volumes spanned 3.06--4.54~mL and patient-model volumes 4.66--5.06~mL (Fig.~\ref{fig:lumen}). Virtual removal reduced the lumen by 0.022~mL in D1 and 0.093~mL in D2.
+
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\linewidth,height=0.124\textheight,keepaspectratio]{figures/lumen_volumes.pdf}
+\captionof{figure}{Total lumen volume, including inlet and outlet extensions. Hatched bars show virtual removals.}
+\label{fig:lumen}
+\end{minipage}
+
+\newpage
+\subsection{Bifurcation wall shear stress}
+The right MCA split ranked first among the five bifurcations in H1, H2, D2\_A and D2\_R. Their area-weighted mean WSS values there were 15.89, 11.18, 8.30 and 9.18~Pa, respectively (Fig.~\ref{fig:regional}). The D1 left ICA terminus ranked fourth in both D1\_A and D1\_R, at 9.87 and 9.46~Pa. These two D1 values describe the downstream bifurcation. Table~\ref{tab:wss} reports the separate neck measurement. For D2, the neck and right MCA divider are nearby, so the neck-centred and bifurcation-centred spheres may include some of the same wall.
+
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\columnwidth,height=0.175\textheight,keepaspectratio]{figures/regional_wss.pdf}
+\captionof{figure}{Area-weighted mean WSS at the five bifurcations in the six final models. The neck-centred regions are reported separately in Table~\ref{tab:wss}.}
+\label{fig:regional}
+\end{minipage}
+
+\twocolumn[{
+\begin{minipage}{\textwidth}
+\centering
+\includegraphics[width=\textwidth,height=0.335\textheight,keepaspectratio]{figures/sac_trajectories.pdf}
+\captionof{figure}{Inlet origin of trajectories in the aneurysm-bearing cases. The views show a subset of paths. Black paths reach the defined sac interior and circles mark the neck centres. The bars give the full inlet rates from Fluent and the estimated rates carried by sac-reaching trajectories (black).}
+\label{fig:trajectories}
+\end{minipage}
+\vspace{8pt}
+}]
+\subsection{Aneurysm regions and inlet origin}
+The neck-centred mean WSS increased from 6.18 to 9.49~Pa in D1 and from 7.06 to 10.31~Pa in D2 after virtual removal. The sampled wall area decreased from 86.5 to 50.8~mm$^2$ in D1 and from 112.2 to 73.2~mm$^2$ in D2.
+
+\begin{minipage}{\linewidth}
+\centering\footnotesize
+\captionof{table}{Steady WSS (Pa) in the 4~mm neck-centred wall regions. The mean and 99th percentile are weighted by wall area. A and R denote the aneurysm-bearing and virtually reconstructed geometries.}
+\label{tab:wss}
+\input{generated/wss_table.tex}
+\end{minipage}
+
+The sampled paths reaching the D1 sac originated from the left ICA and those reaching the D2 sac from the right ICA (Fig.~\ref{fig:trajectories}). These were the largest inlets of their models. With 1,200 and 2,400 samples per inlet, the D1 estimate stayed near 0.20~mL/s (4\% of its supplying inlet). The D2 estimate ranged from 0.93 to 0.99~mL/s (22--24\%). Each visiting path counted once.
+
+\section{Discussion}
+\subsection{Which objectives were answered?}
+\textbf{O1. Mesh quality.} The repairs made the six meshes comparable in cell count and reduced the worst skewness. Mean WSS varied less than the upper percentile, as expected. In D1\_R, 502 of the 507 flagged reference-cell centres lay within 0.2~mm of a wall. Even once the cells were improved, the changes in the D1\_R high-shear region warrant care when comparing small differences in upper-percentile WSS.
+
+\textbf{O2. Location.} The high regional WSS at the D2 right MCA split supported our prediction for that location. H1 and H2 also ranked the split highest. At a bifurcation, incoming flow divides, and the wall near the divider can have large spatial variations in shear. At a sidewall neck, flow can enter a sac as the parent vessel curves past it \citep{Csippa2025}. The D1 downstream ICA terminus therefore addresses a different question from the upstream neck. Testing the narrower-angle hypothesis would require comparisons of daughter angles, calibres and flow division across more anatomies.
+
+\textbf{O3. Virtual removal and sac flow.} In D1, slow paths turn inside the sac alongside faster paths in the parent vessel. In D2, paths entering the sac lie close to those dividing between daughter vessels (Fig.~\ref{fig:sites}). Neck-region means increased after removal, but the sampled wall area shrank. The paired means combine changes in geometry and flow. The reconstructed wall is an estimate of the vessel before disease.
+
+\twocolumn[{
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=\textwidth,height=0.285\textheight,keepaspectratio]{figures/site_fields.png}
+\captionof{figure}{Local wall WSS (top) and velocity streamlines over a transparent WSS wall (bottom). Each aneurysm and reconstruction pair is viewed from the same direction. Circles mark the neck centres. Values above 25~Pa and 0.8~m/s take the upper endpoint colour of their respective scales.}
+\label{fig:sites}
+\end{minipage}
+\vspace{8pt}
+}]
+\subsection{Limitations and choices}
+\textbf{Prism layers and numerical uncertainty.} Three nominal layers helped resolve near-wall gradients within the cell budget. A uniform stack with the nominal settings would span about 0.146~mm. Near bends and tight branches the layers can terminate early or transition into tetrahedra, so that ideal thickness cannot be assumed at either neck. Local truncation or a steep change in cell size can modify the gradient estimate even when skewness and residuals pass their thresholds. We did not measure prism coverage at each site or independently vary first height, layer count and core resolution. To assess mesh independence, we would refine those parameters systematically and check mean and upper-percentile WSS across meshes.
+
+\textbf{Steady flow and cardiac-cycle quantities.} The steady solution yields one WSS vector $\boldsymbol{\tau}_w$ at each location. For a pulsatile solution, with cardiac period $T$, two commonly used metrics are time-averaged wall shear stress (TAWSS) and oscillatory shear index (OSI) \citep{Boniforti2024},
+\begin{align}
+\mathrm{TAWSS} &= \frac{1}{T}\int_0^T |\boldsymbol{\tau}_w(t)|\,\mathrm{d}t,\\
+\mathrm{OSI} &= \tfrac12\!\left(1-\frac{\left|\int_0^T\boldsymbol{\tau}_w(t)\,\mathrm{d}t\right|}{\int_0^T|\boldsymbol{\tau}_w(t)|\,\mathrm{d}t}\right).
+\end{align}
+TAWSS averages the magnitude over the cycle. OSI measures cancellation of the directional shear over that cycle. Inserting a nonzero constant vector would give its magnitude as TAWSS and zero OSI by construction. A steady solution at the mean inflow cannot capture peak inflow, time-varying recirculation or shear reversal, and its WSS need not equal the magnitude averaged over a real beat \citep{Li2022}. Physiological estimates of either metric require time-resolved WSS from a pulsatile run, once the solution has settled into a repeatable cardiac cycle. The sac-flow estimate also depends on inlet sampling and the reconstructed boundary used to identify the sac interior.
+
+\textbf{Physiological and geometric uncertainty.} The area-based inlet split and equal outlet pressures are useful common conditions, but flow in a person also depends on the resistance of the downstream vascular beds and on how the communicating vessels are recruited. The measured total inflow came from healthy subjects and we did not have patient waveforms or distal pressures. Rigid walls omit motion. Image resolution and smoothing can change the calibre of small communicating arteries and their flow. Included branches and extension lengths also affect total lumen volume. With four anatomies and no direct WSS measurements, we can describe these cases and their A/R comparisons. A general healthy-to-diseased volume difference or clinical WSS threshold would need more evidence.
+
+\section{Conclusions}
+Repairing the six meshes reduced maximum skewness and improved minimum orthogonal quality. Regional mean WSS was less sensitive than the high-shear tail. High WSS at the right MCA bifurcation was shared by D2 and both comparison models. The D1 sac required a separate upstream measurement. The sampled paths reaching each sac came from its same-side ICA, with a higher estimated flow rate to the D2 sac in these models. Resolving time-varying wall shear and establishing whether these patterns generalise would require pulsatile simulations, stronger near-wall mesh checks and more anatomies.
+
+\clearpage
+\bibliography{references}
+\end{document}

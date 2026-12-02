@@ -1,0 +1,38 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1.85cm]{geometry}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\setlength{\parindent}{0pt}
+\renewcommand{\thefigure}{A\arabic{figure}}
+
+\begin{document}
+{\Large\bfseries Annex A. Supporting figures}\par\smallskip
+{\normalsize Circle of Willis haemodynamics, 2 December 2026}
+
+\subsection*{Geometry and inlet conditions}
+The main report gives the patient inlet profiles. Figure~\ref{fig:healthy} gives the same check for H1 and H2. The patient geometry panels (Fig.~\ref{fig:geometry}) show where we removed each sac and rebuilt the wall.
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/removal_geometry.png}
+\captionof{figure}{Aneurysm-bearing and virtually reconstructed necks from the Fluent wall meshes. The circles mark the saved neck centres. Each patient pair uses the same camera and crop.}
+\label{fig:geometry}
+
+\medskip
+\includegraphics[width=0.96\linewidth]{figures/inlet_profile_healthy.pdf}
+\captionof{figure}{Prescribed normal inlet speed on the three inlets of H1 and H2. Each dot is one Fluent face. The solid line is the ideal circular profile and the dotted line is uniform flow at the same mean.}
+\label{fig:healthy}
+\end{center}
+
+\clearpage
+\subsection*{Whole-model wall shear and solver convergence}
+\begin{center}
+\includegraphics[width=0.96\linewidth,height=0.40\textheight,keepaspectratio]{figures/whole_wss.png}
+\captionof{figure}{ParaView wall shear stress for all six repaired models. The same 0--25~Pa colour scale is used in each panel. Values above 25~Pa take the upper endpoint colour.}
+
+\medskip
+\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{figures/solver_residuals.pdf}
+\captionof{figure}{Scaled Fluent residuals from the six reruns. The dashed line marks $10^{-5}$. Residual convergence shows that the iterative solver met its target for each mesh. The paired WSS comparison in the report addresses sensitivity to the repairs tested.}
+\end{center}
+\end{document}

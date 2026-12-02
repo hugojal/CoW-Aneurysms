@@ -1,5 +1,7 @@
 # STATUS
 
+**02/12/2026 — revised final report.** The [two-column report](../report/CoW_Final_Report_20261202.pdf) uses the six repaired Fluent solutions. It includes a mesh-quality comparison, regenerated ParaView flow and WSS views, the lumen volumes and inlet-to-sac trajectory estimates. The [report source](../report/CoW_Final_Report_20261202/README.md) records how to regenerate the figures.
+
 **02/12/2026 — stricter mesh-quality follow-up complete.** The five remaining meshes met minimum orthogonal quality >0.15 and maximum skewness <0.85 at their reference cell counts. All five converged. The [six-model record](17-mesh-quality-sensitivity-all-models-20261202.md) links the solver evidence, quality maps and regional WSS comparisons.
 
 **02/12/2026 — D1_R prism-transition follow-up.** The 442,503-cell mesh reached maximum skewness 0.8422 and minimum orthogonal quality 0.1578, then converged in 103 Fluent iterations. Mean WSS varied by up to 2.0% across six fixed regions. Basilar-tip 99th-percentile WSS rose 6.9%. [D1_R sensitivity record](16-d1-r-mesh-quality-sensitivity-20261202.md)
