@@ -1,5 +1,11 @@
 # D1_R Fluent rerun — 02/12/2026
 
+## Prism-transition comparison
+
+The [442,503-cell mesh](../2_volume-mesh/NOTES.md) was solved in Fluent 2026 R1 using the same steady Carreau model, parabolic 9.9 mL/s inflow and 0 Pa outlets as the 416,838-cell reference. It passed the solver mesh check and converged in **103 iterations**. Final continuity was 9.3654 × 10⁻⁶ and mass imbalance was 0.00001104%. Inlet and outlet names matched the reference, with a maximum absolute cap-area change of 0.395%. [Run summary](D1_R_fluent-setup_summary_prism-repair_20261202.json)
+
+## 416,838-cell reference
+
 Fluent 2026 R1 solved the [refined volume mesh](../2_volume-mesh/NOTES.md) directly as a prism/tetrahedral mesh. The round-4 parabolic inflow, steady Carreau model and 0 Pa outlets were used. The solver mesh check passed on 416,838 cells. It converged in **97 iterations**, with a final continuity residual of 9.2108 × 10⁻⁶ and mass imbalance of 0.00002120%. Area-weighted mean wall shear stress was 5.325 Pa and mean wall static pressure was 909.0 Pa. [Run summary](D1_R_fluent-setup_summary_mesh-quality_20261202.json)
 
 ## Round-4 reference — 01/11/2026
