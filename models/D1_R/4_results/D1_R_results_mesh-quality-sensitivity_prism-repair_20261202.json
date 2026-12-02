@@ -1,0 +1,64 @@
+{
+  "quality_thresholds": {
+    "orthogonal_quality_below": 0.15,
+    "skewness_above": 0.85
+  },
+  "reference_mesh": "D1_R_volume-mesh_fluent-meshing-3layers_mesh-quality_20261202.msh.h5",
+  "repaired_mesh": "D1_R_volume-mesh_fluent-meshing-3layers_prism-repair_20261202.msh.h5",
+  "quality_distributions": {
+    "before": {
+      "Orthogonal Quality": {
+        "cell_count": 416838,
+        "minimum": 0.1064150170786924,
+        "maximum": 0.9927164081772881,
+        "mean": 0.7224739294935085,
+        "cells_within_flagged_range": 507
+      },
+      "Skewness": {
+        "cell_count": 416838,
+        "minimum": 8.313573603357938e-05,
+        "maximum": 0.8935849829213076,
+        "mean": 0.2756795176914395,
+        "cells_within_flagged_range": 506
+      }
+    },
+    "after": {
+      "Orthogonal Quality": {
+        "cell_count": 442503,
+        "minimum": 0.1578458158131038,
+        "maximum": 0.9873992078169955,
+        "mean": 0.7239856403784553,
+        "cells_within_flagged_range": 0
+      },
+      "Skewness": {
+        "cell_count": 442503,
+        "minimum": 5.512816946606769e-05,
+        "maximum": 0.8421541841868962,
+        "mean": 0.2741846514512805,
+        "cells_within_flagged_range": 0
+      }
+    }
+  },
+  "reference_flagged_cell_map": {
+    "file": "D1_R_results_low-quality-cells_mesh-quality_20261202.vtp",
+    "point_units": "m",
+    "position": "arithmetic mean of the cell vertices",
+    "total_unique_cells": 507,
+    "by_cell_type": {
+      "tetrahedron": 156,
+      "pyramid": 291,
+      "prism": 60
+    },
+    "median_distance_to_wall_mm": 0.06349760767976881,
+    "within_0_2_mm_of_wall": 502,
+    "inside_any_wss_sphere": 67,
+    "count_in_each_wss_sphere": {
+      "ICA terminus L": 62,
+      "MCA bifurcation L": 0,
+      "ICA terminus R": 0,
+      "MCA bifurcation R": 0,
+      "Basilar tip": 5,
+      "Left ICA at former aneurysm neck": 0
+    }
+  }
+}

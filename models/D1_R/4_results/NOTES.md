@@ -7,3 +7,6 @@
 `D1_R_results_bifurcation-angles_20261101.json`: centrelines-based angles, diameters and WSS within 4 mm of the five main bifurcations (`tools/postproc/bifurcation_angles.py`, `bifurcation_wss.py`).
 
 `D1_R_results_wall-fields_preliminary-fluent-meshing_20261101.npz`: wall vertices (m), faces, WSS and static pressure per face from the round-3 run, written by `tools/postproc/export_wall_fields.py`; read by `tools/postproc/plot_results.py`, which makes the figures in `results/comparison/`. Per-bifurcation metrics (apex, daughters, WSS gradient, relative WSS) are still to be extracted.
+## 02/12/2026 prism-transition comparison
+
+The before-and-after WSS fields were exported from the two 02/12/2026 Fluent solutions. Fixed-region mean and 99th-percentile WSS, quality distributions and the baseline flagged-cell map are documented in the [D1_R sensitivity record](../../../docs/16-d1-r-mesh-quality-sensitivity-20261202.md).
