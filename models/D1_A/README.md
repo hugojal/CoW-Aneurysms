@@ -1,5 +1,7 @@
 # D1_A
 
+**02/12/2026 stricter quality follow-up.** The 468,372-cell mesh reached minimum orthogonal quality 0.160667 and maximum volume-cell skewness 0.839333. [Meshing settings](2_volume-mesh/NOTES.md)
+
 **02/12/2026 mesh quality rerun.** The new mesh has 468,372 volume cells, minimum orthogonal quality 0.113100 and maximum volume-cell skewness 0.886900. Fluent converged in 97 iterations. [Meshing settings and artifact](2_volume-mesh/NOTES.md) · [Run summary](3_fluent-setup/D1_A_fluent-setup_summary_mesh-quality_20261202.json)
 
 IntrA AN208, aneurysm at the ICA terminus (+x side). State **A** (H healthy, A with aneurysm, R aneurysm removed).
