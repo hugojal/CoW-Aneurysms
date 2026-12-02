@@ -1,4 +1,4 @@
-"""Export the wall surface (vertices, faces) with WSS and pressure, and every opening's flow, from a solved case.
+"""Export the wall surface (vertices, faces) with WSS and pressure from a solved case.
 
 Run with the Python that has ansys-fluent-core (mcp/.venv of the course folder):
   python tools/postproc/export_wall_fields.py <case.cas.h5> <out.npz>
@@ -9,30 +9,34 @@ import sys
 import numpy as np
 import ansys.fluent.core as pf
 
-case, out = sys.argv[1], sys.argv[2]
-s = pf.launch_fluent(mode="solver", dimension=3, precision="double", processor_count=4, ui_mode="no_gui")
-s.settings.file.read_case_data(file_name=case)
-fd = s.fields.field_data
-sid = fd.surfaces()["wall"]["surface_id"][0]
+def export_wall_fields(session, case, out):
+    """Export one solved case using an existing Fluent solver session."""
+    session.settings.file.read_case_data(file_name=str(case))
+    fd = session.fields.field_data
+    sid = fd.surfaces()["wall"]["surface_id"][0]
+
+    def first(result):
+        return result[sid] if sid in result else next(iter(result.values()))
+
+    geo = first(fd.get_field_data(pf.SurfaceFieldDataRequest(
+        surfaces=[sid], data_types=[pf.SurfaceDataType.Vertices, pf.SurfaceDataType.FacesConnectivity])))
+    vertices = np.asarray(geo.vertices).reshape(-1, 3)
+    connectivity = geo.connectivity
+    faces = -np.ones((len(connectivity), max(map(len, connectivity))), dtype=np.int64)
+    for i, face in enumerate(connectivity):
+        faces[i, :len(face)] = face
+    values = {}
+    for field in ("wall-shear", "pressure"):
+        request = pf.ScalarFieldDataRequest(surfaces=[sid], field_name=field, node_value=False)
+        values[field] = np.asarray(first(fd.get_field_data(request))).ravel()
+    np.savez_compressed(out, vertices=vertices, faces=faces, wss=values["wall-shear"], pressure=values["pressure"])
+    print("EXPORTED", out, vertices.shape, faces.shape, values["wall-shear"].shape)
 
 
-def first(r):
-    return r[sid] if sid in r else list(r.values())[0]
-
-
-geo = first(fd.get_field_data(pf.SurfaceFieldDataRequest(
-    surfaces=[sid], data_types=[pf.SurfaceDataType.Vertices, pf.SurfaceDataType.FacesConnectivity])))
-verts = np.asarray(geo.vertices).reshape(-1, 3)
-conn = geo.connectivity
-faces = [np.asarray(f, dtype=np.int64) for f in conn]
-nmax = max(len(f) for f in faces)
-F = -np.ones((len(faces), nmax), dtype=np.int64)
-for i, f in enumerate(faces):
-    F[i, :len(f)] = f
-vals = {}
-for field in ("wall-shear", "pressure"):
-    r = first(fd.get_field_data(pf.ScalarFieldDataRequest(surfaces=[sid], field_name=field, node_value=False)))
-    vals[field] = np.asarray(r).ravel()
-np.savez_compressed(out, vertices=verts, faces=F, wss=vals["wall-shear"], pressure=vals["pressure"])
-print("EXPORTED", out, verts.shape, F.shape, vals["wall-shear"].shape)
-s.exit()
+if __name__ == "__main__":
+    case, out = sys.argv[1:]
+    session = pf.launch_fluent(mode="solver", dimension=3, precision="double", processor_count=4, ui_mode="no_gui")
+    try:
+        export_wall_fields(session, case, out)
+    finally:
+        session.exit()
