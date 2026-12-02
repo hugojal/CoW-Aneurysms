@@ -1,0 +1,74 @@
+{
+  "quality_thresholds": {
+    "orthogonal_quality_below": 0.15,
+    "skewness_above": 0.85
+  },
+  "reference_mesh": "H2_volume-mesh_fluent-meshing-3layers_mesh-quality_20261202.msh.h5",
+  "repaired_mesh": "H2_volume-mesh_fluent-meshing-3layers_prism-repair_20261202.msh.h5",
+  "quality_distributions": {
+    "before": {
+      "Orthogonal Quality": {
+        "cell_count": 479885,
+        "minimum": 0.1221277526212994,
+        "maximum": 0.9932664455718536,
+        "mean": 0.7798689598445844,
+        "cells_within_flagged_range": 8
+      },
+      "Skewness": {
+        "cell_count": 479885,
+        "minimum": 0.0008016363190036513,
+        "maximum": 0.8778722473787006,
+        "mean": 0.2190689521081609,
+        "cells_within_flagged_range": 8
+      }
+    },
+    "after": {
+      "Orthogonal Quality": {
+        "cell_count": 479885,
+        "minimum": 0.160572797447341,
+        "maximum": 0.9932664455718536,
+        "mean": 0.7798653710445069,
+        "cells_within_flagged_range": 0
+      },
+      "Skewness": {
+        "cell_count": 479885,
+        "minimum": 0.0008016363190036513,
+        "maximum": 0.839427202552659,
+        "mean": 0.2190726634499663,
+        "cells_within_flagged_range": 0
+      }
+    }
+  },
+  "reference_flagged_cell_map": {
+    "file": "H2_results_low-quality-cells_mesh-quality_20261202.vtp",
+    "point_units": "m",
+    "position": "arithmetic mean of the cell vertices",
+    "total_unique_cells": 8,
+    "by_cell_type": {
+      "tetrahedron": 8
+    },
+    "median_distance_to_wall_mm": 0.1661715689719705,
+    "within_0_2_mm_of_wall": 5,
+    "inside_any_wss_sphere": 0,
+    "count_in_each_wss_sphere": {
+      "ICA terminus L": 0,
+      "MCA bifurcation L": 0,
+      "ICA terminus R": 0,
+      "MCA bifurcation R": 0,
+      "Basilar tip": 0
+    }
+  },
+  "cap_area_changes_pct": {
+    "outlet_pca_r_1": 0.0,
+    "outlet_pca_l_1": 0.0,
+    "outlet_mca_r_2": 0.0,
+    "outlet_mca_r_1": 0.0,
+    "outlet_mca_l_2": 0.0,
+    "outlet_mca_l_1": 0.0,
+    "outlet_aca_2": 0.0,
+    "outlet_aca_1": 0.0,
+    "inlet_ica_r": 0.0,
+    "inlet_ica_l": 0.0,
+    "inlet_ba": 0.0
+  }
+}
