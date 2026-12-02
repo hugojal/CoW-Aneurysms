@@ -1,6 +1,6 @@
 # D2_A
 
-**02/12/2026 mesh quality rerun.** The new mesh has 466,044 volume cells, minimum orthogonal quality 0.120011 and maximum volume-cell skewness 0.879989. [Meshing settings and artifact](2_volume-mesh/NOTES.md)
+**02/12/2026 mesh quality rerun.** The new mesh has 466,044 volume cells, minimum orthogonal quality 0.120011 and maximum volume-cell skewness 0.879989. Fluent converged in 99 iterations. [Meshing settings and artifact](2_volume-mesh/NOTES.md) · [Run summary](3_fluent-setup/D2_A_fluent-setup_summary_mesh-quality_20261202.json)
 
 IntrA AN213, aneurysm at the MCA bifurcation (-x side). State **A** (H healthy, A with aneurysm, R aneurysm removed).
 
