@@ -1,5 +1,7 @@
 # H1
 
+**02/12/2026 mesh quality rerun.** The refined model has 485,142 volume cells, minimum orthogonal quality 0.128533 and maximum volume-cell skewness 0.871467. [Meshing settings and artifact](2_volume-mesh/NOTES.md)
+
 H1 is the healthy comparison slot. The owner confirms that the 06/11 STL labelled `CoW_patient_68years.stl` and the shared IXI subject `IXI072-HH-2324-MRA` are from the same participant. The active geometry was regenerated directly from the shared IXI MRA; the legacy STL is an earlier, separate processing of that participant and is not CFD-ready. IXI describes its cohort as normal, healthy participants.
 
 | Step | Commit message starts with | Status | Files |
