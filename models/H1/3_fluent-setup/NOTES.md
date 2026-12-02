@@ -1,4 +1,10 @@
-# H1 Fluent setup — run 16/11/2026 on the mesh with the right MCA split: converged in 165 iterations (`H1_fluent-setup_steady-carreau_preliminary-round4_tube-rebuild_mca-split_20261116.cas.h5`, not in git; summary and transcript are). Results: `../README.md`. Older text follows (setup-only case without the right split).
+# H1 Fluent rerun — 02/12/2026
+
+Fluent 2026 R1 solved the [refined volume mesh](../2_volume-mesh/NOTES.md) directly as a prism/tetrahedral mesh. The round-4 parabolic inflow, steady Carreau model and 0 Pa outlets were used. The solver mesh check passed on 485,142 cells. It converged in **327 iterations**, with a final continuity residual of 9.9684 × 10⁻⁶ and mass imbalance of 0.00000530%. Area-weighted mean wall shear stress was 7.418 Pa and mean wall static pressure was 1057.1 Pa. [Run summary](H1_fluent-setup_summary_mesh-quality_20261202.json)
+
+## H1 round-4 run — 16/11/2026
+
+The mesh with the right MCA split converged in 165 iterations (`H1_fluent-setup_steady-carreau_preliminary-round4_tube-rebuild_mca-split_20261116.cas.h5`). [Run summary](H1_fluent-setup_summary_preliminary-round4_tube-rebuild_mca-split_20261116.json)
 
 # H1 Fluent setup (older) — current: `H1_fluent-setup_steady-carreau_tube-rebuild_20261115.cas.h5` (setup only, not solved)
 
@@ -10,3 +16,4 @@
 - **No initialisation or iterations** in the setup-only case. The case file is not in git (`.gitignore`); regenerate it with the command above. Transcript: `H1_fluent-setup_transcript_tube-rebuild_20261115.txt`.
 
 The 15/11 case made from the thr025 mesh is in `archive/superseded/H1/3_fluent-setup/`.
+
