@@ -1,4 +1,8 @@
-# D2_R fluent-setup — 01/11/2026 (round 4, current run, preliminary)
+# D2_R Fluent rerun — 02/12/2026
+
+Fluent 2026 R1 solved the [refined volume mesh](../2_volume-mesh/NOTES.md) directly. The round-4 parabolic inflow, steady Carreau model and 0 Pa outlets were used. The solver mesh check passed on 448,317 cells. It converged in **99 iterations**, with a final continuity residual of 9.2733 × 10⁻⁶ and mass imbalance of 0.00000741%. Area-weighted mean wall shear stress was 4.244 Pa and mean wall static pressure was 507.3 Pa. [Run summary](D2_R_fluent-setup_summary_mesh-quality_20261202.json)
+
+## Round-4 reference — 01/11/2026
 
 `tools/fluent-setup/setup_steady_cow.py D2_R models/D2_R/2_volume-mesh/D2_R_volume-mesh_fluent-meshing-3layers_20261101.msh.h5 models/D2_A/1_surface/D2_A_openings_aca2-open_20261101.json models/D2_R/3_fluent-setup --poly --profile parabolic --profile-dir BC/profiles --tag _preliminary-round4_20261101` (from the repo root): as round 3 (steady laminar, Carreau, 9.9 mL/s split by inlet area, 0 Pa outlets, coupled second order) but with a **parabolic inlet profile** (same mean velocity per inlet, `BC/profiles/D2_R_inlet-profile_parabolic_preliminary-round4_20261101.prof`).
 
