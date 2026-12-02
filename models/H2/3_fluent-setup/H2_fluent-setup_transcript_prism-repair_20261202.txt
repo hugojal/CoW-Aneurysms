@@ -1,0 +1,467 @@
+Transcript Start Time:  15:46:13, 02 Dec 2026 Hora estándar romance 
+Current Directory: "C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\.venv\all-model-quality-study\H2"
+
+Build Time: Feb  2 2026 16:32:00 EST  Build Id: 10262 
+Executable Path: C:/PROGRA~1/ANSYSI~1/ANSYSS~1/v261/fluent/ntbin/win64/fluent.exe
+
+-------------------------------------------------------------------------------
+ID    Hostname    Core  O.S.         PID    CPU Model Name                    
+-------------------------------------------------------------------------------
+n3    HugoLaptop  4/16  Windows-x64  7800   AMD Ryzen AI 7 350 w/ Radeon 860M 
+n2    HugoLaptop  3/16  Windows-x64  53496  AMD Ryzen AI 7 350 w/ Radeon 860M 
+n1    HugoLaptop  2/16  Windows-x64  3936   AMD Ryzen AI 7 350 w/ Radeon 860M 
+n0*   HugoLaptop  1/16  Windows-x64  49992  AMD Ryzen AI 7 350 w/ Radeon 860M 
+host  HugoLaptop        Windows-x64  53356  AMD Ryzen AI 7 350 w/ Radeon 860M 
+
+MPI Option Selected: intel
+Selected system interconnect: default
+-------------------------------------------------------------------------------
+
+Cortex Process ID: 57316 
+License Server Path: () 
+Fast-loading "C:\PROGRA~1\ANSYSI~1\ANSYSS~1\v261\fluent\fluent26.1.0\\addons\afd\lib\hdfio.bin"
+Done.
+
+Reading from HugoLaptop:"C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\.venv\all-model-quality-study\H2-initial.msh.h5" in NODE0 mode ...
+  Reading mesh ...
+      479885 cells,     1 cell zone  ...
+         479885 mixed cells,  zone id: 3732
+     1051761 faces,    13 face zones ...
+        1004888 mixed interior faces,  zone id: 3739
+          45703 triangular wall faces,  zone id: 13
+            122 mixed pressure-outlet faces,  zone id: 12
+            104 mixed pressure-outlet faces,  zone id: 11
+             62 mixed pressure-outlet faces,  zone id: 10
+             68 mixed pressure-outlet faces,  zone id: 9
+            100 mixed pressure-outlet faces,  zone id: 8
+             88 mixed pressure-outlet faces,  zone id: 7
+             88 mixed pressure-outlet faces,  zone id: 6
+            116 mixed pressure-outlet faces,  zone id: 5
+            170 mixed velocity-inlet faces,  zone id: 4
+            156 mixed velocity-inlet faces,  zone id: 3
+             96 mixed velocity-inlet faces,  zone id: 2
+      139541 nodes,    14 node zones ...
+
+Building...
+     mesh
+	auto partitioning mesh by Metis (fast),
+	distributing mesh
+		parts....,
+		faces....,
+		nodes....,
+		cells....,
+        bandwidth reduction using Reverse Cuthill-McKee: 117909/842 = 140.034
+  Reading boundary layer flags ...
+  Done.
+
+     materials,
+     interface,
+     domains,
+     zones,
+	Skipping thread 16 of domain 1 (not referenced by grid).
+	Skipping thread 18 of domain 1 (not referenced by grid).
+	Skipping thread 20 of domain 1 (not referenced by grid).
+	Skipping thread 22 of domain 1 (not referenced by grid).
+	Skipping thread 24 of domain 1 (not referenced by grid).
+	Skipping thread 26 of domain 1 (not referenced by grid).
+	Skipping thread 28 of domain 1 (not referenced by grid).
+	Skipping thread 30 of domain 1 (not referenced by grid).
+	Skipping thread 32 of domain 1 (not referenced by grid).
+	Skipping thread 34 of domain 1 (not referenced by grid).
+	Skipping thread 36 of domain 1 (not referenced by grid).
+	Skipping thread 38 of domain 1 (not referenced by grid).
+	Skipping thread 39 of domain 1 (not referenced by grid).
+	interior--wall
+	wall:1
+	outlet_pca_r_1
+	outlet_pca_l_1
+	outlet_mca_r_2
+	outlet_mca_r_1
+	outlet_mca_l_2
+	outlet_mca_l_1
+	outlet_aca_2
+	outlet_aca_1
+	inlet_ica_r
+	inlet_ica_l
+	inlet_ba
+	wall
+     parallel,
+Done.
+Mesh is now scaled to meters.
+Re-partitioning the mesh as its not evenly distributed.
+/parallel/partition/method metis ,
+>> Dividing domain into 4 partitions using Metis.
+   Time = 0.124 seconds.
+   Done.
+
+>> 4 Stored Partitions:
+   ----------------------------------------------------------------------
+   Collective Partition Statistics:        Minimum   Maximum   Total     
+   ----------------------------------------------------------------------
+   Cell count                              116503    122596    479885    
+   Mean cell count deviation               -2.9%     2.2%      
+   Partition boundary cell count           325       575       1817      
+   Partition boundary cell count ratio     0.3%      0.5%      0.4%      
+
+   Face count                              260166    268877    1051761   
+   Mean face count deviation               -1.1%     2.2%      
+   Partition boundary face count           360       616       976       
+   Partition boundary face count ratio     0.1%      0.2%      0.1%      
+
+   Cell weights                            1e+06     1e+06     5e+06     
+   Mean cell weight deviation              -2.9%     2.2%      
+
+   Partition neighbor count                1         2         
+   ----------------------------------------------------------------------
+   Partition Method                        Metis                                
+   Stored Partition Count                  4                                    
+Done.
+
+   Smoothing partition boundaries.../parallel/partition/use-stored
+Migrating partitions to compute-nodes.
+>> 4 Active Partitions:
+    P   Cells I-Cells Cell Ratio   Faces I-Faces Face Ratio Neighbors Load  Ext Cells
+    0  118380     575      0.005  268877     616      0.002         2    1        554
+    1  122596     350      0.003  260166     360      0.001         1    1        338
+    2  122406     325      0.003  260680     364      0.001         1    1        336
+    3  116503     567      0.005  263014     612      0.002         2    1        589
+
+   ----------------------------------------------------------------------
+   Collective Partition Statistics:        Minimum   Maximum   Total     
+   ----------------------------------------------------------------------
+   Cell count                              116503    122596    479885    
+   Mean cell count deviation               -2.9%     2.2%      
+   Partition boundary cell count           325       575       1817      
+   Partition boundary cell count ratio     0.3%      0.5%      0.4%      
+
+   Face count                              260166    268877    1051761   
+   Mean face count deviation               -1.1%     2.2%      
+   Partition boundary face count           360       616       976       
+   Partition boundary face count ratio     0.1%      0.2%      0.1%      
+
+   Partition neighbor count                1         2         
+   ----------------------------------------------------------------------
+   Partition Method                        Metis                                
+   Stored Partition Count                  4                                    
+Done.
+
+ Domain Extents:
+   x-coordinate: min (m) = -5.175739e-02, max (m) = 4.771582e-02
+   y-coordinate: min (m) = -3.117329e-02, max (m) = 4.030968e-02
+   z-coordinate: min (m) = -1.839691e-02, max (m) = 2.460793e-02
+ Volume statistics:
+   minimum volume (m3): 1.682871e-13
+   maximum volume (m3): 4.584715e-11
+     total volume (m3): 4.539936e-06
+ Face area statistics:
+   minimum face area (m2): 3.940242e-09
+   maximum face area (m2): 3.423408e-07
+ Checking mesh.........................................
+ Done.
+
+Mesh Quality:
+
+Minimum Orthogonal Quality =  1.60573e-01 cell 1120 on zone 3732 (ID: 86531 on partition: 0) at location (-4.20250e-02,  1.80480e-03,  1.23171e-02)
+
+
+Maximum Aspect Ratio =  2.74721e+01 cell 54459 on zone 3732 (ID: 251171 on partition: 2) at location (-1.65789e-02,  1.64295e-02, -1.77147e-02)
+
+Reading "C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\.venv\all-model-quality-study\H2\H2_inlet-profile_parabolic_prism-repair_20261202.prof"...
+
+
+Reading profile file...
+      96 "prof_inlet_ba" point-profile points, x, y, z, vel.
+     156 "prof_inlet_ica_l" point-profile points, x, y, z, vel.
+     170 "prof_inlet_ica_r" point-profile points, x, y, z, vel.
+
+
+ Green-Gauss Node-Based will be used
+Writing to HugoLaptop:"C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\.venv\all-model-quality-study\H2\H2_fluent-setup_steady-carreau_prism-repair_20261202.cas.h5" in NODE0 mode and compression level 1 ...
+Grouping cells for Laplace smoothing ...
+  Done.      479885 cells,     1 zone  ...
+     1051761 faces,    13 zones ...
+      139541 nodes,     1 zone  ...
+  Done.
+
+  Writing boundary layer flags ...
+  Done.
+  Writing data for "prof_inlet_ica_r" profile.
+  Writing data for "prof_inlet_ica_l" profile.
+  Writing data for "prof_inlet_ba" profile.
+Done.
+
+Initialize using the hybrid initialization method.
+
+Checking case topology... 
+-This case has both inlets & outlets 
+-Pressure information is not available at the boundaries.
+ Case will be initialized with constant pressure
+
+	iter		scalar-0
+
+	1		1.000000e+00
+	2		1.187805e-04
+	3		1.614506e-05
+	4		3.838064e-06
+	5		5.746584e-06
+	6		1.635814e-06
+	7		1.026479e-05
+	8		1.556506e-06
+	9		6.612780e-07
+	10		4.347166e-06
+
+Hybrid initialization is done.
+
+Warning: convergence tolerance of 1.000000e-06 not reached
+during Hybrid Initialization.
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+     1  1.0000e+00  2.1483e-02  2.2983e-02  1.9092e-02  0:18:03  799
+     2  1.0000e+00  8.9076e-03  9.3564e-03  7.9222e-03  0:17:33  798
+     3  7.3992e-01  3.1906e-03  3.2390e-03  2.7867e-03  0:16:28  797
+     4  6.1562e-01  1.9898e-03  2.0431e-03  1.7565e-03  0:15:33  796
+     5  5.0660e-01  1.4362e-03  1.4672e-03  1.2735e-03  0:14:58  795
+     6  4.1462e-01  1.1244e-03  1.1476e-03  1.0062e-03  0:14:22  794
+     7  3.3768e-01  9.1626e-04  9.3020e-04  8.2555e-04  0:13:55  793
+     8  2.7652e-01  7.7240e-04  7.7338e-04  6.9532e-04  0:13:37  792
+     9  2.3054e-01  6.7205e-04  6.6545e-04  6.0333e-04  0:13:55  791
+    10  2.0129e-01  6.5755e-04  6.4062e-04  5.9137e-04  0:15:29  790
+    11  1.7672e-01  5.5990e-04  5.5428e-04  5.1580e-04  0:15:14  789
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    12  1.5655e-01  5.0167e-04  5.0541e-04  4.7158e-04  0:14:37  788
+    13  1.4080e-01  4.6435e-04  4.7411e-04  4.4296e-04  0:14:04  787
+    14  1.2661e-01  4.2143e-04  4.3720e-04  4.0850e-04  0:13:44  786
+    15  1.1405e-01  3.8221e-04  4.0320e-04  3.7477e-04  0:13:22  785
+    16  1.0215e-01  3.3955e-04  3.6374e-04  3.3533e-04  0:13:02  784
+    17  9.1168e-02  2.9923e-04  3.2443e-04  2.9556e-04  0:12:49  783
+    18  8.1248e-02  2.6301e-04  2.8699e-04  2.5869e-04  0:12:43  782
+    19  7.1939e-02  2.3056e-04  2.5126e-04  2.2473e-04  0:12:40  781
+    20  6.3678e-02  2.0277e-04  2.2002e-04  1.9648e-04  0:12:30  780
+    21  5.6660e-02  1.7999e-04  1.9387e-04  1.7347e-04  0:12:24  779
+    22  5.0698e-02  1.6082e-04  1.7134e-04  1.5417e-04  0:12:18  778
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    23  4.5737e-02  1.4571e-04  1.5284e-04  1.3891e-04  0:12:08  777
+    24  4.1495e-02  1.3326e-04  1.3775e-04  1.2688e-04  0:12:01  776
+    25  3.7812e-02  1.2192e-04  1.2512e-04  1.1654e-04  0:11:56  775
+    26  3.4572e-02  1.1143e-04  1.1418e-04  1.0679e-04  0:11:52  774
+    27  3.1688e-02  1.0219e-04  1.0503e-04  9.7834e-05  0:12:17  773
+    28  2.9138e-02  9.3605e-05  9.6762e-05  8.9378e-05  0:12:39  772
+    29  2.6885e-02  8.5829e-05  8.9353e-05  8.1454e-05  0:12:40  771
+    30  2.4856e-02  7.8912e-05  8.2471e-05  7.4014e-05  0:12:44  770
+    31  2.3007e-02  7.3048e-05  7.6387e-05  6.7591e-05  0:12:36  769
+    32  2.1423e-02  6.8195e-05  7.1156e-05  6.2138e-05  0:13:09  768
+    33  2.0085e-02  6.4276e-05  6.6830e-05  5.7593e-05  0:12:54  767
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    34  1.9006e-02  6.0953e-05  6.3105e-05  5.3887e-05  0:12:47  766
+    35  1.8071e-02  5.7936e-05  5.9701e-05  5.0587e-05  0:13:27  765
+    36  1.7227e-02  5.5035e-05  5.6382e-05  4.7523e-05  0:13:11  764
+    37  1.6439e-02  5.2094e-05  5.3105e-05  4.4679e-05  0:13:09  763
+    38  1.5628e-02  4.8936e-05  4.9785e-05  4.1846e-05  0:13:02  762
+    39  1.4785e-02  4.5585e-05  4.6430e-05  3.9067e-05  0:13:00  761
+    40  1.3929e-02  4.2321e-05  4.3134e-05  3.6351e-05  0:13:13  760
+    41  1.3039e-02  3.9085e-05  3.9941e-05  3.3639e-05  0:13:07  759
+    42  1.2154e-02  3.6056e-05  3.6941e-05  3.1007e-05  0:13:10  758
+    43  1.1297e-02  3.3220e-05  3.4136e-05  2.8539e-05  0:13:13  757
+    44  1.0468e-02  3.0555e-05  3.1468e-05  2.6211e-05  0:12:59  756
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    45  9.6818e-03  2.8084e-05  2.8943e-05  2.4075e-05  0:12:45  755
+    46  8.9369e-03  2.5825e-05  2.6590e-05  2.2131e-05  0:12:32  754
+    47  8.2355e-03  2.3761e-05  2.4437e-05  2.0403e-05  0:12:25  753
+    48  7.5806e-03  2.1820e-05  2.2423e-05  1.8821e-05  0:12:32  752
+    49  6.9801e-03  2.0054e-05  2.0559e-05  1.7374e-05  0:12:52  751
+    50  6.4351e-03  1.8429e-05  1.8830e-05  1.6034e-05  0:12:37  750
+    51  5.9419e-03  1.6903e-05  1.7217e-05  1.4782e-05  0:12:27  749
+    52  5.4869e-03  1.5506e-05  1.5744e-05  1.3641e-05  0:13:54  748
+    53  5.0643e-03  1.4210e-05  1.4395e-05  1.2583e-05  0:13:37  747
+    54  4.6760e-03  1.3031e-05  1.3155e-05  1.1594e-05  0:13:21  746
+    55  4.3183e-03  1.1974e-05  1.2031e-05  1.0699e-05  0:13:11  745
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    56  3.9864e-03  1.1011e-05  1.1018e-05  9.8798e-06  0:13:37  744
+    57  3.6817e-03  1.0141e-05  1.0110e-05  9.1190e-06  0:13:18  743
+    58  3.4010e-03  9.3523e-06  9.2898e-06  8.4163e-06  0:13:04  742
+    59  3.1434e-03  8.6445e-06  8.5571e-06  7.7638e-06  0:13:03  741
+    60  2.9062e-03  7.9984e-06  7.8941e-06  7.1569e-06  0:12:55  740
+    61  2.6881e-03  7.4099e-06  7.2949e-06  6.5957e-06  0:12:57  739
+    62  2.4865e-03  6.8605e-06  6.7479e-06  6.0728e-06  0:12:48  738
+    63  2.2993e-03  6.3491e-06  6.2444e-06  5.5860e-06  0:12:36  737
+    64  2.1252e-03  5.8697e-06  5.7766e-06  5.1346e-06  0:12:43  736
+    65  1.9627e-03  5.4191e-06  5.3437e-06  4.7164e-06  0:12:43  735
+    66  1.8103e-03  4.9947e-06  4.9391e-06  4.3299e-06  0:12:41  734
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    67  1.6680e-03  4.5977e-06  4.5636e-06  3.9749e-06  0:12:25  733
+    68  1.5355e-03  4.2261e-06  4.2112e-06  3.6499e-06  0:13:31  732
+    69  1.4119e-03  3.8800e-06  3.8818e-06  3.3509e-06  0:13:04  731
+    70  1.2973e-03  3.5594e-06  3.5730e-06  3.0776e-06  0:12:51  730
+    71  1.1916e-03  3.2641e-06  3.2856e-06  2.8279e-06  0:13:05  729
+    72  1.0941e-03  2.9936e-06  3.0180e-06  2.6005e-06  0:13:00  728
+    73  1.0046e-03  2.7447e-06  2.7693e-06  2.3949e-06  0:12:44  727
+    74  9.2217e-04  2.5162e-06  2.5387e-06  2.2093e-06  0:12:31  726
+    75  8.4616e-04  2.3073e-06  2.3254e-06  2.0408e-06  0:12:20  725
+    76  7.7647e-04  2.1162e-06  2.1289e-06  1.8876e-06  0:12:28  724
+    77  7.1293e-04  1.9425e-06  1.9488e-06  1.7477e-06  0:12:21  723
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    78  6.5477e-04  1.7847e-06  1.7835e-06  1.6196e-06  0:12:25  722
+    79  6.0167e-04  1.6410e-06  1.6322e-06  1.5010e-06  0:12:25  721
+    80  5.5302e-04  1.5111e-06  1.4942e-06  1.3912e-06  0:12:18  720
+    81  5.0849e-04  1.3935e-06  1.3680e-06  1.2889e-06  0:12:17  719
+    82  4.6765e-04  1.2867e-06  1.2525e-06  1.1945e-06  0:12:22  718
+    83  4.3023e-04  1.1901e-06  1.1471e-06  1.1071e-06  0:12:10  717
+    84  3.9597e-04  1.1019e-06  1.0510e-06  1.0257e-06  0:11:59  716
+    85  3.6466e-04  1.0211e-06  9.6334e-07  9.4998e-07  0:11:48  715
+    86  3.3595e-04  9.4709e-07  8.8328e-07  8.7902e-07  0:11:42  714
+    87  3.0958e-04  8.7895e-07  8.0999e-07  8.1248e-07  0:11:42  713
+    88  2.8536e-04  8.1610e-07  7.4309e-07  7.5021e-07  0:11:37  712
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+    89  2.6304e-04  7.5789e-07  6.8205e-07  6.9175e-07  0:11:29  711
+    90  2.4245e-04  7.0389e-07  6.2670e-07  6.3709e-07  0:11:24  710
+    91  2.2342e-04  6.5362e-07  5.7652e-07  5.8595e-07  0:11:21  709
+    92  2.0579e-04  6.0674e-07  5.3095e-07  5.3834e-07  0:11:19  708
+    93  1.8953e-04  5.6293e-07  4.8951e-07  4.9418e-07  0:11:14  707
+    94  1.7450e-04  5.2191e-07  4.5174e-07  4.5334e-07  0:11:10  706
+    95  1.6062e-04  4.8361e-07  4.1711e-07  4.1560e-07  0:11:07  705
+    96  1.4779e-04  4.4771e-07  3.8535e-07  3.8075e-07  0:11:07  704
+    97  1.3594e-04  4.1422e-07  3.5615e-07  3.4874e-07  0:11:08  703
+    98  1.2498e-04  3.8290e-07  3.2919e-07  3.1936e-07  0:11:21  702
+    99  1.1487e-04  3.5383e-07  3.0434e-07  2.9245e-07  0:11:37  701
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+   100  1.0554e-04  3.2674e-07  2.8135e-07  2.6783e-07  0:11:30  700
+   101  9.6924e-05  3.0150e-07  2.6005e-07  2.4543e-07  0:11:24  699
+   102  8.8984e-05  2.7804e-07  2.4026e-07  2.2506e-07  0:11:21  698
+   103  8.1678e-05  2.5626e-07  2.2193e-07  2.0658e-07  0:11:36  697
+   104  7.4975e-05  2.3615e-07  2.0499e-07  1.8984e-07  0:11:08  696
+   105  6.8827e-05  2.1760e-07  1.8935e-07  1.7463e-07  0:10:42  695
+   106  6.3202e-05  2.0054e-07  1.7491e-07  1.6089e-07  0:10:24  694
+   107  5.8054e-05  1.8486e-07  1.6153e-07  1.4846e-07  0:10:08  693
+   108  5.3357e-05  1.7047e-07  1.4913e-07  1.3722e-07  0:09:53  692
+   109  4.9074e-05  1.5729e-07  1.3772e-07  1.2706e-07  0:09:47  691
+   110  4.5164e-05  1.4525e-07  1.2722e-07  1.1784e-07  0:09:40  690
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+   111  4.1600e-05  1.3424e-07  1.1757e-07  1.0940e-07  0:09:31  689
+   112  3.8350e-05  1.2416e-07  1.0872e-07  1.0166e-07  0:09:25  688
+   113  3.5384e-05  1.1499e-07  1.0059e-07  9.4532e-08  0:09:21  687
+   114  3.2682e-05  1.0662e-07  9.3129e-08  8.7962e-08  0:09:20  686
+   115  3.0223e-05  9.9027e-08  8.6318e-08  8.1911e-08  0:09:17  685
+   116  2.7983e-05  9.2112e-08  8.0100e-08  7.6328e-08  0:09:17  684
+   117  2.5939e-05  8.5836e-08  7.4431e-08  7.1182e-08  0:09:12  683
+   118  2.4076e-05  8.0144e-08  6.9274e-08  6.6435e-08  0:09:10  682
+   119  2.2377e-05  7.4982e-08  6.4582e-08  6.2052e-08  0:09:13  681
+   120  2.0833e-05  7.0307e-08  6.0319e-08  5.8016e-08  0:09:12  680
+   121  1.9429e-05  6.6089e-08  5.6448e-08  5.4299e-08  0:09:09  679
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+   122  1.8154e-05  6.2282e-08  5.2934e-08  5.0877e-08  0:09:08  678
+   123  1.6996e-05  5.8849e-08  4.9749e-08  4.7729e-08  0:09:09  677
+   124  1.5947e-05  5.5759e-08  4.6872e-08  4.4836e-08  0:09:13  676
+   125  1.4999e-05  5.2982e-08  4.4267e-08  4.2188e-08  0:09:17  675
+   126  1.4142e-05  5.0495e-08  4.1910e-08  3.9765e-08  0:09:19  674
+   127  1.3368e-05  4.8274e-08  3.9782e-08  3.7553e-08  0:09:26  673
+   128  1.2671e-05  4.6294e-08  3.7867e-08  3.5541e-08  0:09:27  672
+   129  1.2043e-05  4.4536e-08  3.6148e-08  3.3715e-08  0:09:29  671
+   130  1.1479e-05  4.2981e-08  3.4623e-08  3.2060e-08  0:09:33  670
+   131  1.0974e-05  4.1614e-08  3.3269e-08  3.0568e-08  0:10:46  669
+   132  1.0524e-05  4.0422e-08  3.2069e-08  2.9226e-08  0:10:29  668
+
+  iter  continuity  x-velocity  y-velocity  z-velocity     time/iter
+   133  1.0124e-05  3.9388e-08  3.1008e-08  2.8021e-08  0:10:21  667
+   134  9.7705e-06  3.8495e-08  3.0079e-08  2.6944e-08  0:10:13  666
+!  134 solution is converged
+
+Writing to HugoLaptop:"C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\.venv\all-model-quality-study\H2\H2_fluent-setup_steady-carreau_prism-repair_20261202.cas.h5" in NODE0 mode and compression level 1 ...
+Grouping cells for Laplace smoothing ...
+      479885 cells,     1 zone  ...
+     1051761 faces,    13 zones ...
+      139541 nodes,     1 zone  ...
+  Done.
+
+  Writing boundary layer flags ...
+  Done.
+  Writing data for "prof_inlet_ica_r" profile.
+  Writing data for "prof_inlet_ica_l" profile.
+  Writing data for "prof_inlet_ba" profile.
+Done.
+
+Writing to HugoLaptop:"C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\.venv\all-model-quality-study\H2\H2_fluent-setup_steady-carreau_prism-repair_20261202.dat.h5" in NODE0 mode and compression level 1 ...
+  Writing results.
+Done.
+
+                  Mass Flow Rate               [kg/s]
+-------------------------------- --------------------
+                        inlet_ba         0.0019877193
+                     inlet_ica_l         0.0038652005
+                     inlet_ica_r         0.0046410645
+                    outlet_aca_1          -0.00185873
+                    outlet_aca_2        -0.0016656805
+                  outlet_mca_l_1        -0.0010921081
+                  outlet_mca_l_2        -0.0014944112
+                  outlet_mca_r_1       -0.00083976491
+                  outlet_mca_r_2       -0.00039655134
+                  outlet_pca_l_1        -0.0013466393
+                  outlet_pca_r_1        -0.0018000935
+                ---------------- --------------------
+                             Net        5.4933879e-09
+Available surfaces: (wall_surf area_inlet_ica_r area_inlet_ica_l area_inlet_ba inlet_ba inlet_ica_l inlet_ica_r outlet_aca_1 outlet_aca_2 outlet_mca_l_1 outlet_mca_l_2 outlet_mca_r_1 outlet_mca_r_2 outlet_pca_l_1 outlet_pca_r_1 wall)
+
+           Area-Weighted Average
+               Wall Shear Stress                 [Pa]
+-------------------------------- --------------------
+                       wall_surf            4.4742144
+Available surfaces: (wall_surf area_inlet_ica_r area_inlet_ica_l area_inlet_ba inlet_ba inlet_ica_l inlet_ica_r outlet_aca_1 outlet_aca_2 outlet_mca_l_1 outlet_mca_l_2 outlet_mca_r_1 outlet_mca_r_2 outlet_pca_l_1 outlet_pca_r_1 wall)
+
+         Maximum of Facet Values
+               Wall Shear Stress                 [Pa]
+-------------------------------- --------------------
+                       wall_surf            55.324745
+Available surfaces: (wall_surf area_inlet_ica_r area_inlet_ica_l area_inlet_ba inlet_ba inlet_ica_l inlet_ica_r outlet_aca_1 outlet_aca_2 outlet_mca_l_1 outlet_mca_l_2 outlet_mca_r_1 outlet_mca_r_2 outlet_pca_l_1 outlet_pca_r_1 wall)
+
+           Area-Weighted Average
+                 Static Pressure                 [Pa]
+-------------------------------- --------------------
+                       wall_surf            737.98178
+Available surfaces: (wall_surf area_inlet_ica_r area_inlet_ica_l area_inlet_ba inlet_ba inlet_ica_l inlet_ica_r outlet_aca_1 outlet_aca_2 outlet_mca_l_1 outlet_mca_l_2 outlet_mca_r_1 outlet_mca_r_2 outlet_pca_l_1 outlet_pca_r_1 wall)
+
+         Maximum of Facet Values
+                 Static Pressure                 [Pa]
+-------------------------------- --------------------
+                       wall_surf            1230.5875
+
+Mesh Quality:
+
+Minimum Orthogonal Quality =  1.60573e-01 cell 1120 on zone 3732 (ID: 86531 on partition: 0) at location (-4.20250e-02,  1.80480e-03,  1.23171e-02)
+
+
+Maximum Aspect Ratio =  2.74721e+01 cell 54459 on zone 3732 (ID: 251171 on partition: 2) at location (-1.65789e-02,  1.64295e-02, -1.77147e-02)
+
+Writing to HugoLaptop:"C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\.venv\all-model-quality-study\H2\H2_fluent-setup_steady-carreau_prism-repair_20261202.cas.h5" in NODE0 mode and compression level 1 ...
+Grouping cells for Laplace smoothing ...
+      479885 cells,     1 zone  ...
+     1051761 faces,    13 zones ...
+      139541 nodes,     1 zone  ...
+  Done.
+
+  Writing boundary layer flags ...
+  Done.
+  Writing data for "prof_inlet_ica_r" profile.
+  Writing data for "prof_inlet_ica_l" profile.
+  Writing data for "prof_inlet_ba" profile.
+Done.
+
+Writing to HugoLaptop:"C:\Users\hugoj\Desktop\UNI\3er\MOs\Project\.venv\all-model-quality-study\H2\H2_fluent-setup_steady-carreau_prism-repair_20261202.dat.h5" in NODE0 mode and compression level 1 ...
+  Writing results.
+Done.
+Shutting down Server...
+Services Shutdown...Done.
+Server Shutdown...Done.
+Queue Cleared...Done.
+Shutdown Complete.
+Transcript Stop Time:  15:49:22, 02 Dec 2026 Hora estándar romance 
+Total Transcript Time: 3 Minute 9 Second.

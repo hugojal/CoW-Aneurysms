@@ -1,6 +1,6 @@
 # H2 — healthy model, 58-year-old MRA
 
-**02/12/2026 stricter quality follow-up.** The 479,885-cell mesh reached minimum orthogonal quality 0.160573 and maximum volume-cell skewness 0.839427. [Meshing settings](2_volume-mesh/NOTES.md)
+**02/12/2026 stricter quality follow-up.** The 479,885-cell mesh reached minimum orthogonal quality 0.160573 and maximum volume-cell skewness 0.839427. [Meshing settings](2_volume-mesh/NOTES.md) · [Converged Fluent run](3_fluent-setup/H2_fluent-setup_summary_prism-repair_20261202.json)
 
 **02/12/2026 mesh quality rerun.** The refined model has 479,885 volume cells, minimum orthogonal quality 0.122128 and maximum volume-cell skewness 0.877872. Fluent converged in 132 iterations. [Meshing settings and artifact](2_volume-mesh/NOTES.md) · [Run summary](3_fluent-setup/H2_fluent-setup_summary_mesh-quality_20261202.json)
 
