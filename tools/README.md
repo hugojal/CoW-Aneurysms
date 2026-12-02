@@ -21,4 +21,6 @@ Other programs used by hand: **Meshmixer** (surface repair, optional neck fill),
 Scripts find the repo root from their own location, so run them from anywhere, for example
 `python tools/aneurysm-removal/finish_removed.py AN208 <in.stl> models/D1_R/1_surface meshmixer-fill_YYYYMMDD`.
 
+For volume-mesh quality checks, `watertight_mesh.py --volume-max <mm>` sets a separate maximum tetrahedral cell length. `--stairstep-exposed-quads` uses Fluent's prism stair-stepping option to avoid transition pyramids at exposed prism quads. `--improve-oq <target>` runs Fluent's Improve Volume Mesh task after generation. `--report-quality` prints Fluent's volume-cell limits for orthogonal quality, skewness and aspect ratio. Each row begins with cell count, minimum, maximum and mean. Check those limits before solving and verify the actual solved cell count and minimum orthogonal quality in the solver transcript.
+
 ParaView videos and captures for the six models: run `tools/postproc/paraview_videos_por_modelo.py` with ParaView's `pvbatch`; `tools/postproc/lanzar_paraview_videos.bat` is the Windows launcher. Outputs go to `results/paraview_videos_y_capturas/`. The folder's `.gitignore` keeps AVI originals and individual frames local while allowing MP4 videos, captures, and summaries to be committed.
