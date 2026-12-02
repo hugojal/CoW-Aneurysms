@@ -8,9 +8,9 @@ import json
 import sys
 from pathlib import Path
 
-from paraview.simple import (Clip, ColorBy, CreateView, Delete, EnSightReader, GetColorTransferFunction, Hide,
-                             MergeBlocks, Render, SaveScreenshot, Show, StreamTracerWithCustomSource,
-                             Tube, XMLPolyDataReader, _DisableFirstRenderCameraReset)
+from paraview.simple import (Clip, ColorBy, CreateView, Delete, EnSightReader, ExtractSurface, GetColorTransferFunction,
+                             Hide, MergeBlocks, Render, SaveScreenshot, Show, StreamTracerWithCustomSource,
+                             SurfaceNormals, Triangulate, Tube, XMLPolyDataReader, _DisableFirstRenderCameraReset)
 
 
 REPO = Path(__file__).resolve().parents[2]
@@ -18,9 +18,10 @@ WORK = Path(sys.argv[1]).resolve()
 FRAME = json.loads((REPO / "results/comparison/flow/sac_frame.json").read_text())
 MODELS = ("H1", "H2", "D1_A", "D1_R", "D2_A", "D2_R")
 PALETTES = {
-    "Velocity": ("21134f", "66206d", "ae365a", "e66a32", "f5bc50"),
+    "Velocity": ("30123b", "4675ed", "1bcfd4", "61fc6c", "a6fb3a", "e1dd37", "fea534", "ed5923", "b91c01", "7a0403"),
     "WSS": ("440154", "3b528b", "21918c", "5ec962", "d8e219"),
 }
+SITE_COLORS = ("176a9b", "b54130", "7c4696", "0e875b", "af7610")
 _DisableFirstRenderCameraReset()
 
 
@@ -89,20 +90,20 @@ def data(model):
 
 
 def overview(model, volume, wall):
-    display = view([760, 500])
+    display = view([720, 650])
     seeds = XMLPolyDataReader(FileName=[str(WORK / f"{model}-inlet-seeds.vtp")])
-    tracer, tubes = streamline(volume, seeds, 0.40, "FORWARD", 0.000085)
+    tracer, tubes = streamline(volume, seeds, 0.50, "FORWARD", 0.00009)
     tracer.UpdatePipeline()
     assert tracer.GetDataInformation().GetNumberOfCells() > 0, model
     surface = Show(wall, display)
     ColorBy(surface, None)
-    surface.DiffuseColor = [0.62, 0.65, 0.68]
-    surface.Opacity = 0.27
+    surface.DiffuseColor = [0.78, 0.78, 0.80]
+    surface.Opacity = 0.18
     colour(Show(tubes, display), "Velocity", "POINTS", 0.8, "Magnitude")
     bounds = volume.GetDataInformation().GetBounds()
     center = [(bounds[i] + bounds[i + 1]) / 2 for i in (0, 2, 4)]
     span_x, span_y = bounds[1] - bounds[0], bounds[3] - bounds[2]
-    scale = 0.56 * max(span_y, span_x / (760 / 500))
+    scale = 0.57 * max(span_y, span_x / (720 / 650))
     camera(display, center, [0, 0, 1], [0, -1, 0], scale)
     save(display, f"overview-{model}.png")
     Hide(tubes, display)
@@ -112,6 +113,33 @@ def overview(model, volume, wall):
     Delete(display)
     for item in (tubes, tracer, seeds):
         Delete(item)
+
+
+def regional_paths(model, volume, wall):
+    display = view([720, 650])
+    surface = Show(wall, display)
+    ColorBy(surface, None)
+    surface.DiffuseColor = [0.74, 0.77, 0.79]
+    surface.Opacity = 0.28
+    traces = []
+    for index, color in enumerate(SITE_COLORS):
+        seeds = XMLPolyDataReader(FileName=[str(WORK / f"{model}-site-{index}.vtp")])
+        tracer, tubes = streamline(volume, seeds, 0.018, "BOTH", 0.00008)
+        tracer.UpdatePipeline()
+        assert tracer.GetDataInformation().GetNumberOfCells() > 0, (model, index)
+        rep = Show(tubes, display)
+        rep.ColorArrayName = ["POINTS", ""]
+        rep.DiffuseColor = [int(color[j:j + 2], 16) / 255 for j in (0, 2, 4)]
+        traces.append((tubes, tracer, seeds))
+    bounds = volume.GetDataInformation().GetBounds()
+    center = [(bounds[i] + bounds[i + 1]) / 2 for i in (0, 2, 4)]
+    scale = 0.54 * max(bounds[3] - bounds[2], (bounds[1] - bounds[0]) / (720 / 650))
+    camera(display, center, [0, 0, 1], [0, -1, 0], scale)
+    save(display, f"regional-path-{model}.png")
+    Delete(display)
+    for trace in traces:
+        for item in trace:
+            Delete(item)
 
 
 def site(model, volume, wall):
@@ -146,10 +174,37 @@ def site(model, volume, wall):
         Delete(item)
 
 
+def sac_closeup(model, volume, wall):
+    pair = model[:2]
+    frame = FRAME["sac"][pair + "_A"]
+    center, up, radius = frame["centre_m"], frame["e2_dome"], frame["radius_m"]
+    focal = [c - 0.45 * radius * u for c, u in zip(center, up)]
+    near_wall = clip_at(wall, center, 2.6 * radius)
+    extract = ExtractSurface(Input=near_wall)
+    triangles = Triangulate(Input=extract)
+    smooth = SurfaceNormals(Input=triangles)
+    smooth.FeatureAngle = 60
+    seeds = XMLPolyDataReader(FileName=[str(WORK / f"{pair}-site-seeds.vtp")])
+    tracer, tubes = streamline(volume, seeds, 0.03, "BOTH", 0.000035)
+    local_tubes = clip_at(tubes, center, 2.6 * radius)
+    display = view([680, 560])
+    surface = Show(smooth, display)
+    ColorBy(surface, None)
+    surface.DiffuseColor = [0.78, 0.78, 0.80]
+    surface.Opacity = 0.2
+    colour(Show(local_tubes, display), "Velocity", "POINTS", 0.6, "Magnitude")
+    camera(display, focal, frame["normal"], up, 2.45 * radius)
+    save(display, f"sac-velocity-{model}.png")
+    for item in (display, local_tubes, tubes, tracer, seeds, smooth, triangles, extract, near_wall):
+        Delete(item)
+
+
 for model in MODELS:
     reader, volume, wall = data(model)
     overview(model, volume, wall)
+    regional_paths(model, volume, wall)
     if model.startswith("D"):
         site(model, volume, wall)
+        sac_closeup(model, volume, wall)
     for proxy in (wall, volume, reader):
         Delete(proxy)

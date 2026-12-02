@@ -48,14 +48,12 @@ def make_tables(output, reo):
     mesh_rows = []
     for model in MODELS:
         quality = load(model, "mesh-quality-sensitivity")["quality_distributions"]
-        before, after = quality["before"], quality["after"]
+        after = quality["after"]
         oq, skew = after["Orthogonal Quality"], after["Skewness"]
         solved = load(model, "summary", "3_fluent-setup")
         assert oq["cell_count"] == solved["cells_solved"]
         mesh_rows.append([model.replace("_", r"\_"), f'{oq["cell_count"]:,}', f'{skew["mean"]:.3f}',
-                          f'{before["Skewness"]["maximum"]:.3f} $\\to$ {skew["maximum"]:.3f}',
-                          f'{oq["mean"]:.3f}',
-                          f'{before["Orthogonal Quality"]["minimum"]:.3f} $\\to$ {oq["minimum"]:.3f}',
+                          f'{skew["maximum"]:.3f}', f'{oq["mean"]:.3f}', f'{oq["minimum"]:.3f}',
                           f'{solved["mesh_quality"]["max_aspect_ratio"]:.1f}'])
     latex_table(output / "mesh_table.tex", "@{}lrrrrrr@{}",
                 ["Model", "Cells", "Sk. mean", "Sk. max", "OQ mean", "OQ min", "AR max"], mesh_rows)
@@ -194,12 +192,14 @@ def sphere_seeds(center, radius, count):
 def prepare_seeds(work):
     frames = json.loads((REPO / "results/comparison/flow/sac_frame.json").read_text())
     for model in MODELS:
-        points = [sphere_seeds(seed["seed_centre_m"], 0.75 * seed["radius_m"], 90)
+        points = [sphere_seeds(seed["seed_centre_m"], 0.80 * seed["radius_m"], 220)
                   for seed in frames["inlets"][model]]
         pv.PolyData(np.concatenate(points)).save(work / f"{model}-inlet-seeds.vtp")
     for pair in ("D1", "D2"):
         site = frames["sac"][pair + "_A"]
-        points = sphere_seeds(site["neck_centre_m"], 1.65 * site["radius_m"], 260)
+        dome = sphere_seeds(site["centre_m"], 1.30 * site["radius_m"], 900)
+        neck = sphere_seeds(site["neck_centre_m"], 1.65 * site["radius_m"], 400)
+        points = np.vstack([dome, neck])
         pv.PolyData(points).save(work / f"{pair}-site-seeds.vtp")
 
 

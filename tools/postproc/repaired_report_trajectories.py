@@ -121,11 +121,6 @@ def draw_flux(ax, measured, estimates, title):
     visiting = total * [estimates[k]["visiting_fraction"] for k in INLETS]
     ax.barh(y, total, color=COLORS, height=0.56, alpha=0.75)
     ax.barh(y, visiting, color=BLACK, height=0.56)
-    for i, (t, v) in enumerate(zip(total, visiting, strict=True)):
-        ax.text(t + 0.06, i, f"{t:.2f}", va="center", fontsize=8)
-        if v:
-            ax.annotate(f"{v:.2f} to sac", xy=(v, i), xytext=(v + 0.43, i - 0.29),
-                        fontsize=7.6, arrowprops={"arrowstyle": "-", "lw": 0.65})
     ax.set(xlim=(0, 6), ylim=(2.6, -0.75), yticks=y, yticklabels=LABELS, xlabel="Volume flow rate (mL/s)")
     ax.set_title(title, loc="left", fontsize=10)
     ax.spines[["right", "top", "left"]].set_visible(False)
