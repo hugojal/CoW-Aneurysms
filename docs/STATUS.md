@@ -1,8 +1,6 @@
 # STATUS
 
-Simulation figures are indexed by variable and purpose in the [plot gallery](../results/plots/README.md). Its `latest/` folders contain the December 2 report figures.
-
-**02/12/2026 — revised final report.** The [two-column report](../report/CoW_Final_Report_20261202.pdf) compares WSS, local speed and flow paths across five sites using the six repaired Fluent solutions. It includes the workflow, prepared surfaces, virtual removals, final mesh-quality values and regenerated flow figures. The [annex](../report/CoW_Final_Report_20261202_Annex.pdf) gives the full five-site results. The [report source](../report/CoW_Final_Report_20261202/README.md) records how to regenerate the figures.
+The [plot gallery](../results/plots/README.md) contains the figures from the six final Fluent runs. The [submitted report and annex](../report/CoW_Final_Report_20261206.pdf) include the steady-flow results, neck pressure maps and full five-site measurements. The [report source](../report/CoW_Final_Report_20261202/README.md) describes how to rebuild the PDF and figures.
 
 **02/12/2026 — stricter mesh-quality follow-up complete.** The five remaining meshes met minimum orthogonal quality >0.15 and maximum skewness <0.85 at their reference cell counts. All five converged. The [six-model record](17-mesh-quality-sensitivity-all-models-20261202.md) links the solver evidence, quality maps and regional WSS comparisons.
 

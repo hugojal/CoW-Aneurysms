@@ -1,28 +1,19 @@
-# Simulation plot gallery
+# Circle of Willis simulation plots
 
-Browse the plots by topic. The `latest/` folders link the December 2 report figures to the six final `prism-repair_20261202` Fluent runs and their prepared geometries. The `earlier/` folders retain plots from earlier reports, comparison scripts, and ParaView sessions. The earlier cases used different meshes or analysis settings in some figures.
+These 16 figures accompany the [final report and annex](../../report/CoW_Final_Report_20261206.pdf). They use the six final steady Fluent solutions and their corresponding model geometries.
 
-| Topic | What it shows |
-|---|---|
-| [Boundary conditions](boundary-conditions/) | Prescribed inlet velocity profiles |
-| [Comparisons](comparisons/) | Site rankings, within-model and cross-model comparisons |
-| [Flow distribution](flow-distribution/) | Inlet and outlet shares, arterial territories, sac-reaching paths and flow rates |
-| [Geometry](geometry/) | Prepared surfaces, centrelines, and virtual removal |
-| [Lumen volume](lumen-volume/) | Solver-reported computational lumen volumes |
-| [Pressure](pressure/) | Pressure maps |
-| [Solver and mesh](solver-and-mesh/) | Residual histories and mesh diagnostics |
-| [Streamlines](streamlines/) | Whole-model paths, five-site paths, and sac close-ups |
-| [Velocity sections](velocity-sections/) | Speed maps, velocity cuts, and vectors |
-| [Wall shear and velocity](wall-shear-and-velocity/) | Local WSS maps paired with streamline overlays |
-| [Wall shear stress](wall-shear-stress/) | Whole-model maps, local maps, and regional WSS comparisons |
+- **Geometry** — [Prepared patient surfaces and boundary markers](geometry/processed_surfaces_enlarged.png), [aneurysm necks before and after virtual removal](geometry/removal_geometry_enlarged.png)
+- **Boundary conditions** — [Patient inlet profiles](boundary-conditions/inlet_profile.pdf), [reference inlet profiles](boundary-conditions/inlet_profile_healthy.pdf)
+- **Convergence** — [Scaled residuals for all six models](solver-and-mesh/solver_residuals.pdf)
+- **Streamlines** — [Whole-model velocity](streamlines/overview.png), [paths seeded near the five bifurcations](streamlines/regional_paths.png), [aneurysm-region close-ups](streamlines/sac_velocity.png)
+- **Flow distribution** — [Paths reaching the sacs](flow-distribution/sac_trajectories.pdf), [outlet shares by arterial territory](flow-distribution/outlet_shares.pdf)
+- **Wall shear stress** — [Three-dimensional wall maps](wall-shear-stress/whole_wss.png), [flat maps](wall-shear-stress/flat_wss.pdf), [regional means](wall-shear-stress/regional_wss.pdf), [neck-region WSS and velocity](wall-shear-and-velocity/site_fields.png)
+- **Pressure** — [Wall static gauge pressure near the necks](pressure/neck_pressure.pdf)
+- **Lumen volume** — [Computational lumen volumes](lumen-volume/lumen_volumes.pdf)
 
-[sources.json](sources.json) records the source path for each plot. The gallery holds generated copies so LaTeX, Overleaf bundles, and post-processing scripts can use their existing paths. Solver files, numerical measurements and video files live with their analyses.
-
-After adding or regenerating a versioned plot, stage its source before refreshing the gallery from the repository root.
+[sources.json](sources.json) records the source path for each figure. Build or check the gallery from the repository root.
 
 ```text
 python tools/postproc/build_plot_gallery.py
 python tools/postproc/build_plot_gallery.py --check
 ```
-
-If a source plot is retired, remove its former gallery copy and refresh. The checks compare the inventory and the contents of every copy.

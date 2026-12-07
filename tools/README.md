@@ -25,4 +25,4 @@ For volume-mesh quality checks, `watertight_mesh.py --volume-max <mm>` sets a se
 
 ParaView videos and captures for the six models: run `tools/postproc/paraview_videos_por_modelo.py` with ParaView's `pvbatch`; `tools/postproc/lanzar_paraview_videos.bat` is the Windows launcher. Outputs go to `results/paraview_videos_y_capturas/`. The folder's `.gitignore` keeps AVI originals and individual frames local while allowing MP4 videos, captures, and summaries to be committed.
 
-Run `python tools/postproc/build_plot_gallery.py` after staging new or regenerated source plots. The [plot gallery](../results/plots/README.md) collects the figures by topic and records their original paths. Use `--check` to validate it.
+Run `python tools/postproc/build_plot_gallery.py` after regenerating the final-run source plots. The [plot gallery](../results/plots/README.md) collects the figures by topic and records their original paths. Use `--check` to validate it.
