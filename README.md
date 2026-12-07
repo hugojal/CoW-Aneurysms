@@ -1,27 +1,40 @@
-# CoW-Aneurysms
+# Circle of Willis aneurysm haemodynamics
 
-CFD of Circle of Willis bifurcations and aneurysm susceptibility (Modelling of Organs and Systems, UPF). Six models in three states: healthy (H1, H2), diseased with aneurysm (D1_A, D2_A) and the same diseased models with the aneurysm virtually removed (D1_R, D2_R). Steady, laminar, rigid-wall, Carreau-blood simulations in Ansys Fluent.
+This Universitat Pompeu Fabra course project uses computational fluid dynamics (CFD) to compare flow at five Circle of Willis bifurcations. We studied two reference anatomies and two patient cases from [IntrA](https://github.com/intra3d2019/IntrA). For each patient, we compared the original anatomy with a reconstruction after virtual aneurysm removal. D1 has a left internal carotid artery (ICA) sidewall aneurysm, and D2 has a right middle cerebral artery (MCA) bifurcation aneurysm.
 
-## Project status
-All six models were meshed with prism layers and solved in Fluent using steady Carreau flow and 9.9 mL/s total inflow. Browse the regenerated figures in the [plot gallery](results/plots/README.md), the convergence and WSS checks in the [six-model record](docs/17-mesh-quality-sensitivity-all-models-20261202.md), and the [final report](report/CoW_Final_Report_20261202.pdf). The [project status](docs/STATUS.md) tracks remaining limitations, including mesh independence.
+[Read the final report and annex](report/CoW_Final_Report_20261206.pdf) · [Browse the plot gallery](results/plots/README.md) · [Build the report from LaTeX](report/CoW_Final_Report_20261202/README.md)
 
-## Repository map
-| Folder | What |
-|---|---|
-| `models/<ID>/` | every model file, one subfolder per step: `0_input`, `1_surface`, `2_volume-mesh`, `3_fluent-setup`, `4_results` (R models also `0_aneurysm-removal`) |
-| `tools/` | scripts that make the files; install notes in [tools/README.md](tools/README.md) |
-| `docs/` | plan, parameters, literature, decisions, status; start at [CLAUDE.md](CLAUDE.md) |
-| [`results/plots/`](results/plots/README.md) | simulation figures organized by topic, with the latest set identified |
-| `results/comparison/` | cross-model data and source plots |
-| `report/` | seminar deck, first-draft paper (`CoW_Group_First_Draft/`) results draft (`CoW_Group_Preliminary_Results_Draft/`) and preliminary report with all issues and questions (`CoW_Group_Preliminary_Report/`); each with LaTeX source, `.pdf` and `.zip` for Overleaf |
-| `skills/`, `archive/` | agent skills, superseded files |
+![Steady streamlines in the two patient pairs and two reference models](report/CoW_Final_Report_20261202/figures/overview.png)
 
-File names are `<MODEL>_<step>_<variant>_<date>`: the step in the name is the last step applied.
+*Steady streamlines from the three inlets of each model. All six panels share the same 0–0.8 m/s speed scale.*
 
-## How to contribute
-**Push directly to `main`**, one commit per finished step of one model, with a message that starts `<MODEL> <step>:` (for example `D1_A volume-mesh: Fluent Meshing, 412k cells`). Run `git pull --rebase` before pushing and never force-push. After cloning run `git config core.hooksPath .githooks` (enforces the message format and size limits). Rules: [docs/09-repo-workflow.md](docs/09-repo-workflow.md).
+## What we found
 
-## What to install
-Python 3.11+ with the packages in `requirements.txt` (`python -m venv --system-site-packages .venv`, then `pip install -r requirements.txt`), **Ansys Fluent** (Student licence is enough: Fluent Meshing and solver), **Meshmixer** and **MeshLab** for surface work, **3D Slicer** for segmentation, **ParaView** for post-processing.
+- **The two sacs interacted differently with the incoming flow.** The estimated share of ipsilateral ICA inflow carried by streamlines reaching the sac was about 4% in D1 and 24% in D2.
+- **The D2 bifurcation remained a region of relatively high wall shear stress (WSS).** Mean WSS at the right MCA split rose from 8.30 to 9.18 Pa after reconstruction. That split also ranked highest for mean WSS in both reference models.
+- **Outlet flow shares changed little after virtual removal.** Both patient pairs sent a larger share of total outlet flow to the MCAs than either reference model under the same boundary conditions.
 
-Raw datasets (IntrA, healthy MRA) are not in the repo; see [docs/06-geometries.md](docs/06-geometries.md).
+![Wall shear stress and nearby velocity streamlines before and after virtual aneurysm removal](report/CoW_Final_Report_20261202/figures/site_fields.png)
+
+*Wall shear stress near each neck is shown in the top row. The lower row adds velocity-coloured streamlines. Circles mark the neck centres.*
+
+![Outlet flow shares through the anterior, middle and posterior cerebral arteries](docs/figures/outlet-shares.png)
+
+*Outlet flow grouped by arterial territory. Each bar is normalised by that model’s total outlet flow.*
+
+## Methods and files
+
+The six steady simulations used Ansys Fluent 2026 R1, a Carreau viscosity model, rigid no-slip walls, and a total inflow of 9.9 mL/s split by inlet area. All outlets used 0 Pa gauge pressure. The results describe four anatomies under those modelling assumptions. They do not establish a general predictor of aneurysm formation.
+
+- [Model directory](models/README.md) gives the per-model file layout and preparation notes.
+- [Simulation parameters](docs/03-parameters.md) and [boundary conditions](BC/velocity-profile.md) document how the cases were set up.
+- [Mesh-quality and convergence records](docs/17-mesh-quality-sensitivity-all-models-20261202.md) link the final solver summaries and comparison data.
+- [Python and Fluent tools](tools/README.md) lists the dependencies and scripts for geometry preparation, meshing, solving, and post-processing.
+
+## Data provenance
+
+The repository includes processed vascular models used in the project. Original scans and unprocessed dataset downloads belong in the Git-ignored data directory. See the [geometry notes](docs/06-geometries.md) for preparation details.
+
+- **D1 and D2** use cases AN208 and AN213. The aneurysm-bearing and virtually reconstructed models are derived from those cases. Cite Xi Yang, Ding Xia, Taichi Kin, and Takeo Igarashi. *IntrA: 3D Intracranial Aneurysm Dataset for Deep Learning*. CVPR, 2020, pp. 2653–2663. [Paper](https://openaccess.thecvf.com/content_CVPR_2020/html/Yang_IntrA_3D_Intracranial_Aneurysm_Dataset_for_Deep_Learning_CVPR_2020_paper.html) · [Dataset](https://github.com/intra3d2019/IntrA)
+- **H1** was reconstructed from IXI subject 072. Credit the Biomedical Image Analysis Group, Imperial College London. [IXI Dataset](https://brain-development.org/ixi-dataset/)
+- **H2** was prepared from an MR angiography segmentation supplied to the project. Its input and preparation history are recorded in the [H2 geometry notes](models/H2/0_input/NOTES.md).

@@ -1,6 +1,6 @@
 # Circle of Willis final report
 
-Compile `main.tex` with pdfLaTeX, BibTeX, then pdfLaTeX twice. Compile `annex.tex` separately with pdfLaTeX twice. The included figures and tables are ready to use on Overleaf.
+Compile `main.tex` with pdfLaTeX, BibTeX, then pdfLaTeX twice to build the report with references and annex. Compile `annex.tex` separately with pdfLaTeX twice. The included figures and tables are ready to use on Overleaf.
 
 The report uses the six `prism-repair_20261202` Fluent solutions and the corresponding mesh-quality and wall-field exports. The [six-model record](../../docs/17-mesh-quality-sensitivity-all-models-20261202.md) links the solver records and measurements. The figures show steady solutions.
 
@@ -16,7 +16,8 @@ python tools/postproc/repaired_report_site_metrics.py WORK_DIR REPORT_DIR
 pvbatch --force-offscreen-rendering tools/postproc/pv_repaired_report.py WORK_DIR
 python tools/postproc/assemble_repaired_report_figures.py WORK_DIR REPORT_DIR/figures
 python tools/postproc/repaired_report_trajectories.py WORK_DIR REPORT_DIR
-python tools/postproc/repaired_report_surfaces.py REPORT_DIR/figures/processed_surfaces.png
+python tools/postproc/repaired_report_surfaces.py REPORT_DIR/figures/processed_surfaces_enlarged.png
+python tools/postproc/annex_figures.py REPORT_DIR/annex_figures
 ```
 
 `REPORT_DIR` is `report/CoW_Final_Report_20261202`. The trajectory script accepts `--seeds 1200` for repeating the coarser inlet-sampling check. Send the coarser run to a separate destination with `figures/` and `generated/` directories to keep the report figures from the 2,400-sample run.

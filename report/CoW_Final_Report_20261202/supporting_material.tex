@@ -1,0 +1,82 @@
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{0pt}
+\setcounter{section}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\renewcommand{\theHsection}{annex.\arabic{section}}
+\renewcommand{\theHfigure}{annex.\arabic{figure}}
+\renewcommand{\theHtable}{annex.\arabic{table}}
+\renewcommand{\thesection}{A\arabic{section}}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\renewcommand{\thetable}{A\arabic{table}}
+\newcommand{\annexfigure}[5]{%
+  \begin{center}
+  \begin{minipage}{0.98\linewidth}
+  \centering
+  \includegraphics[width=#1\linewidth,height=#2,keepaspectratio]{#3}
+  \captionof{figure}{#4}
+  \label{#5}
+  \end{minipage}
+  \end{center}%
+}
+\raggedbottom
+
+{\Large\bfseries Supplementary annex}\par
+{\normalsize Haemodynamic Analysis of Circle of Willis Bifurcations and Their Relationship with Intracranial Aneurysm Formation}
+
+\section{Flat maps of wall shear stress}
+The maps use the same six steady solutions as the main report. Figure~\ref{fig:flat} shows how shear varies along and around the mapped arterial segments. Figure~\ref{fig:regional-wss} shows the measured means at the five bifurcations.
+
+\annexfigure{1}{114mm}{flat_wss.pdf}{Wall shear stress (WSS) projected onto a common Circle of Willis template. The length of each strip represents relative distance along the vessel, and its width represents position around the wall. Dotted grey segments have no usable mapped strip. Between 86\% and 96\% of wall faces were assigned to the template, so the maps are useful for comparing broad patterns along major branches. Values above 20~Pa use the upper colour. The key identifies the main arteries and the anterior direction.}{fig:flat}
+
+\annexfigure{0.65}{62mm}{regional_wss.pdf}{Area-weighted mean WSS for the left and right internal carotid artery (ICA) ends, the left and right middle cerebral artery (MCA) splits, and the basilar tip. Filled symbols denote the aneurysm-bearing patient models (A) and open symbols denote reconstructions (R). The D1 left ICA measurement is downstream of its sidewall neck.}{fig:regional-wss}
+
+\clearpage
+\section{Static pressure near the aneurysm necks}
+Figure~\ref{fig:pressure} shows where pressure varies along the vessel wall. The area-weighted means in Table~\ref{tab:pressure} fell by 24~Pa in D1 and 3~Pa in D2 after removal. The upper end of the pressure distribution rose in D2 even as the mean changed little. The measurement sphere includes a different wall surface after reconstruction, which affects the distribution.
+
+\annexfigure{1}{134mm}{neck_pressure.pdf}{Wall static gauge pressure in the neck region before and after virtual removal. Panels within each row share a viewing direction, crop and colour scale. The rows use different pressure scales to show local variation in each patient. Circles mark the neck centres and scale bars represent 2~mm. The spherical crop can show fragments of neighbouring branches. Colours at either end of the scale include values beyond the displayed range. Pressure is relative to the imposed 0~Pa gauge outlet condition.}{fig:pressure}
+
+\begin{center}
+\begin{minipage}{0.9\linewidth}
+\centering
+\captionof{table}{Area-weighted wall pressure within a 4~mm-radius sphere centred at each neck. P05 and P95 are the 5th and 95th percentiles weighted by wall-face area. All values are in Pa gauge.}
+\label{tab:pressure}
+\smallskip
+\input{annex_figures/neck_pressure_table.tex}
+\end{minipage}
+\end{center}
+
+\clearpage
+\section{Local streamlines and outlet flow}
+The close-ups in Fig.~\ref{fig:zoom} show flow changes near the reconstructed wall. Figure~\ref{fig:shares} puts these local changes alongside the flow distribution in the wider network.
+
+\annexfigure{0.95}{105mm}{sac_velocity.png}{Speed-coloured steady streamlines near the D1 sidewall sac and the D2 right MCA bifurcation, before and after removal. Each pair uses the same camera and clipping region. All panels share the 0--0.6~m/s speed scale. The D1 views show slow paths inside the sac and faster paths along the ICA. The D2 views show how the paths turn into the daughter branches near the reconstructed divider.}{fig:zoom}
+
+\annexfigure{1}{62mm}{outlet_shares.pdf}{Share of total outlet flow through the anterior (ACA), middle (MCA) and posterior (PCA) cerebral artery outlets. Branch outlets within each group were summed. The plotted shares are percentages rounded to one decimal place. The MCA share changed by under half a percentage point after removal in both patient pairs and remained above the shares in both healthy models.}{fig:shares}
+
+\clearpage
+\section{Measurements at the five bifurcations}
+Table~\ref{tab:sites} reports the measurements for all six models. Figure~\ref{fig:site-paths} shows where the corresponding streamlines lie in the vascular network.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Steady WSS and local speed at the five sampled bifurcations. The WSS mean and 99th percentile (P99) are weighted by wall-face area, and the WSS ratio is relative to the upstream parent-wall mean. Speed is the magnitude sampled half a parent radius in front of the reference apex.}
+\label{tab:sites}
+\smallskip
+\small\input{generated/all_sites.tex}
+\end{minipage}
+\end{center}
+
+\annexfigure{0.96}{76mm}{regional_paths.png}{Short steady streamlines traced in both directions from seeds near each local speed sample. Colours identify the five seed locations. Individual paths can extend beyond their seed region.}{fig:site-paths}
+
+\clearpage
+\section{Healthy inlet profiles and convergence}
+Figure~\ref{fig:healthy} gives the inlet profiles for H1 and H2, complementing the patient-model profiles in the main report. Figure~\ref{fig:residuals} documents convergence for all six simulations.
+
+\annexfigure{0.93}{63mm}{inlet_profile_healthy.pdf}{Normal speed prescribed on the three inlets in H1 and H2, divided by the mean speed. Each marker represents one Fluent face. The solid line is the ideal circular parabolic profile and the dotted line is uniform flow at the same mean. The plotted velocities were applied to the inlet faces.}{fig:healthy}
+
+\annexfigure{1}{93mm}{solver_residuals.pdf}{Scaled continuity and velocity residuals for the six steady simulations. Each panel spans the iterations used in that model. The dashed line marks the $10^{-5}$ residual criterion. The separate mass-balance check used a 0.1\% threshold.}{fig:residuals}

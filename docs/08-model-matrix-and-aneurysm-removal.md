@@ -68,7 +68,7 @@ Outcome that is NOT a failure: if the neck patch is not a hotspot. A12 reports h
    - Analysis > Inspector: auto-repair, then check there are no holes or non-manifold edges left.
    - Do not run Make Solid, global smoothing or any brush elsewhere: everything outside the neck must stay identical to the A model.
    - Export as binary STL, in mm, to `models/<ID>/0_aneurysm-removal/<ID>_filled-raw_meshmixer_YYYYMMDD.stl`. (Meshmixer moved the previous models in z; that is handled in the next step.)
-4. **Finish** (`tools/aneurysm-removal/finish_removed.py`, the agent or anyone can run it): registers the file back to the common frame (point-to-surface, tested to 0.01 mm on simulated shifts), fills any leftover 1-triangle holes, remeshes at 0.4 mm with sharp edges, splits wall and caps, and writes the zone STLs, JSON report and a watertightness check into `models/<ID>/1_surface/` as `<ID>_surface-remesh_meshmixer-fill_YYYYMMDD.stl` plus zones folder and report.
+4. **Finish** (`tools/aneurysm-removal/finish_removed.py`): registers the file back to the common frame (point-to-surface, tested to 0.01 mm on simulated shifts), fills any leftover 1-triangle holes, remeshes at 0.4 mm with sharp edges, splits wall and caps, and writes the zone STLs, JSON report and a watertightness check into `models/<ID>/1_surface/` as `<ID>_surface-remesh_meshmixer-fill_YYYYMMDD.stl` plus zones folder and report.
 5. **Script fill** (`<ID>_filled-raw_script_20261020.stl`, 20/10/2026): hole fill + fairing of the patch by MeshLab filters. **It is the R model used for now** (decision 7 in [05](05-open-decisions.md)); a Meshmixer fill can replace it, and then it serves as the comparison.
 
 **Acceptance checks for each R model** (reported in the JSON and the README):

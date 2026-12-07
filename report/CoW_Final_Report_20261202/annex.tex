@@ -1,51 +1,12 @@
 \documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[a4paper,margin=1.85cm]{geometry}
-\usepackage{graphicx,booktabs}
-\usepackage[font=small,labelfont=bf]{caption}
-\setlength{\parindent}{0pt}
-\renewcommand{\thefigure}{A\arabic{figure}}
-
+\usepackage{microtype,graphicx,booktabs}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}{annex_figures/}}
 \begin{document}
-{\Large\bfseries Annex A. Supporting figures}\par\smallskip
-{\normalsize Circle of Willis haemodynamics, 2 December 2026}
-
-\subsection*{Healthy inlet conditions and solver convergence}
-The main report gives the patient inlet profiles. Figure~\ref{fig:healthy} gives the same check for H1 and H2.
-
-\begin{center}
-\includegraphics[width=0.96\linewidth]{figures/inlet_profile_healthy.pdf}
-\captionof{figure}{Prescribed normal inlet speed on the three inlets of H1 and H2. Each dot is one Fluent face. The solid line is the ideal circular profile and the dotted line is uniform flow at the same mean.}
-\label{fig:healthy}
-
-\medskip
-\includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{figures/solver_residuals.pdf}
-\captionof{figure}{Scaled Fluent residuals in the six final simulations. The dashed line marks the $10^{-5}$ convergence criterion.}
-\end{center}
-
-\clearpage
-\subsection*{Whole-model wall shear and five-site flow paths}
-\begin{center}
-\includegraphics[width=0.96\linewidth,height=0.40\textheight,keepaspectratio]{figures/whole_wss.png}
-\captionof{figure}{ParaView wall shear stress for all six repaired models. The same 0--25~Pa colour scale is used in each panel. Values above 25~Pa take the upper endpoint colour.}
-
-\medskip
-\includegraphics[width=0.96\linewidth,height=0.40\textheight,keepaspectratio]{figures/regional_paths.png}
-\captionof{figure}{Steady streamlines through the five selected bifurcations. Short paths are traced in both directions from seeds near the sampled point. Colour identifies the site used for seeding. A streamline can pass more than one selected bifurcation.}
-\end{center}
-
-\clearpage
-\subsection*{Five-site results for all six models}
-WSS means and 99th percentiles are face-area weighted. The WSS ratio is relative to the upstream parent-wall mean. Speed is the interpolated magnitude sampled half a parent radius in front of the reference apex.
-
-\begin{center}
-\small
-\captionof{table}{Steady WSS and local speed at each of the five bifurcations.}
-\input{generated/all_sites.tex}
-
-\medskip
-\includegraphics[width=0.50\linewidth]{figures/regional_wss.pdf}
-\captionof{figure}{Regional mean WSS in the six models.}
-\end{center}
+\input{supporting_material}
 \end{document}

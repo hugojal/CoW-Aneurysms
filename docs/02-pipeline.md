@@ -21,7 +21,7 @@ Seven project steps; practical steps 2–5 expanded below. Each step: input → 
 - **3c**: Extend inlets/outlets with flow extensions ≥ 5 diameters where possible so BCs are not applied at bifurcations.
 - **4**: Check `Mesh Scale Info`; scale mm → m. Student licence ≈ 1 M cells, 4 cores.
 - **5**: Pressure-based, steady, laminar, SIMPLE/Coupled, second-order. See 03 for BCs.
-- **3d**: expert label → Meshmixer fill → `finish_removed.py`; see `tools/aneurysm-removal/README.md` and `skills/aneurysm-removal/SKILL.md`.
+- **3d**: expert label → Meshmixer fill → `finish_removed.py`; see the [aneurysm removal tool guide](../tools/aneurysm-removal/README.md).
 - **6**: ROIs are defined in 08 §2 (neck patch on R models, equivalent bifurcations on H models and on the opposite side of R models). Per bifurcation (AComA/A1–A2, ICA terminus, MCA, PComA junction, basilar tip): peak and area-averaged WSS, WSS normalised by the mean over straight arteries, total/static pressure and velocity at the apex, flow in each daughter. No fixed WSS threshold (see 04 §B). Geometry: bifurcation angle, daughter/parent diameter, which daughter has the smaller angle.
 - **7**: Interpret against A1 (04): stresses peak on the daughter branch with the smaller angle, and aneurysm bifurcations have wider angles. Report where our results agree or not.
 

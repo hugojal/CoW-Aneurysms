@@ -54,7 +54,7 @@ The first impression that "the files are only parts of the Circle of Willis" is 
 
 Outlet names (ACA, MCA, PCA) are assigned by position and the L/R labels are an assumption (see the README).
 
-**Licence:** none stated in the repo. Fine for the course; ask the authors before anything public.
+**Attribution:** cite Yang et al., CVPR 2020, for the processed IntrA models. The [README](../README.md#data-provenance) links to the paper and dataset. Keep the original IntrA download in the Git-ignored data directory.
 
 ## Not suitable as "healthy"
 
@@ -68,4 +68,4 @@ Outlet names (ACA, MCA, PCA) are assigned by position and the L/R labels are an 
 
 - Choose geometries with all three inlets (both ICAs and the basilar) and the A1, A2, M1, P1 outlets intact.
 - Record, for each geometry, the dataset, subject or case ID, and licence in `STATUS.md`. IDs only, no patient information.
-- Segmentation to STL follows `skills/segmentation-to-stl/SKILL.md`. For surface-mesh sources (AneuX, IntrA), skip segmentation and only cut and name the openings.
+- For image segmentations, binarise the lumen mask, check that it contains the ring and proximal inlets, and export a lightly smoothed STL from 3D Slicer. Record the voxel size and verify that the prepared surface is watertight and the opening zones are named. For surface-mesh sources such as IntrA, start from the supplied surface and prepare the openings directly.

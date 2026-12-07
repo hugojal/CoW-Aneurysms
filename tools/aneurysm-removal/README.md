@@ -25,7 +25,7 @@ Scripts here: `make_removal_aids.py` (makes the dome selection, hole model and s
 1. Import `models/<ID>_R/0_aneurysm-removal/<ID>_R_dome-removed-with-hole.stl` in Meshmixer. It is in mm, in the common ring frame, and has an open neck where the dome was.
 2. Fill the neck: Select tool around the hole, expand 2–3 rings, Edit > Erase & Fill, type Smooth, Bulge 0. Inspector to confirm it is closed. Nothing else is edited. (Details and cautions in docs/08, section 4.)
 3. Export a binary STL (mm) to `models/<ID>_R/0_aneurysm-removal/<ID>_R_filled-raw_meshmixer_YYYYMMDD.stl`.
-4. Finish it (or ask the agent to):
+4. Run the finishing script:
    ```bash
    python tools/aneurysm-removal/finish_removed.py AN208 models/D1_R/0_aneurysm-removal/D1_R_filled-raw_meshmixer_YYYYMMDD.stl models/D1_R/1_surface meshmixer-fill_YYYYMMDD
    ```
